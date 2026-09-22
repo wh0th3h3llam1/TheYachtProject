@@ -200,3 +200,122 @@ class FireDetector:
         return clip01(self.ema), largest_box(mask, min_area=20)
 
 
+class LeakDetector:
+    """Stationary dark region that appears and spreads on the floor (bottom 40%)."""
+
+    name = "Leak (stationary dark region spreading on the floor)"
+    event_type = "leak"
+
+    FLOOR_FRACTION = 0.4
+
+    def __init__(self):
+        self.background = None
+        self.persist = None
+        self.ema = 0.0
+
+    def score(self, ctx: FrameContext):
+        gray = ctx.gray.astype(np.float32)
+        h, w = gray.shape
+        if self.background is None:
+            self.background = gray.copy()
+            self.persist = np.zeros((h, w), np.uint16)
+            return 0.0, None
+        if ctx.global_change:
+            # A lighting change darkens everything; relearn instead of alarming.
+            cv2.accumulateWeighted(gray, self.background, 0.3)
+            self.persist[:] = 0
+            self.ema *= 0.8
+            return self.ema, None
+        darker = (self.background - gray) > 22
+        floor = np.zeros((h, w), bool)
+        floor[int(h * (1 - self.FLOOR_FRACTION)):, :] = True
+        stationary = ctx.motion_mask == 0
+        # Water, oil and fuel puddles are dark and colourless; saturated colour (signs,
+        # painted marks, on-screen overlays) is not a leak.
+        colourless = ctx.hsv[..., 1] < 80
+        dark = darker & floor & stationary & colourless
+        self.persist[dark] = np.minimum(self.persist[dark] + 1, 1000)
+        self.persist[~dark] = 0
+        cv2.accumulateWeighted(gray, self.background, 0.002)
+        if ctx.warming_up:
+            return 0.0, None
+        mask = (self.persist >= 8).astype(np.uint8) * 255
+        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, _KERNEL3)
+        area = cv2.countNonZero(mask) / max(int(floor.sum()), 1)
+        raw = ramp(area, 0.003, 0.025)
+        self.ema = 0.7 * self.ema + 0.3 * raw
+        return clip01(self.ema), largest_box(mask, min_area=40)
+
+
+class ThermalHotspotDetector:
+    """A spot that becomes much hotter than its own baseline. Thermal camera feeds only.
+
+    Brightness stands in for temperature (white = hot). The baseline is learned slowly,
+    so a part that heats up over tens of seconds still stands out against it.
+    """
+
+    name = "Overheating (thermal hot spot above baseline)"
+    event_type = "overheating"
+
+    def __init__(self, enabled: bool):
+        self.enabled = enabled
+        self.baseline = None
+        self.ema = 0.0
+
+    def score(self, ctx: FrameContext):
+        if not self.enabled:
+            return 0.0, None
+        gray = ctx.gray.astype(np.float32)
+        if self.baseline is None:
+            self.baseline = gray.copy()
+        if ctx.warming_up:
+            cv2.accumulateWeighted(gray, self.baseline, 0.2)
+            return 0.0, None
+        hot = (((gray - self.baseline) > 35) & (gray > 130)) | (gray > 235)
+        cv2.accumulateWeighted(gray, self.baseline, 0.001)
+        mask = cv2.morphologyEx(hot.astype(np.uint8) * 255, cv2.MORPH_OPEN, _KERNEL3)
+        area = cv2.countNonZero(mask) / mask.size
+        raw = ramp(area, 0.0005, 0.004)
+        self.ema = 0.6 * self.ema + 0.4 * raw
+        return clip01(self.ema), largest_box(mask, min_area=10, union=False)
+
+
+class PersonDetector:
+    """OpenCV's built-in HOG + linear SVM pedestrian detector (no model download)."""
+
+    name = "Person (HOG pedestrian detector)"
+    event_type = "person"
+    EVERY_N_FRAMES = 3
+
+    def __init__(self, enabled: bool):
+        self.hog = None
+        if enabled:
+            try:
+                self.hog = cv2.HOGDescriptor()
+                self.hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
+            except (AttributeError, cv2.error):
+                self.hog = None
+        self.frame_counter = 0
+        self.last = (0.0, None)
+        self.ema = 0.0
+
+    @property
+    def available(self) -> bool:
+        return self.hog is not None
+
+    def score(self, ctx: FrameContext):
+        if self.hog is None or ctx.warming_up:
+            return 0.0, None
+        self.frame_counter += 1
+        if self.frame_counter % self.EVERY_N_FRAMES == 0:
+            rects, weights = self.hog.detectMultiScale(
+                ctx.bgr, winStride=(8, 8), padding=(8, 8), scale=1.05
+            )
+            best = (0.0, None)
+            for rect, weight in zip(rects, np.ravel(weights) if len(rects) else []):
+                if float(weight) > best[0]:
+                    best = (float(weight), tuple(int(v) for v in rect))
+            raw = ramp(best[0], 0.4, 1.4)
+            self.ema = 0.5 * self.ema + 0.5 * raw
+            self.last = (self.ema, best[1] if raw > 0 else self.last[1])
+        return clip01(self.last[0]), self.last[1]
