@@ -65,3 +65,55 @@ class EventTracker:
         self.last_above = None
         self.current: Event | None = None
 
+    def update(self, frame: int, t: float, score: float, bbox, snapshot_fn):
+        """Returns ("started", event), ("ended", event) or None."""
+        if self.current is None:
+            if score >= self.on:
+                if self.above == 0:
+                    self.first_above = (frame, t)
+                self.above += 1
+                if self.above >= self.min_on:
+                    start_frame, start_s = self.first_above
+                    self.current = Event(self.event_type, start_frame, start_s)
+                    self._update_peak(frame, score, bbox, snapshot_fn)
+                    self.last_above = (frame, t)
+                    self.below = 0
+                    return ("started", self.current)
+            else:
+                self.above = 0
+            return None
+
+        if score >= self.off:
+            self.below = 0
+            self.last_above = (frame, t)
+            # ">=": among equal scores keep the latest frame, where the incident is most developed.
+            if score >= self.current.peak_score:
+                self._update_peak(frame, score, bbox, snapshot_fn)
+            return None
+
+        self.below += 1
+        if self.below >= self.min_off:
+            return ("ended", self._close())
+        return None
+
+    def finish(self):
+        if self.current is not None:
+            return self._close()
+        return None
+
+    def _update_peak(self, frame, score, bbox, snapshot_fn):
+        self.current.peak_frame = frame
+        self.current.peak_score = score
+        if bbox is not None:
+            self.current.bbox = bbox
+        self.current.snapshot = snapshot_fn()
+
+    def _close(self) -> Event:
+        event = self.current
+        event.end_frame, event.end_s = self.last_above
+        self.current = None
+        self.above = 0
+        self.below = 0
+        return event
+
+
