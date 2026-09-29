@@ -1,0 +1,265 @@
+{
+  "generated_at": "2026-10-06",
+  "procedures": [
+    {
+      "id": "smoke-detected",
+      "anomaly_type": "smoke",
+      "title": "Smoke detected aboard (source not yet confirmed)",
+      "immediate_actions": [
+        "If smoke is coming from the engine compartment, keep the hatch closed",
+        "Switch off electrical power if it is safe to do so",
+        "Notify the Coast Guard / emergency services right away",
+        "Get the correct extinguisher ready; fight only a small, contained fire with your back to an exit"
+      ],
+      "follow_up": [
+        "If the fire grows, or fiberglass is burning, get everyone off the boat",
+        "Test smoke alarms monthly and replace batteries every year"
+      ],
+      "do_not": [
+        "Do not open the engine hatch to look for the source; fresh air feeds the fire",
+        "Do not fight a fire that is not small and contained"
+      ],
+      "sources": [
+        {
+          "title": "Dealing with Fires (Boating Safety Study Guide)",
+          "publisher": "BoatUS Foundation",
+          "url": "https://www.boatus.org/study-guide/equipment/fire"
+        },
+        {
+          "title": "Three Alarms That Can Save Your Boat",
+          "publisher": "BoatUS Magazine",
+          "url": "https://www.boatus.com/app/views/201812/three-alarms-that-can-save-your-boat.asp"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "engine-room-fire",
+      "anomaly_type": "fire",
+      "title": "Engine-room / engine-compartment fire",
+      "immediate_actions": [
+        "Keep the engine hatch closed",
+        "Discharge the fixed extinguishing system if one is installed",
+        "Otherwise use a gaseous (CO2 / clean-agent) extinguisher through the fire port",
+        "Switch off electrical power if safe",
+        "Call the Coast Guard / emergency services (VHF Ch 16)",
+        "Fight only if the fire is small and you have an exit behind you; aim at the base of the fire"
+      ],
+      "follow_up": [
+        "If the fire spreads or fiberglass is burning, abandon the boat",
+        "Carry more extinguisher capacity than the legal minimum"
+      ],
+      "do_not": [
+        "Do not open the engine hatch",
+        "Do not rely on a dry-chemical extinguisher through a fire port",
+        "Do not keep fighting a fire you did not reach within about two minutes"
+      ],
+      "sources": [
+        {
+          "title": "Dealing with Fires (Boating Safety Study Guide)",
+          "publisher": "BoatUS Foundation",
+          "url": "https://www.boatus.org/study-guide/equipment/fire"
+        },
+        {
+          "title": "National Security (Boating Safety Study Guide) - VHF Channel 16 to contact the Coast Guard",
+          "publisher": "BoatUS Foundation",
+          "url": "https://boatus.org/study-guide/navigation-maneuvering/national-security/"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "fuel-leak-vapor",
+      "anomaly_type": "leak",
+      "title": "Fuel leak / gasoline vapor detected",
+      "immediate_actions": [
+        "Do not start the engine",
+        "Do not operate electrical switches",
+        "Put out all open flames; no smoking",
+        "Open ports, hatches and doors to ventilate",
+        "At the dock: get everyone off the boat and call 911",
+        "Underway: call for help on a handheld VHF or cellphone"
+      ],
+      "follow_up": [
+        "Wipe up any spilled fuel",
+        "Find and fix the leak before starting the engine",
+        "Before starting: run the blower at least 4 minutes, then do the sniff test",
+        "Test the gasoline vapor detector monthly; replace it after 5 years at most, or right away if it was submerged"
+      ],
+      "do_not": [
+        "Do not start the engine while you can smell fuel",
+        "Do not operate electrical equipment while vapors are present"
+      ],
+      "sources": [
+        {
+          "title": "Fueling (Boating Safety Study Guide)",
+          "publisher": "BoatUS Foundation",
+          "url": "https://www.boatus.org/study-guide/planning/fuel"
+        },
+        {
+          "title": "Three Alarms That Can Save Your Boat",
+          "publisher": "BoatUS Magazine",
+          "url": "https://www.boatus.com/app/views/201812/three-alarms-that-can-save-your-boat.asp"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "bilge-high-water",
+      "anomaly_type": "bilge_high_water",
+      "title": "High bilge water / taking on water",
+      "immediate_actions": [
+        "Treat a high-water alarm as real; check the bilge now",
+        "Find where the water is coming from; the pump only buys time",
+        "Check hoses, clamps, through-hull fittings and transducers for splits, looseness or corrosion",
+        "Do what you can to stop the leak",
+        "Make sure the bilge pump runs and its intake is not clogged",
+        "If the boat may sink, call the Coast Guard on VHF Ch 16"
+      ],
+      "follow_up": [
+        "Connect the high-water alarm to the horn; fit one alarm per bilge area",
+        "Check float switches every year for corrosion and jamming",
+        "Keep the bilge clean so debris cannot clog the pump"
+      ],
+      "do_not": [
+        "Do not assume a running pump means the boat is safe"
+      ],
+      "sources": [
+        {
+          "title": "Three Alarms That Can Save Your Boat",
+          "publisher": "BoatUS Magazine",
+          "url": "https://www.boatus.com/app/views/201812/three-alarms-that-can-save-your-boat.asp"
+        },
+        {
+          "title": "Preventative Maintenance (Boating Safety Study Guide)",
+          "publisher": "BoatUS Foundation",
+          "url": "https://www.boatus.org/study-guide/boat/maintenance"
+        },
+        {
+          "title": "Emergency Preparation (Boating Safety Study Guide)",
+          "publisher": "BoatUS Foundation",
+          "url": "https://boatus.org/study-guide/emergency-preparation/"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "engine-overheating",
+      "anomaly_type": "overheating",
+      "title": "Engine overheating / abnormal hot spot",
+      "immediate_actions": [
+        "Shut the engine down at once if temperature rises quickly",
+        "Check the raw-water intake for dirt or debris clogging the cooling system",
+        "Check cooling hoses and fittings for splits or loose connections"
+      ],
+      "follow_up": [
+        "Find the cause before restarting",
+        "Inspect the water-pump impeller and battery terminals (loose terminals can arc and overheat)"
+      ],
+      "do_not": [
+        "Do not keep running an engine whose temperature is climbing"
+      ],
+      "sources": [
+        {
+          "title": "Emergency Preparation (Boating Safety Study Guide)",
+          "publisher": "BoatUS Foundation",
+          "url": "https://boatus.org/study-guide/emergency-preparation/"
+        },
+        {
+          "title": "Preventative Maintenance (Boating Safety Study Guide)",
+          "publisher": "BoatUS Foundation",
+          "url": "https://www.boatus.org/study-guide/boat/maintenance"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "unauthorized-boarding",
+      "anomaly_type": "person",
+      "title": "Unknown person / unauthorized boarding or suspicious activity",
+      "immediate_actions": [
+        "Do not approach or challenge the person",
+        "Keep watching and note what is out of the ordinary",
+        "Report to local authorities, the Coast Guard or the port authority"
+      ],
+      "follow_up": [
+        "Save the camera clip and timestamps for the authorities"
+      ],
+      "do_not": [
+        "Do not confront suspicious individuals yourself"
+      ],
+      "sources": [
+        {
+          "title": "National Security (Boating Safety Study Guide)",
+          "publisher": "BoatUS Foundation",
+          "url": "https://boatus.org/study-guide/navigation-maneuvering/national-security/"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "man-overboard",
+      "anomaly_type": "man_overboard",
+      "title": "Person / crew overboard",
+      "immediate_actions": [
+        "Stop the boat's forward progress",
+        "Get flotation to the person (e.g., Lifesling)",
+        "Assign a lookout to keep the person in sight",
+        "Do a head count to find out who fell",
+        "Come back toward the person from downwind",
+        "If life-threatening, call the Coast Guard on VHF Ch 16"
+      ],
+      "follow_up": [
+        "Recover with a ladder, swim platform or Lifesling",
+        "Wear life jackets with a whistle and waterproof light",
+        "Practice crew-overboard drills"
+      ],
+      "do_not": [
+        "Do not keep moving away from the person",
+        "Do not lose sight of the person"
+      ],
+      "sources": [
+        {
+          "title": "Crew Overboard",
+          "publisher": "BoatUS Foundation",
+          "url": "https://www.boatus.org/crew-overboard"
+        },
+        {
+          "title": "Emergency Preparation (Boating Safety Study Guide)",
+          "publisher": "BoatUS Foundation",
+          "url": "https://boatus.org/study-guide/emergency-preparation/"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "id": "carbon-monoxide",
+      "anomaly_type": "carbon_monoxide",
+      "title": "Carbon monoxide (CO) alarm or suspected CO poisoning",
+      "immediate_actions": [
+        "Get the person into fresh air immediately",
+        "Seek medical attention unless you are sure it is not CO",
+        "If you smell exhaust, act now to clear the fumes",
+        "Keep everyone away from engine and generator exhaust outlets"
+      ],
+      "follow_up": [
+        "Treat seasickness-like symptoms as possible CO poisoning",
+        "Keep fresh air moving through the boat; run exhaust blowers whenever the generator runs",
+        "Maintain CO alarms; replace them as the maker recommends",
+        "Get a free Vessel Safety Check"
+      ],
+      "do_not": [
+        "Do not ignore any CO alarm",
+        "Do not sit, teak-surf or hang on the back deck or swim platform while engines run"
+      ],
+      "sources": [
+        {
+          "title": "Carbon Monoxide Protection",
+          "publisher": "U.S. Coast Guard Boating Safety Division (uscgboating.org)",
+          "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-protect.php"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}
