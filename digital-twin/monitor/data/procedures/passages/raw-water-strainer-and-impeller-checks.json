@@ -1,0 +1,89 @@
+{
+  "id": "raw-water-strainer-and-impeller-checks",
+  "title": "Raw-water strainer and pump impeller: routine checks",
+  "hazard_types": [
+    "overheat"
+  ],
+  "text": "Routine checks keep the cooling water flowing. The intervals below are examples from three makers' manuals; follow the schedule for your own engine or generator.\nBefore starting:\n1. Look at the raw-water strainer. Westerbeke says the water seen through its glass should look clear. Northern Lights puts a strainer check and clean, with the seacock shut and then reopened, on the before-starting list for its generators.\n2. Check the coolant level while the engine is cold.\n3. Make sure the cooling-water seacock is open.\n4. After starting, confirm that raw water is flowing and that the gauges read normally.\nCleaning the strainer:\n5. Shut the seacock. Take out the strainer filter and clean it, wipe the glass, renew the washer if it needs it, refit the strainer, open the seacock again, then run the engine and look for leaks.\n6. Westerbeke sets this at every 100 operating hours and after running hard aground. Volvo Penta lists seawater filter cleaning every 14 days, more often in weedy or dirty water.\nThe pump impeller:\n7. Close the seacock, remove the pump cover and take out the impeller. Fit a new one if it is cracked or otherwise damaged, and get every fragment of a broken one out. Refit with a new cover gasket, open the seacock, run the engine and check for leaks. Pumps differ, so use the manual.\n8. Volvo Penta has the impeller checked every 500 operating hours or at least once a year. Northern Lights has it changed every 750 hours or as needed.\n9. Keep a spare impeller and cover gasket on board.\nAlso check that the strainer is secure and free of corrosion, and now and then check the cooling-system hoses and fittings for looseness, brittleness and splits.",
+  "do_not": [
+    "Do not open the strainer or the pump without closing the seacock first.",
+    "Do not run the seawater pump dry.",
+    "Do not leave pieces of a failed impeller in the pump.",
+    "Do not forget to reopen the seacock before starting the engine."
+  ],
+  "sources": [
+    {
+      "title": "Operators Manual, D-NET Diesel Generators 22.0/17.0 EDE 60 Hz and 17.0/13.5 EDE 50 Hz (Publication No. 053852): Raw Water Intake Strainer, Raw Water Pump",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "accessed": "2026-12-05",
+      "supports": "For these Westerbeke generators: inspect the strainer visually on periodic checks, the water in the glass should be clear; every 100 hours close the seacock, remove and clean the strainer filter, clean the glass, replace the washer if necessary, reassemble, open the seacock, run and check for leaks, and repeat after running hard aground; the pump must not run dry, raw water flow should be present at start-up, replace an impeller with any cracks, and keep a spare impeller and cover gasket aboard; after changing the impeller, open the intake valve, run the unit and check for leaks."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40 (publication 7745857): Maintenance schedule, Checking instruments, Maintenance: Freshwater system and Seawater system",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "For these Volvo Penta engines: coolant level is checked daily before the first start with the engine cold; seawater filter cleaning every 14 days and more often in water with contaminants or seaweed; seawater pump impeller check every 500 operating hours or at least once a year; close the sea cock, remove the pump cover and impeller, replace it if there are cracks or other defects, fit a new cover gasket and open the sea cock; always carry a spare impeller; check instruments directly after starting; open the cocks before the engine is started again."
+    },
+    {
+      "title": "OM864W Operator's Manual, for models M864W, M864W3 and M864W3G (07/25): Before Starting, Servicing SP-13 and SP-16",
+      "publisher": "Northern Lights",
+      "url": "https://www.northern-lights.com/media/PDFs/manual_pdfs/OM864W.pdf",
+      "accessed": "2026-12-05",
+      "supports": "For these marine generator sets: before starting close the sea-cock, check and clean the sea strainer and re-open the sea-cock; check the coolant level each day before starting; change the raw water pump impeller every 750 hours or as needed, removing all pieces of a failed impeller; always keep an extra impeller and cover gasket on board."
+    },
+    {
+      "title": "Preventative Maintenance (Boating Safety Study Guide, The Boat chapter): Cooling System Leaks, Spring Fitting Out Checklists",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "accessed": "2026-12-05",
+      "supports": "Engine intake sea strainers should be free of corrosion and properly secured; all cooling-system fittings should be inspected periodically for loose connections and brittle or split hoses."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "anchors": [
+        "The water in the glass should be clear",
+        "after every 100 hours of operation",
+        "Remove and clean the strainer filter",
+        "follow the above procedure after having run hard aground",
+        "REPLACE THE IMPELLER IF THERE ARE ANY CRACKS",
+        "On no account should this pump be run dry",
+        "Run the engine and check for leaks",
+        "Run the unit and check for leaks",
+        "make sure raw water flow is present at"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Seawater filter. Cleaning",
+        "must be checked more frequently than indicated",
+        "Seawater pump. Check impeller",
+        "cracks or other defects the impeller must be",
+        "Install the cover together with a new",
+        "Always carry a spare impeller on board"
+      ]
+    },
+    {
+      "url": "https://www.northern-lights.com/media/PDFs/manual_pdfs/OM864W.pdf",
+      "anchors": [
+        "check and clean the sea strainer",
+        "Change the raw water pump impeller every 750",
+        "remove all pieces of the failed impeller",
+        "impeller and cover gasket in reserve on board"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "anchors": [
+        "free of corrosion and is properly secured",
+        "inspected periodically for loose connections and brittle or split hoses"
+      ]
+    }
+  ],
+  "_notes": "New passage. Every interval is attributed to the maker and model family whose manual states it (100 hours: Westerbeke EDE generators; 14 days and 500 hours or yearly: Volvo Penta D1/D2; 750 hours: Northern Lights M864W series). Two of the three manuals are for generators. yanmar.com refused the fetch (HTTP 403), so the common Yanmar propulsion engines are not represented. The strainer-cleaning steps are Westerbeke's; the impeller steps follow Volvo Penta, with the run-and-check-for-leaks step taken from Westerbeke's impeller procedure. Westerbeke's pump has to be removed from the engine first, hence 'Pumps differ, so use the manual'."
+}

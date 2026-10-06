@@ -1,0 +1,69 @@
+{
+  "id": "man-overboard",
+  "title": "Person / crew overboard",
+  "hazard_types": [
+    "general"
+  ],
+  "text": "1. Alert everyone aboard and stop the boat's forward progress at once. Every second you move away makes the person harder to reach.\n2. Throw something that floats, such as a life ring, cushion or Lifesling. It supports the person and marks the spot.\n3. Give one crew member a single job: watch the person in the water constantly.\n4. Take a head count to learn who went over, then assign the other jobs.\n5. Turn back slowly, always knowing where the person is and keeping the propeller well away from them.\n6. Make the final approach from downwind, so the person ends up between the boat and the wind. BoatUS says this keeps the boat easier to maneuver and is quicker, and Transport Canada likewise recovers on the windward side. Putting the boat upwind gives the person calmer water but risks drifting over them.\n7. Alongside, put the engine in neutral. Use a floating line or a lifebuoy on a line to bring the person in, then a ladder, swim platform or lifting harness. Getting someone aboard is hard if they are hurt, weak or unconscious.\n8. If anyone is in immediate danger, call the Coast Guard on VHF channel 16 with a Mayday or Pan-Pan call, depending on urgency.\n9. Treat anyone pulled from cold water for hypothermia and get them to medical care.\nBeforehand: fit life jackets with a whistle and a waterproof light, show the crew where the lifesaving gear is and how to use it, and practice the recovery at the start of every season.",
+  "do_not": [
+    "Do not keep moving away from the person.",
+    "Do not lose sight of the person in the water.",
+    "Do not send anyone into the water to help unless they have flotation and a lifeline secured to them.",
+    "Do not bring the propeller near the person; put the engine in neutral alongside."
+  ],
+  "sources": [
+    {
+      "title": "Crew Overboard (Boating Safety)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/boating-safety/crew-overboard/",
+      "accessed": "2026-12-05",
+      "supports": "Rescue tips: stop the boat's forward progress because every second away makes it harder to get back; get flotation such as a Lifesling to the person; take a head count; assign roles including a lookout to keep the victim in sight; show everyone where the lifesaving gear is and practice crew-overboard drills at the start of every season."
+    },
+    {
+      "title": "Emergency Preparation (Boating Safety Study Guide)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "accessed": "2026-12-05",
+      "supports": "Approaching from downwind so the swimmer is between the boat and the wind is the better way (more ability to maneuver, less time), while placing the boat upwind gives a lee but risks floating over the person; getting the person aboard is difficult if hurt, weak or unconscious, using Lifeslings, swim platforms or ladders; never have anyone go into the water without flotation and a lifeline; life jackets with whistles and waterproof flashlights; in immediate danger hail the Coast Guard on VHF 16 with Pan-Pan or Mayday; treat anyone pulled from cold water for hypothermia and get them to a medical facility."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511E), 2026 edition, 'Falling overboard', pp. 52-53",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Sound the alarm, slow down and stop, throw something that floats (it also marks the spot), assign one person to constantly watch the person in the water, recover with a floating heavy line or a lifebuoy on a line and always on the windward side; go slow, know where the person is and keep the propeller far away; recover with the engine in neutral; have a reboarding device such as a ladder or lifting harness."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/boating-safety/crew-overboard/",
+      "anchors": [
+        "Get floatation to the person",
+        "Take a head count to see who fell overboard",
+        "having a lookout to keep the victim in sight"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "anchors": [
+        "approaching the swimmer from downwind",
+        "Never have anyone go into the water",
+        "Have lifejackets equipped with whistles and waterproof flashlights",
+        "hail the Coast Guard over VHF Channel 16",
+        "Any victim pulled from cold water should be treated"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "throw something that floats to the person",
+        "assign one person to constantly watch the person",
+        "back into the boat on the windward side",
+        "keep the propeller far away from them",
+        "With the engine in neutral, recover the victim"
+      ]
+    }
+  ],
+  "_notes": "Converted from the October procedure 'man-overboard', which was marked verified:false. Both BoatUS sources were re-opened and read today (the old crew-overboard address redirects to the URL cited) and Transport Canada's Safe Boating Guide was added, so the passage is now verified:true. Every original item is supported. The original 'call the Coast Guard if life-threatening' is worded as BoatUS has it (immediate danger; Mayday or Pan-Pan depending on urgency). BoatUS and Transport Canada agree on recovering with the person on the windward side of the boat; the Williamson-turn box in the Transport Canada guide says 'bring the boat upwind of the person', which conflicts with the guide's own sentence, so the passage follows the windward-side version and gives the trade-off BoatUS describes. The recovery turns themselves (Anderson, Williamson, quick-stop) are not described; the choice depends on the boat and conditions."
+}

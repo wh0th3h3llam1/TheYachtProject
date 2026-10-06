@@ -1,0 +1,95 @@
+{
+  "id": "carbon-monoxide",
+  "title": "Carbon monoxide (CO) alarm or suspected CO poisoning",
+  "hazard_types": [
+    "co"
+  ],
+  "text": "Carbon monoxide (CO) has no color, smell or taste. Early poisoning looks like seasickness, flu or too much alcohol: headache, nausea, dizziness, weakness, irritated eyes, tiredness or confusion. Treat a CO alarm, or these symptoms in anyone aboard, as real.\n1. Protect yourself first. The affected person may be in a space with a high level of CO, which puts rescuers in danger too.\n2. Get everyone into the open air right away.\n3. Stop the source if you can: shut down the engine, generator, heater or stove.\n4. Ventilate the space if that is possible.\n5. Watch the affected people. Give oxygen if you carry it. If someone is not breathing, start rescue breathing or CPR and continue until medical help arrives.\n6. Get medical help. The U.S. Coast Guard says to seek medical attention unless you are sure it is not CO, and UK accident investigators whenever CO poisoning is suspected; one generator maker's manual says if symptoms persist.\n7. Find where the CO came from, and have the exhaust or ventilation fault put right before the equipment runs again.\nIf you smell exhaust, CO is present, so act at once; CO can also be present with no smell at all. A diesel generator maker notes that diesel exhaust is not as toxic as gasoline exhaust but still contains CO, and a leaking diesel-fueled cabin heater killed two men on a moored cruiser.\nAfterward, keep fresh air moving through the boat, run the exhaust blowers whenever the generator runs, and replace CO alarms when their maker says to.",
+  "do_not": [
+    "Do not ignore any CO alarm.",
+    "Do not put the symptoms down to seasickness, flu or drink until CO has been ruled out.",
+    "Do not sit, teak surf or hang on the back deck or swim platform while the engines are running.",
+    "Do not restart the equipment that produced the CO until it has been inspected and repaired."
+  ],
+  "sources": [
+    {
+      "title": "Carbon Monoxide: How to Protect Others & Yourself (Boating Safety Division)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-protect.php",
+      "accessed": "2026-12-05",
+      "supports": "Treat seasickness-like symptoms as possible CO poisoning, get the person into fresh air immediately and seek medical attention unless sure it is not CO; if you smell exhaust CO is present, though it can be present without the smell; do not ignore any alarm; keep fresh air circulating, run exhaust blowers whenever the generator operates and replace alarms as the maker recommends; never sit, teak surf or hang on the back deck or swim platform while the engines run."
+    },
+    {
+      "title": "Carbon Monoxide: The Dangers of Carbon Monoxide (Boating Safety Division)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-dangers.php",
+      "accessed": "2026-12-05",
+      "supports": "CO is colorless, odorless and tasteless; early symptoms (irritated eyes, headache, nausea, weakness, dizziness) are confused with seasickness or intoxication; emergency treatment list: proceed with caution because the victim may be in an area of high CO, ventilate, evacuate to fresh air, observe, give oxygen if available, contact medical help, rescue breathing or CPR, shut off sources, repair exhaust or ventilation problems and investigate the source."
+    },
+    {
+      "title": "Safety flyer to the recreational craft industry and pleasure craft users: carbon monoxide poisoning on the sports cruiser Emma Louise (published 27 April 2023)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/government/publications/safety-lessons-be-alert-to-carbon-monoxide-accumulating-on-your-boat/safety-flyer-to-the-recreational-craft-industry-and-pleasure-craft-users",
+      "accessed": "2026-12-05",
+      "supports": "Symptoms can resemble a cold, the flu or a hangover and include tiredness and confusion; if CO poisoning is suspected, stop the source immediately, move to the open air and seek medical attention; do not ignore a sounding alarm."
+    },
+    {
+      "title": "Safety warning about carbon monoxide poisoning after the loss of 2 lives on the motor cruiser Diversion (Safety Bulletin 2/2020, summary page)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/maib-reports/safety-warning-about-carbon-monoxide-poisoning-after-the-loss-of-2-lives-on-the-motor-cruiser-diversion",
+      "accessed": "2026-12-05",
+      "supports": "A diesel-fuelled cabin heater leaked exhaust into the cabin of a moored motor cruiser and two men died of carbon monoxide poisoning; no CO alarm was fitted."
+    },
+    {
+      "title": "Operators Manual: D-NET Diesel Generators 22.0/17.0 EDE (Publication No. 053852)",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Diesel exhaust is not as toxic as gasoline exhaust but carbon monoxide is present in it; anyone with symptoms should get into fresh air immediately and seek medical attention if symptoms persist; shut down the unit and do not restart it until it has been inspected and repaired."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-protect.php",
+      "anchors": [
+        "Treat symptoms of seasickness as possible CO poisoning",
+        "if you smell exhaust fumes, CO is also present",
+        "Run exhaust blowers whenever the generator is operating",
+        "Do not ignore any alarm"
+      ]
+    },
+    {
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-dangers.php",
+      "anchors": [
+        "an area of high CO concentration",
+        "Evaluate the situation and ventilate the area if possible",
+        "Administer oxygen, if available",
+        "Shut off potential sources of CO, if possible"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/safety-lessons-be-alert-to-carbon-monoxide-accumulating-on-your-boat/safety-flyer-to-the-recreational-craft-industry-and-pleasure-craft-users",
+      "anchors": [
+        "stop the source immediately, move to the open air",
+        "cold, the flu or a hangover"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/maib-reports/safety-warning-about-carbon-monoxide-poisoning-after-the-loss-of-2-lives-on-the-motor-cruiser-diversion",
+      "anchors": [
+        "The diesel fuelled heater had been leaking exhaust fumes",
+        "no carbon monoxide alarm was fitted"
+      ]
+    },
+    {
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "anchors": [
+        "carbon monoxide gas is present in diesel exhaust fumes",
+        "If symptoms persist, seek medical attention",
+        "until it has been inspected and repaired"
+      ]
+    }
+  ],
+  "_notes": "Converted from the October procedure 'carbon-monoxide'. Its one source (the USCG CO protection page) was re-opened today and still supports every original item. Added today: the USCG emergency-treatment list, MAIB lessons, and what a diesel generator maker says about diesel exhaust. The original items 'keep everyone away from exhaust outlets' and 'get a free Vessel Safety Check' are prevention, not response, and now sit in 'co-alarms-and-prevention'. Sources differ on when to seek medical attention; the passage states each position. Westerbeke's 'do not restart until inspected and repaired' is written for its generator set; the last do_not applies it to whatever produced the CO. The Westerbeke title page reads Revision 5, March 2015, although the file name says rev4."
+}

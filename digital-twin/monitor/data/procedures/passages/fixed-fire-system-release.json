@@ -1,0 +1,119 @@
+{
+  "id": "fixed-fire-system-release",
+  "title": "Releasing a fixed engine-room fire extinguishing system",
+  "hazard_types": [
+    "fire"
+  ],
+  "text": "A fixed system floods the closed engine room with a gas that puts the fire out without anyone opening the hatch. It works only if the space is shut and the machinery stopped, and some gases are deadly to anyone still inside.\n1. Get everyone out of the engine room and count heads. Never release the system until you are sure the space is empty. Carbon dioxide at firefighting strength cannot support life; anyone caught inside when it goes off should hold their breath and leave immediately.\n2. Before the release, stop the engines, generator and ventilation fans, close the vents and hatches, and shut off the fuel.\n3. If the system is automatic, make sure it is discharging. If it is manually operated, set it off and check that it is discharging. On crewed vessels this is done on the skipper's order. Know the backup way to release it: on one ship a faulty remote release emptied only half the cylinders.\n4. Tell the Coast Guard that you have a fire and have released the system.\n5. With carbon dioxide, check that the gas really went: the cylinders should feel cold and their valves should show open.\n6. Keep the space shut and stay away from the vents.\nSystems differ in the gas used, in whether they release automatically, and in where the release is. Some clean agents (BoatUS names FM-200) are considered safe in occupied spaces; carbon dioxide and some others are not. Keep clear operating instructions posted beside the release, make sure the regular crew can work it, and remember that portable extinguishers are still needed.",
+  "do_not": [
+    "Do not release the system until everyone is out of the space and has been counted.",
+    "Do not leave engines or ventilation running when the system is released.",
+    "Do not open the space after the release to see whether it worked.",
+    "Do not enter a space that has been flooded with extinguishing gas until it has been thoroughly ventilated."
+  ],
+  "sources": [
+    {
+      "title": "MGN 354 (M+F) Fishing and Small Vessels - Safe Operation of Fixed CO2 Gas Fire Extinguishing Systems",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/5d8cd2f7ed915d556efe16d4/MGN_354.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Paragraphs 2.3-2.7 and 2.11: CO2 at flooding concentration cannot support life; no discharge until everyone has left and a full head count is taken; vent flaps closed and sealed, fan stops and quick-closing fuel valves operated, machinery shut down; crew competent in remote and local operation; anyone caught inside holds their breath and leaves. 2.1: inform the Coastguard. 3.2: check the cylinders are cold and release valves open. 3.3: keep clear of vent flaps. 3.5-3.6: entry only with breathing apparatus or after thorough ventilation. 4.1: display operating instructions near the controls."
+    },
+    {
+      "title": "Boat Crew Handbook - Boat Operations (BCH 16114.1, December 2017), Chapter 5: Rescue, Assistance, and Fire Fighting",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Section H.6 steps 1-2: on an engine compartment fire shut off all engines, generators and ventilation; if the boat has an automatic extinguishing system ensure it is discharging, and if it is manually operated, operate it and check that it is discharging."
+    },
+    {
+      "title": "Passenger vessel fire and evacuation (safety lesson, last updated 14 March 2024)",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/news/safety-lessons/ferry-fire-evacuation-busy-harbour",
+      "accessed": "2026-12-05",
+      "supports": "Account of an engine-compartment fire on a 16-metre vessel: the master closed the fuel shut-offs and engine-room vents, shut down the engines and then activated the fixed firefighting system, which extinguished the fire with minimal damage."
+    },
+    {
+      "title": "Domestic Commercial Vessel Emergency Procedures Idea Generator (AMSA 581): Fire, Smoke - No Fire and Abandon Ship cards",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/sites/default/files/amsa581-emergency-procedures-flipchart.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Fire card: if the fire is in the engine room, ensure the engine room is clear of personnel and set off the fire smothering system on the order of the master."
+    },
+    {
+      "title": "MAIB Safety Digest 2/2022: 'Leave it be' (river ferry engine fire), pp. 14-15, and Safety Bulletin SB1/2022 (Finnmaster CO2 system), pp. 55-59",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://assets.publishing.service.gov.uk/media/633a9ec08fa8f5064789737e/2022-SD2-SafetyDigest.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Safety Bulletin SB1/2022: a remotely activated CO2 system discharged only half its cylinders because pilot hoses were blocked, and the operator then made sure crews knew the manual activation procedure for when the pilot system fails. 'Leave it be': the engine was shut down and the compartment sealed before the fixed CO2 system was released."
+    },
+    {
+      "title": "Dealing with Fires (Boating Safety Study Guide, Boating Equipment chapter)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "'Fixed Systems in the Engine Room' and Halon alternatives: an automatic system triggered by a rise in temperature can discharge before the crew reacts; FM-200 is considered safe for occupied spaces whereas FE-241 is not as safe."
+    },
+    {
+      "title": "Small Commercial Vessel Safety Guide (TP 14070), 'Fire Safety', 'Fire prevention tips' and 'Controlling a Fire'",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "'Fire Safety': an engine-space fire must be fought without opening the access hatch or door, by a discharge port or a marine-certified fixed system; even with a fixed system the required portable extinguishers must still be carried."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/5d8cd2f7ed915d556efe16d4/MGN_354.pdf",
+      "anchors": [
+        "a full head count has been taken",
+        "should be cold to the touch",
+        "hold their breath and leave the space immediately"
+      ]
+    },
+    {
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "anchors": [
+        "equipped with an automatic extinguishing system, ensure it is discharging",
+        "shut off all engines, generators, and ventilation systems"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/news/safety-lessons/ferry-fire-evacuation-busy-harbour",
+      "anchors": [
+        "closed the fuel shut offs, closed the engine room vents",
+        "activate the fixed firefighting system"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/sites/default/files/amsa581-emergency-procedures-flipchart.pdf",
+      "anchors": [
+        "ensure engine room clear of personnel",
+        "set off Fire Smothering System on order from Master"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/633a9ec08fa8f5064789737e/2022-SD2-SafetyDigest.pdf",
+      "anchors": [
+        "Only half of the assigned CO2 cylinders discharged",
+        "procedures for the manual activation of CO2 fire extinguishing systems"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "safe for use in occupied spaces",
+        "An automatic system, activated by a rise in temperature"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "you must also carry the required portable extinguishers",
+        "without needing to open the engine space access"
+      ]
+    }
+  ],
+  "_notes": "The detailed pre-release and post-release steps come from MCA guidance written for CO2 systems on fishing and small vessels; yacht systems are often clean-agent and automatic, so the passage says systems differ and tells crews to keep operating instructions posted at the release. No source read states how a particular yacht system's manual release is operated, or a hold time before opening for clean agents. The 'portable extinguishers are still needed' line rests on Transport Canada (a Canadian requirement)."
+}

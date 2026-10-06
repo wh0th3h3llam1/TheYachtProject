@@ -1,0 +1,96 @@
+{
+  "id": "mayday-voice-call",
+  "title": "Making a Mayday voice call on VHF channel 16",
+  "hazard_types": [
+    "general"
+  ],
+  "text": "Use Mayday only when a person or the boat is in grave and imminent danger and needs help, such as a fire, sinking or a life-threatening medical emergency. If the problem is urgent but not immediately life-threatening, use Pan-Pan instead.\n1. If the radio has a red DSC distress button that has been set up, send that alert first.\n2. Set the radio to channel 16 on high power, press the microphone button, and speak slowly and clearly.\n3. Say \"Mayday, Mayday, Mayday.\"\n4. Say \"This is\", then the boat's name three times and its call sign or registration number once. UK guidance adds the MMSI number.\n5. Say \"Mayday\" and the boat's name once more.\n6. Give your position: latitude and longitude, or the bearing and distance to a well-known landmark.\n7. Say what is wrong, what help you need, and how many people are aboard, including anyone injured.\n8. Add anything that helps rescuers find you, such as the boat's length, type and hull color, then say \"Over.\"\n9. Release the button and listen. If nobody answers, repeat the call at intervals and give your position every time.\n10. Stay by the radio if you can; rescuers can home in on your signal. If there is still no answer, try other channels and switch on the EPIRB if you carry one.\nAuthorities list these items in slightly different orders. A U.S. Coast Guard guide, for example, puts the number of people before the nature of the distress. Transport Canada suggests keeping a laminated script next to the radio.",
+  "do_not": [
+    "Do not use Mayday for a radio check or for anything that is not a real emergency; false distress calls are illegal.",
+    "Do not leave out your position; give it in every transmission.",
+    "Do not leave the radio after sending the call if you are able to stay by it."
+  ],
+  "sources": [
+    {
+      "title": "Radio Information For Boaters (Navigation Center)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.navcen.uscg.gov/radio-information-for-boaters",
+      "accessed": "2026-12-05",
+      "supports": "The channel 16 Mayday procedure item by item (Mayday three times, 'this is', vessel name three times and call sign or registration once, position by latitude and longitude or bearing and distance to a well-known landmark, nature of distress, assistance desired, number of persons, other information, 'over'); stay by the radio so rescuers can home on the signal; repeat at intervals until answered; activate the EPIRB if no one responds; Mayday radio checks and hoaxes are prosecuted."
+    },
+    {
+      "title": "A Boater's Guide to the Federal Requirements for Recreational Boats (revised November 2023)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Its VHF MAYDAY list puts the number of persons on board before the nature of distress and the assistance desired; with a DSC radio press the red DSC button first and use the voice Mayday procedure on channel 16 if no reply comes; false distress alerts are unlawful."
+    },
+    {
+      "title": "Marine Communications (Boating Safety Study Guide, Boating Equipment chapter)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/marine-communication/",
+      "accessed": "2026-12-05",
+      "supports": "Mayday is only for a person or boat threatened by grave or imminent danger; turn the VHF to channel 16 and high power; speak slowly and clearly; if there is no response keep sending, give the position with every transmission and scan other channels; say Pan-Pan instead when the emergency is not immediately life threatening."
+    },
+    {
+      "title": "GMDSS VHF DSC procedures for small boat users (updated 24 July 2024)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+      "accessed": "2026-12-05",
+      "supports": "Distress is only for grave and imminent danger when assistance is required; send the DSC alert, then transmit the Mayday call and message on channel 16, which in UK guidance includes the MMSI and position preferably as latitude and longitude; low power first except for distress."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511E), 2026 edition, 'How to call for help' and 'How to make a distress call', p. 51",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Mayday only when someone is in immediate danger (life-threatening medical emergency, sinking, fire on board) and Pan-Pan when urgent but not life-threatening; the Mayday call content; wait for a response and repeat if there is none; keep a laminated script close to the VHF radio; false distress signals are illegal."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.navcen.uscg.gov/radio-information-for-boaters",
+      "anchors": [
+        "Stay by the radio if possible",
+        "Repeat at intervals until an answer is received",
+        "distance to a well-known landmark",
+        "Activate your EPIRB"
+      ]
+    },
+    {
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "anchors": [
+        "Number of persons onboard",
+        "Nature of distress (e.g., sinking, fire)",
+        "use the VHF MAYDAY procedure"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/marine-communication/",
+      "anchors": [
+        "threatened by grave or imminent danger",
+        "turn your VHF to Channel 16 and high power",
+        "give your position with every transmission",
+        "scan through the other channels"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+      "anchors": [
+        "in the event of grave and imminent danger",
+        "or after about 15 seconds, transmit the distress call",
+        "try low power first except for distress"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "keep a laminated script close to your VHF radio",
+        "the nature of your emergency",
+        "Sending false distress signals is illegal"
+      ]
+    }
+  ],
+  "_notes": "New passage. The item order follows the Coast Guard Navigation Center page (also the order in the MCA and Transport Canada versions); the Coast Guard's own Boater's Guide lists number of persons before nature of distress, which the passage says. 'Try other channels' is from BoatUS, which also suggests Coast Guard channel 22A; the Navigation Center page says to repeat the call on an HF radio if one is fitted and to activate the EPIRB. Sending the DSC alert first is from the MCA page and the Boater's Guide. The Navigation Center URL cited is the address requested; the server reports the same page as navcen.uscg.gov:443."
+}

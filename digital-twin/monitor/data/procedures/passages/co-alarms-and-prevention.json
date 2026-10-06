@@ -1,0 +1,141 @@
+{
+  "id": "co-alarms-and-prevention",
+  "title": "Preventing carbon monoxide build-up: alarms, ventilation and exhaust habits",
+  "hazard_types": [
+    "co"
+  ],
+  "text": "Carbon monoxide (CO) cannot be seen, smelled or tasted, so prevention depends on alarms, fresh air and habits.\n1. Fit CO alarms where people spend time and CO can collect: sleeping cabins, the saloon, and an enclosed bridge or covered cockpit.\n2. Choose alarms made for boats. UK investigators point to standard EN 50291-2 and BoatUS to the UL 2034 marine mark. Fit them as the maker instructs, away from hatches, doors and dead-air corners.\n3. Press the test button and check the batteries before each trip. Replace alarms when the maker says to.\n4. Keep fresh air moving through the boat, including under canvas covers and awnings. Run the exhaust blowers whenever the generator runs.\n5. Know where the engine and generator exhaust outlets are. Keep them unobstructed and keep people away from them.\n6. Expect CO to build up when the boat is stopped, idling or moving slowly, tied alongside another boat or a wall, or when a tail wind or a neighbor's exhaust blows aboard. It can also accumulate under way, and it can stay at dangerous levels after the engines are off.\n7. Tell guests what the symptoms are and where CO may collect.\n8. Keep engines, generators and heaters serviced. An owner-installed diesel cabin heater that was never professionally checked or serviced leaked exhaust and killed two people. In the U.S., the Coast Guard also suggests a free Vessel Safety Check.\nGuidance differs for diesel boats. BoatUS reports that the ABYC detector recommendation covers boats with gasoline engines or generators, because diesels are much less likely to produce deadly CO levels. A diesel generator maker and UK investigators still call for alarms.",
+  "do_not": [
+    "Do not ignore a CO alarm or silence it without finding the cause.",
+    "Do not run an engine, generator or fuel-burning heater in a space that is not well ventilated.",
+    "Do not let anyone sit or hang on the back deck or swim platform while the engines are running, or go under a swim platform where exhaust outlets are unless the area has been ventilated.",
+    "Do not block the exhaust outlets, for example with an inflatable toy stowed against the transom."
+  ],
+  "sources": [
+    {
+      "title": "Carbon Monoxide: How to Protect Others & Yourself (Boating Safety Division)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-protect.php",
+      "accessed": "2026-12-05",
+      "supports": "Maintain fresh air circulation and run exhaust blowers whenever the generator operates; know where the exhaust outlets are and keep everyone away; never sit or hang on the back deck or swim platform while engines run, never enter areas under swim platforms unless ventilated; install and maintain CO alarms, do not ignore any alarm, replace as the maker recommends; get a free Vessel Safety Check."
+    },
+    {
+      "title": "Carbon Monoxide: Where CO May Accumulate (Boating Safety Division)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-acummulate.php",
+      "accessed": "2026-12-05",
+      "supports": "CO accumulates in poorly ventilated canvas enclosures, from blocked exhaust outlets, from another vessel's exhaust, and at slow speeds, while idling or stopped; it can remain at dangerous levels after the engine is no longer running."
+    },
+    {
+      "title": "Carbon Monoxide: Helpful Checklists (Boating Safety Division)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-checklist.php",
+      "accessed": "2026-12-05",
+      "supports": "Each trip: educate all passengers about the symptoms and where CO may accumulate, be aware of other boats' exhaust when docked or rafted, test each CO alarm with its test button; yearly: have engines and generators properly tuned and maintained."
+    },
+    {
+      "title": "Safety flyer to the recreational craft industry and pleasure craft users: carbon monoxide poisoning on the sports cruiser Emma Louise (published 27 April 2023)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/government/publications/safety-lessons-be-alert-to-carbon-monoxide-accumulating-on-your-boat/safety-flyer-to-the-recreational-craft-industry-and-pleasure-craft-users",
+      "accessed": "2026-12-05",
+      "supports": "CO alarms are essential where CO can accumulate, such as cabins and cockpits; prefer alarms meeting BS EN 50291-2:2010, fit them to the maker's guidance, test with the test button and do not ignore them; CO can accumulate even under way; ventilate all spaces including under a canopy or awning; keep exhaust outlets clear of obstructions (an inflatable on the transom funnelled exhaust into the cockpit)."
+    },
+    {
+      "title": "Safety warning about carbon monoxide poisoning after the loss of 2 lives on the motor cruiser Diversion (Safety Bulletin 2/2020, summary page)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/maib-reports/safety-warning-about-carbon-monoxide-poisoning-after-the-loss-of-2-lives-on-the-motor-cruiser-diversion",
+      "accessed": "2026-12-05",
+      "supports": "A diesel-fuelled heater installed by the owner, never professionally checked or serviced, leaked exhaust and killed two men; no CO alarm was fitted; the bulletin stresses CO alarms on boats with enclosed accommodation."
+    },
+    {
+      "title": "Emergency Preparation (Boating Safety Study Guide)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "accessed": "2026-12-05",
+      "supports": "ABYC recommends CO detectors on boats with enclosed accommodation and a gasoline generator or gasoline inboard engine, and diesel engines are not included because they are much less likely to produce deadly CO; a proper marine detector has the UL 2034 marine mark; place detectors in sleeping areas, saloons and an enclosed fly-bridge, away from hatches, doors and dead-air corners; investigate when a newer alarm sounds."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511E), 2026 edition, 'Be aware of carbon monoxide dangers', p. 34",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Only idle the engine in well-ventilated areas because a tail wind can carry CO back on board; use fuel-burning engines and appliances only in well-ventilated areas; ventilate areas with canvas tops; use a marine-grade CO detector and check its batteries before every trip; CO builds up when two vessels are tied together, alongside a seawall, or when an engine or appliance runs while the boat is not moving."
+    },
+    {
+      "title": "Operators Manual: D-NET Diesel Generators 22.0/17.0 EDE (Publication No. 053852)",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "accessed": "2026-12-05",
+      "supports": "A diesel generator maker recommends CO detectors in the living and sleeping quarters, says not to run the generator unless the boat has a functioning marine CO detector, and says to run blowers when the generator or engine is running."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-protect.php",
+      "anchors": [
+        "Maintain fresh air circulation throughout the boat",
+        "keep everyone away from these areas",
+        "Replace alarms as recommended by the alarm manufacturer",
+        "Get a Vessel Safety Check"
+      ]
+    },
+    {
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-acummulate.php",
+      "anchors": [
+        "At slow speeds, while idling, or stopped",
+        "Blocked exhaust outlets",
+        "Another vessel's exhaust"
+      ]
+    },
+    {
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-checklist.php",
+      "anchors": [
+        "Educate all passengers about the symptoms of CO poisoning",
+        "Test the operation of each CO alarm"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/safety-lessons-be-alert-to-carbon-monoxide-accumulating-on-your-boat/safety-flyer-to-the-recreational-craft-industry-and-pleasure-craft-users",
+      "anchors": [
+        "meet safety standard BS EN 50291-2:2010",
+        "test them routinely using the test button",
+        "including those under a canopy or awning",
+        "exhaust outlets are clear from obstructions"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/maib-reports/safety-warning-about-carbon-monoxide-poisoning-after-the-loss-of-2-lives-on-the-motor-cruiser-diversion",
+      "anchors": [
+        "had not been professionally checked",
+        "no carbon monoxide alarm was fitted"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "anchors": [
+        "much less likely to produce deadly levels of CO",
+        "UL 2034 marine mark",
+        "near hatches or doors where fresh air might distort readings",
+        "Sleeping areas, main saloons, an enclosed fly-bridge"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "A tail wind can easily carry CO back",
+        "Use a marine-grade CO detector and check its batteries",
+        "2 vessels are tied to each other"
+      ]
+    },
+    {
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "anchors": [
+        "CARBON MONOXIDE DETECTORS in the living/sleeping quarters",
+        "equipped with a functioning marine carbon monoxide",
+        "Run blowers when running the generator set or engine"
+      ]
+    }
+  ],
+  "_notes": "New passage; it also carries the prevention items moved out of the October procedure 'carbon-monoxide' (keep people away from exhaust outlets, Vessel Safety Check). The ABYC position is given as BoatUS reports it (a recommendation dated 1 August 1998); ABYC's own standard was not read today, so the passage attributes the statement to BoatUS. The BoatUS page also gives CO at source as 10,000 to 100,000 ppm for a gasoline engine and 1,000 ppm for a diesel; the figures are not used in the text. Alarm standards named are the ones each source names (EN 50291-2 in the UK, UL 2034 marine in the U.S.); no source read compares them."
+}

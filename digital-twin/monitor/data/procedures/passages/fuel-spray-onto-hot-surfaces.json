@@ -1,0 +1,98 @@
+{
+  "id": "fuel-spray-onto-hot-surfaces",
+  "title": "Fuel or oil spraying onto hot engine surfaces",
+  "hazard_types": ["fuel", "fire"],
+  "text": "Fuel, lube oil or hydraulic oil escaping under pressure can spray onto the exhaust, turbocharger or other hot engine parts and ignite. Investigators say this has caused a large number of engine-room fires. Exhaust parts can run above 600 °F, hotter than the roughly 428 °F at which diesel fuel ignites by itself.\nFirst signs in reported cases were a fire alarm, smoke from the engine-room vents, an engine losing power, or a low-level alarm on a hydraulic tank. One skipper first saw the fire on the engine-room camera.\n1. Stop the engines at once. In one towboat fire this also stopped the engine-driven pumps and cut off the spraying oil.\n2. Shut off the fuel supply, using the emergency fuel shutoffs if the boat has them.\n3. Cut off the air. Stop the engine-room fans and close vents, hatches and doors. Keep the space closed.\n4. Send a distress call early.\n5. Get everyone into life jackets and away from the smoke.\n6. Do not count on handheld extinguishers once the fire has taken hold. In one case handheld units and hoses did little, and in another the captain could not reach the base of the fire from the door. Use the fixed extinguishing system if one is fitted, and consider leaving the boat if the fire cannot be controlled.\n7. After the fire is out, exhaust insulation may still be hot. In one case the fire brigade cooled it with water as a precaution against re-ignition.\nIn two of these cases the fire went out after the crew cut off its fuel and air.",
+  "do_not": [
+    "Do not keep an engine running while fuel or oil is spraying.",
+    "Do not open engine room doors or hatches once they are closed; air feeds the fire.",
+    "Do not rely on handheld extinguishers against an established engine-room fire.",
+    "Do not block or disable remote fuel shutoff valves."
+  ],
+  "sources": [
+    {
+      "title": "Engine Room Fire aboard Towing Vessel Desperado (Marine Investigation Report MIR-24-18)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2418.pdf",
+      "accessed": "2026-12-05",
+      "supports": "A ruptured hydraulic hose sprayed oil onto the hot exhaust manifold and turbocharger; a fire alarm and a hydraulic tank low-level alarm sounded and the captain saw smoke; he stopped the main engines, which stopped the engine-driven hydraulic pumps and the spray; the crew closed hatches, ventilation and the emergency fuel shut-off valves; dry chemical discharged from the door could not reach the base of the fire; mayday by VHF and evacuation; removing the fuel and oxygen limited the damage and extinguished the fire."
+    },
+    {
+      "title": "Engine Room Fire aboard Towing Vessel Miss Dorothy (Marine Investigation Report MIR-22/05)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2205.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Spraying or atomized diesel fuel ignited on an uninsulated exhaust header; diesel autoignition temperature of 428 F and exhaust components often above 600 F; handheld extinguishers and water hoses did little against the well-established fire; fuel shutoff valves were found open afterward; lesson to keep flammable liquids from coming into contact with hot surfaces."
+    },
+    {
+      "title": "Safety Digest 1/2020 (Cases 2, 6 and 11)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/876845/2020-SD1-MAIBSafetyDigest.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Case 2: fuel sprayed from a failed compression joint; shutting off fuel to both engines, shutting ventilation flaps and stopping fans put the fire out, and hot exhaust lagging was cooled with water against re-ignition. Case 6: a turbocharger oil pipe failed, the engine lost power, the skipper saw the fire on CCTV, passengers in lifejackets mustered clear of the smoke, and vent flaps that did not seal let the fire smoulder. Case 11: engine shut down, fuel isolated, ventilation closed, distress call and fixed system; pressurised oil and fuel spraying onto a hot surface has caused a large number of engine room fires."
+    },
+    {
+      "title": "Maritime Safety Awareness Bulletin Issue 11 (March 2020): Fire prevention on vessels",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/sites/default/files/maritime-safety-awareness-bulletin-issue-11.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Case study: fuel spraying from a leaking flange contacted a hot engine surface and the vessel was abandoned; quick-closing fuel valves must operate correctly and blocking or disabling them is an unacceptable safety risk."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), Chapter 5: Fire Safety Equipment and Controlling a Fire",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "For a fire in the engine space: stop the engine, shut off the fuel source and close the engine space ventilation; send out a distress signal; people not fighting the fire put on lifejackets; consider evacuation if the fire cannot be brought under control; engine-space fires should be fought without opening the access hatch or door."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2418.pdf",
+      "anchors": [
+        "he immediately shut down the main propulsion engines",
+        "secure ventilation and the emergency fuel shut off valves",
+        "close the hatches and ventilation to the space",
+        "prompt actions to remove the fuel and oxygen sources",
+        "steering gear hydraulic tank low level alarm"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2205.pdf",
+      "anchors": [
+        "uninsulated exhaust header acted as an ignition point",
+        "these did little to suppress the well-established fire",
+        "from coming into contact with hot surfaces",
+        "higher than 600°F"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/876845/2020-SD1-MAIBSafetyDigest.pdf",
+      "anchors": [
+        "off the fuel supply to both engines",
+        "as a precaution against re-ignition",
+        "spraying onto a hot surface",
+        "the skipper saw on the CCTV",
+        "compartment ventilation flaps did not seal"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/sites/default/files/maritime-safety-awareness-bulletin-issue-11.pdf",
+      "anchors": [
+        "spraying from a leaking flange came in",
+        "Blocking or disabling these valves is"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "stop the engine, shut off the fuel source",
+        "Send out a distress signal",
+        "Consider evacuation if the fire is spreading quickly",
+        "without needing to open the engine space access hatch"
+      ]
+    }
+  ],
+  "_notes": "The cases are commercial vessels (two towing vessels, a tug, a wind farm vessel, a passenger catamaran); the passage carries over the actions that worked. A yacht may not have remote fuel shutoffs, vent closures or a fixed system, so those steps are worded 'if the boat has them'. The exact temperatures (428 F, 600 F) come from the Miss Dorothy report only. Overlaps with the engine-room-fire passages written by another cluster; this one is limited to the spray scenario."
+}

@@ -1,0 +1,106 @@
+{
+  "id": "monitoring-camera-lost",
+  "title": "Engine room camera feed lost: treat it as a warning until the space is checked",
+  "hazard_types": ["camera_loss"],
+  "text": "No maritime authority publishes a procedure for a lost monitoring camera. These steps apply, by analogy, what authorities say about unattended spaces, alarm systems, and engine room fires.\n1. Treat an unexplained loss of the engine room picture as a possible warning, not just a fault. In a fire investigated by US authorities, the first sign of a fire in an unattended space was that its camera feed was no longer visible on a monitor. The recording showed smoke cutting visibility and ash coating the lens.\n2. Check for the early signs of an engine fire that boating safety guidance lists: a burning smell, loss of engine power, or smoke. UK guidance says no alarm system is fully reliable on its own, so also look at what the remaining alarms, gauges, and cameras show.\n3. If anything suggests fire, do not open the engine room door or hatch to look. Opening it feeds the fire fresh air. Keep it shut and use the fixed extinguishing system or a fire port.\n4. If nothing suggests fire, send someone to look at the space. On merchant ships, a person entering an unattended machinery space alone reports before going in and on leaving; on a yacht, tell someone aboard.\n5. Until the camera works again, cover the gap with visits in person. The same UK guidance, written for fishing vessels, treats cameras as an extra aid and has spaces without a bilge alarm checked several times a day. How often to visit depends on the yacht and on which sensors still cover the space.\n6. Repair or replace the camera right away instead of leaving it for later.",
+  "do_not": [
+    "Do not assume a lost camera picture is only a technical fault until the space has been checked.",
+    "Do not open the engine room door or hatch to look if there is any sign of fire.",
+    "Do not rely on the remaining sensors alone while the camera is out; add checks in person."
+  ],
+  "sources": [
+    {
+      "title": "Marine Investigation Report MIR-23-23: Fire aboard Tank Vessel S-Trust (sections 1.2, 1.3.1 and 2)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2323.pdf",
+      "accessed": "2026-12-05",
+      "supports": "With no one stationed on the bridge, the first indication of the fire was the loss of the closed-circuit camera feed to a monitor; the master went to investigate, smoke came out when he opened the door and he closed it; the video showed visibility dropping and the lens becoming covered in ash."
+    },
+    {
+      "title": "Study Guide: Dealing with Fires (web page), Fighting Fires and engine compartment fires",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "Engine fires typically begin with a warning such as a burning smell, loss of engine power or smoke; opening an engine compartment hatch to look for a fire feeds it fresh oxygen; leave the hatch closed and fight the fire with a fixed extinguisher or through a fire port."
+    },
+    {
+      "title": "Safer Seas Digest 2023: Lessons Learned from Marine Investigations (SPC-24-05), passenger vessel Spirit of Norfolk fire",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The lack of a fire detection system in the engine room delayed discovery of the fire and allowed it to grow, and opening the engine room door allowed the fire to spread."
+    },
+    {
+      "title": "MGN 165 Amendment 2 (F) Fishing vessels: risk of flooding (Introduction, Reducing the risk during operation, Additional equipment)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "accessed": "2026-12-05",
+      "supports": "No alarm or pumping system is fully reliable on its own and regular checks are good practice; compartments not fitted with bilge alarms should be checked several times a day; CCTV is listed as optional additional equipment for seeing water ingress."
+    },
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (COSWP), 2026 edition, section 20.4 Unmanned machinery spaces",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "A person entering an unmanned machinery space alone must report before entering, at regular intervals while inside, and on leaving."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), Chapter 14 Planned Maintenance",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "Faulty gear or equipment should be taken care of right away: repaired, replaced or taken out of service."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2323.pdf",
+      "anchors": [
+        "The first indication crewmembers had of a possible fire",
+        "so he went up to the bridge to investigate",
+        "smoke came out and activated the smoke detector",
+        "The master quickly closed the door",
+        "the camera lens became covered in"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "a burning smell, a loss of engine power, or even",
+        "Opening an engine compartment hatch to look for a fire",
+        "The solution is to leave the hatch closed and fight"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "anchors": [
+        "detection system in the engine room delayed the",
+        "room door, allowing the fire to spread"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "anchors": [
+        "however efficient, is fully reliable on its own",
+        "compartments not fitted with bilge alarms several times a day",
+        "consider installing CCTV in positions throughout the vessel"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "Seafarers should enter or remain in an unmanned machinery space",
+        "they too should report to the deck officer before entry"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "Take care of faulty gear or equipment right away",
+        "repair it, replace it or take it out of service"
+      ]
+    }
+  ],
+  "_notes": "SUPPORT IS THIN AND BY ANALOGY; the passage says so in its first two sentences. No authority I could find addresses loss of a monitoring camera as such. The only direct evidence is one NTSB case (S-Trust, a tanker's unattended bridge, not an engine room) in which a lost CCTV feed was the first indication of a fire. Everything else is analogy: MGN 165 is flooding guidance for fishing vessels (alarm reliability, checking compartments without bilge alarms, CCTV as optional extra equipment); COSWP 20.4 is merchant-ship practice for entering unmanned machinery spaces; BoatUS Foundation and the NTSB Spirit of Norfolk case cover not opening an engine space when fire is suspected; Transport Canada's 'faulty gear right away' is general maintenance advice. In step 2, 'look at what the remaining alarms, gauges, and cameras show' is my inference from MGN 165's statement that no alarm or pumping system is fully reliable on its own; no source says it in those words. In step 4, 'on a yacht, tell someone aboard' is my adaptation of the COSWP reporting rule. No source gives an interval for visits while a camera is out, so none is stated. I found no authoritative source for feeling a door or hatch for heat before opening it, so that is not in the passage. The NTSB report does not say what made the feed disappear (the feed was noted lost about 1530; the lens was covered in ash by 1536), so the passage does not claim a cause."
+}

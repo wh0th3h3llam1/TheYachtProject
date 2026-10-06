@@ -1,0 +1,70 @@
+{
+  "id": "engine-restart-after-overheat",
+  "title": "Restarting an engine after it has overheated",
+  "hazard_types": [
+    "overheat"
+  ],
+  "text": "An engine that has overheated should stay stopped until it has cooled and the cause has been found and corrected.\n1. Let the engine cool. Do not touch hot parts, and keep the coolant filler cap closed until the engine is cold, because steam or scalding coolant can escape and burn you.\n2. Use the fault-finding table in the engine's manual to isolate the cause, and make the repair.\n3. Once the engine is cold, check the coolant level. Ease the filler cap round slowly so that any pressure bleeds off before you lift it away. Top up if needed and look for leaks.\n4. Check that the cooling-water seacock is open and the strainer is clean, and check the oil level as before any start.\n5. Restart only when the temperature is back within the normal range. Northern Lights, for example, says to restart its M864W-series generators after the gauge reads below 200 degrees F (94 degrees C).\n6. After starting, make sure raw water is flowing, check for leaks, and watch the temperature gauge closely. Shut down again if it climbs. Northern Lights says to shut those generators off above 205 degrees F (96 degrees C). Volvo Penta gives 75 to 95 degrees C as the normal range for its D1 and D2 engines. The figures for your engine may differ.\n7. If the temperature rises again, stop and repeat the fault-finding. Volvo Penta says to contact its dealer about faults you cannot solve.\nIf a generator shut itself down while the temperature gauge read normal, Northern Lights says to check the oil level, and not to restart but to call the dealer if the oil level is normal.",
+  "do_not": [
+    "Do not open the coolant filler cap until the engine has cooled.",
+    "Do not restart before the cause of the overheat has been found and corrected.",
+    "Do not keep running if the temperature climbs again after the restart."
+  ],
+  "sources": [
+    {
+      "title": "OM864W Operator's Manual, for models M864W, M864W3 and M864W3G (07/25): Before Starting, Shutdowns and Alarms, Servicing SP-14",
+      "publisher": "Northern Lights",
+      "url": "https://www.northern-lights.com/media/PDFs/manual_pdfs/OM864W.pdf",
+      "accessed": "2026-12-05",
+      "supports": "For these marine generator sets: shut off immediately above 205 F (96 C); isolate the cause with the trouble shooting guide; do not remove the fill cap of an overheated engine, let it cool and remove the cap slowly; make repairs and restart after the gauge registers below 200 F (94 C); watch the gauge and shut off again above 205 F, then repeat troubleshooting; if the shutdown tripped at normal temperature check the oil level and, if it is normal, do not restart and call the dealer; check oil level and sea strainer before starting."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40 (publication 7745857): Starting the engine, Checking instruments, Coolant level, Fault-tracing",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "For these Volvo Penta engines: stop the engine and allow it to cool before opening the filler cap, turn the cap slowly to release pressure, coolant level between MAX and MIN when cold; open the cooling water intake sea cock before starting and check instruments directly after starting; normal operating temperature is 75 to 95 C; investigate and correct the malfunction after a temperature alarm; contact the dealer for faults you cannot solve."
+    },
+    {
+      "title": "Operators Manual, D-NET Diesel Generators 22.0/17.0 EDE 60 Hz and 17.0/13.5 EDE 50 Hz (Publication No. 053852): Safety Instructions, Raw Water Pump, Engine Troubleshooting",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "accessed": "2026-12-05",
+      "supports": "For these Westerbeke generators: after an overheat allow the engine to cool before touching it or checking the coolant because steam can cause injury; for high coolant temperature check the coolant level, add coolant and check for leaks; make sure raw water flow is present at start-up."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.northern-lights.com/media/PDFs/manual_pdfs/OM864W.pdf",
+      "anchors": [
+        "isolate the cause of the overheat",
+        "remove the water fill cap of an overheated engine",
+        "Make repairs and restart after the temperature",
+        "Check the engine crankcase oil level",
+        "check and clean the sea strainer",
+        "turn off the unit if the temperature rises above"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Stop the engine and allow it to cool",
+        "Turn the filler cap slowly counter clockwise and let",
+        "Normal operating temperature is between",
+        "always contact the Volvo Penta dealership",
+        "Open the cooling water intake sea cock"
+      ]
+    },
+    {
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "anchors": [
+        "allow the engine to cool before touching the engine",
+        "Steam can cause injury or death",
+        "Check system coolant level",
+        "make sure raw water flow is present at"
+      ]
+    }
+  ],
+  "_notes": "New passage. The restart and shut-off temperatures are specific to the Northern Lights M864W-series generator sets and the normal range to Volvo Penta D1/D2 engines; they are attributed as examples and the text says other engines differ. No source read gives a general cool-down time before restart, so none is stated. The Northern Lights manual prints the figures as 200 and 205 degrees F (94 and 96 degrees C). No Yanmar manual could be fetched (yanmar.com returned HTTP 403)."
+}
