@@ -1,0 +1,176 @@
+# Alarm policy: when detections become an event, how severe the alert is, and what the
+# alert says when no language model is available. This file is data; change it, not the code.
+version: "2026-12-05.1"
+
+# Temporal confirmation with hysteresis, per hazard.
+#   on_thr / on_s   confidence must stay at or above on_thr for on_s seconds (and min_frames frames)
+#   off_thr / off_s the event closes after confidence stays below off_thr for off_s seconds
+confirmation:
+  mode: hysteresis            # hysteresis | k_of_n
+  detectors: both             # both | rules | yolo   (which detector families feed the events)
+  k_of_n: {k: 3, n: 5, min_confidence: 0.45}
+  defaults: {on_thr: 0.45, off_thr: 0.20, on_s: 0.6, off_s: 1.6, min_frames: 3}
+  hazards:
+    smoke: {on_thr: 0.45, off_thr: 0.20, on_s: 0.6, off_s: 1.6, min_frames: 4}
+    fire: {on_thr: 0.45, off_thr: 0.20, on_s: 0.4, off_s: 1.6, min_frames: 3}
+    leak: {on_thr: 0.50, off_thr: 0.25, on_s: 0.6, off_s: 2.0, min_frames: 4}
+    overheating: {on_thr: 0.50, off_thr: 0.25, on_s: 0.4, off_s: 1.6, min_frames: 3}
+    # the motion rule itself only scores movement that has lasted (see rules.Persistence),
+    # so the event needs one more second of it, not two
+    abnormal_motion: {on_thr: 0.50, off_thr: 0.20, on_s: 1.0, off_s: 1.6, min_frames: 5}
+
+cooldown_s: 60                # one alert per hazard and camera inside this window
+sustain_every_s: 1.0          # how often a continuing event adds a fresh statement to the record
+close_after_silence_s: 30     # close an open event if its camera stops sending frames
+
+# A person working with a flame (welding, cutting) is not a fire. While a person is in view,
+# a small flame next to them does not count towards a fire event. A flame that grows past
+# max_flame_area, or any smoke event, is never suppressed.
+hot_work:
+  enabled: true
+  require_permit: true        # only while an operator has declared a hot-work permit for the space (with an expiry)
+  person_min_confidence: 0.40
+  max_flame_area: 0.03        # fraction of the frame: always small enough
+  # A camera close to the work sees the torch glare large in the frame (measured 0.08 to 0.13 of the frame on real
+  # US Navy shipyard footage, with the welder's box about 0.25). So a flame is also "torch size" when it is no larger
+  # than this share of the person next to it, up to a hard ceiling that is never excused. Added 2026-12-06.
+  max_flame_to_person: 0.6
+  max_flame_area_ceiling: 0.15
+  reach: 0.6                 # how far beyond the person's box (as a fraction of its size) counts as "next to"
+
+# Confidence to severity, then a floor per hazard (the report's rule).
+severity:
+  bands: [[0.60, low], [0.75, medium], [0.90, high], [1.01, critical]]
+  floors:
+    fire: [[0.45, medium], [0.60, high]]   # a confirmed fire is never just CAUTION; from 0.60 it is ALARM priority
+    smoke: [[0.70, high]]
+    overheating: [[0.75, high]]
+    leak: [[0.60, medium]]
+    abnormal_motion: [[0.60, medium]]
+  caps:                           # ISA-18.2: ALARM is for what needs action now; a loose object is a WARNING at most
+    abnormal_motion: medium
+  fixed:
+    camera_loss: high
+    camera_frozen: medium
+    camera_dark: medium
+    security: high
+    sensor_fault: medium
+    low_oil_pressure: high
+    telemetry_anomaly: low
+    "telemetry:overheating": high
+    "telemetry:leak": high
+    "telemetry:smoke": high
+    "telemetry:abnormal_motion": medium
+
+# Fallback text. Used the moment an alert is raised, and kept if no model can be reached.
+templates:
+  smoke:
+    title: "Smoke in the {space_name}"
+    explanation: "{sensor_name} has shown smoke since {time}. It stayed above the alarm threshold for {confirm_s} s before this alert was raised; peak confidence {confidence}."
+    actions:
+      - "Send two crew with a radio to look from the door. Do not enter alone, and do not open the door if it is hot."
+      - "Check engine and exhaust temperatures and the fire panel for the same space."
+      - "Be ready to stop ventilation and close the fuel valves if fire is confirmed."
+  fire:
+    title: "Fire in the {space_name}"
+    explanation: "{sensor_name} has shown flame since {time}. It stayed above the alarm threshold for {confirm_s} s before this alert was raised; peak confidence {confidence}."
+    actions:
+      - "Raise the alarm and muster. Follow the vessel's fire plan."
+      - "Stop ventilation to the space and close the fuel quick-closing valves."
+      - "Do not open the space. Prepare the fixed fire-fighting system and account for all crew first."
+  leak:
+    title: "Liquid on the deck of the {space_name}"
+    explanation: "{sensor_name} has shown a spreading liquid since {time}; peak confidence {confidence}. The camera cannot tell water from fuel or oil."
+    actions:
+      - "Check the bilge level and the bilge alarm for the space."
+      - "Find the source: sea-water pipework and hoses, shaft seal, fuel and oil lines."
+      - "If it may be fuel or oil, remove ignition sources and do not pump it overboard."
+  overheating:
+    title: "Hot spot in the {space_name}"
+    explanation: "{sensor_name} has shown a hot spot since {time}; peak confidence {confidence}."
+    actions:
+      - "Check coolant temperature, sea-water flow and exhaust temperature for the machine in view."
+      - "Reduce load on the affected machine and look for a blocked strainer or a failed impeller."
+      - "Keep clear of hot surfaces and watch for smoke."
+  abnormal_motion:
+    title: "Unusual movement in the {space_name}"
+    explanation: "{sensor_name} has shown strong, repeated movement since {time}; peak confidence {confidence}."
+    actions:
+      - "Check for a loose guard, belt, coupling or unsecured item near rotating machinery."
+      - "Listen for a change in vibration or noise before going close."
+      - "Reduce load or stop the machine if anything is loose."
+  camera_loss:
+    title: "Camera feed lost: {sensor_name}"
+    explanation: "No picture has arrived from {sensor_name} since {time}. The {space_name} is not being watched by this camera. The last good frame is attached."
+    actions:
+      - "Check the camera's power and network cable."
+      - "Until the feed is back, keep watch on the space by rounds."
+  camera_frozen:
+    title: "Camera picture frozen: {sensor_name}"
+    explanation: "{sensor_name} has been sending the same frame since {time}. Detections from this camera cannot be trusted until it recovers."
+    actions:
+      - "Restart the camera or its encoder."
+      - "Until it recovers, keep watch on the space by rounds."
+  camera_dark:
+    title: "Camera picture too dark: {sensor_name}"
+    explanation: "The picture from {sensor_name} has been almost black since {time}. The lens may be covered or the lights in the {space_name} are off."
+    actions:
+      - "Check the lighting in the space and that the lens is not covered."
+  low_oil_pressure:
+    title: "Low oil pressure: {sensor_name}"
+    explanation: "{sensor_name} has been abnormal since {time}: {detail}."
+    actions:
+      - "Reduce load at once. Stop the engine if pressure does not recover."
+      - "Check the oil level and look for leaks before restarting."
+  sensor_fault:
+    title: "Sensor not responding: {sensor_name}"
+    explanation: "{sensor_name} has reported the same value since {time}: {detail}. A stuck reading cannot be relied on."
+    actions:
+      - "Compare with a local gauge."
+      - "Check the sensor's wiring and replace the sensor if needed."
+  telemetry_anomaly:
+    title: "Unusual reading: {sensor_name}"
+    explanation: "Early warning since {time}: {detail}. The reading is still inside its alarm limit; nothing is confirmed yet."
+    actions:
+      - "Look at the trend on the console and compare with a local gauge."
+      - "If it keeps moving, check the machine before the limit is reached."
+  "telemetry:overheating":
+    title: "Running hot: {sensor_name}"
+    explanation: "Since {time}: {detail}."
+    actions:
+      - "Check sea-water flow and the sea-water strainer; look for a failed impeller."
+      - "Reduce load on the engine. Shut it down if the temperature keeps rising."
+  "telemetry:leak":
+    title: "Bilge level high in the {space_name}"
+    explanation: "Since {time}: {detail}."
+    actions:
+      - "Find the source: sea-water pipework and hoses, shaft seal, fuel and oil lines."
+      - "Start the bilge pump if it is water; do not pump oil or fuel overboard."
+  "telemetry:smoke":
+    title: "Smoke detector alarm in the {space_name}"
+    explanation: "Since {time}: {detail}."
+    actions:
+      - "Look at the cameras for the space before anyone opens the door."
+      - "Send two crew with a radio to look from the door. Follow the fire plan if fire is seen."
+  "telemetry:abnormal_motion":
+    title: "High vibration: {sensor_name}"
+    explanation: "Since {time}: {detail}."
+    actions:
+      - "Reduce load and listen for a change before going close."
+      - "Check mounts, couplings and guards when the machine is stopped."
+  security:
+    title: "Evidence check failed in the {space_name}"
+    explanation: "{detail}"
+    actions:
+      - "Treat the request as untrusted. Nothing was done because of it."
+      - "Review the record, and check the sensor and its key in the registry."
+  default:
+    title: "{hazard_name} in the {space_name}"
+    explanation: "{sensor_name} has reported {hazard_name} since {time}; peak confidence {confidence}. {detail}"
+    actions:
+      - "Check the space and the related gauges."
+
+# Unacknowledged ALARM-priority alerts (critical, high) are re-announced, on the console and off it (NOTIFY_URL).
+escalation:
+  after_s: 120
+  every_s: 300
