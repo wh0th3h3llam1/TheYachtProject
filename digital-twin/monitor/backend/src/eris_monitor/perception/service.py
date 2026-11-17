@@ -173,10 +173,102 @@ class PerceptionService:
         if self._supervisor is not None:
             self._supervisor.join(timeout=2.0)
 
+    def _spawn(self, cam: CameraRuntime, role: str) -> None:
+        target = self._reader if role == "reader" else self._worker
+        th = threading.Thread(target=target, args=(cam,), name=f"{role}-{cam.id}", daemon=True)
+        cam.threads[role] = th
+        th.start()
 
     # ---- threads -------------------------------------------------------------------
+    def _reader(self, cam: CameraRuntime) -> None:
+        src = cam.source
+        src.open()
+        next_t = time.monotonic()
+        backoff = 0.5
+        while not self._stop.is_set():
+            generation = cam.source_gen      # which picture this frame belongs to (see control "source")
+            try:
+                ok, frame = src.read()
+            except Exception as exc:
+                log.warning("camera %s read failed: %s", cam.id, exc)
+                ok, frame = False, None
+            if not ok or frame is None:
+                if src.exhausted:
+                    if self.is_default(cam):
+                        cam.finished = True
+                        return
+                    # A clip started by a demo scenario or from the footage library plays once. When it ends the
+                    # camera goes back to the source vessel.yaml gives it, so the picture is calm again.
+                    try:
+                        self.control(cam.id, {"cmd": "default"})
+                        log.info("camera %s: clip finished, back to its default source", cam.id)
+                    except Exception as exc:
+                        log.error("camera %s: could not restore its default source: %s", cam.id, exc)
+                        cam.finished = True
+                        return
+                    next_t = time.monotonic()
+                    continue
+                cam.read_failures += 1
+                self._stop.wait(backoff)
+                backoff = min(backoff * 1.5, 5.0)
+                try:
+                    src.reconnect()
+                except Exception as exc:
+                    log.debug("camera %s reconnect failed: %s", cam.id, exc)
+                next_t = time.monotonic()
+                continue
+            backoff = 0.5
+            now = self.clock.now()
+            cam.frames_in += 1
+            self._buffer(cam, frame, now)
+            cam.slot.put((frame, now, src.meta(), generation))
+            next_t += 1.0 / max(1.0, src.fps)       # the frame rate follows the source, which can be swapped
+            delay = next_t - time.monotonic()
+            if delay > 0:
+                self._stop.wait(delay)
+            else:
+                next_t = time.monotonic()  # fell behind: do not try to catch up
 
+    def _worker(self, cam: CameraRuntime) -> None:
+        period = 1.0 / max(0.5, self.process_fps)
+        while not self._stop.is_set():
+            item = cam.slot.get(timeout=0.25)
+            if cam.crash_next:
+                cam.crash_next = False
+                raise RuntimeError(f"injected detector crash on {cam.id}")
+            if item is None:
+                continue
+            t0 = time.monotonic()
+            frame, ts, meta, generation = item
+            analyzer = cam.analyzer
+            if generation != cam.source_gen:
+                # Read from the picture this camera showed before its source was changed. Given to the new
+                # analyzer as its first frame, it would become the background the new picture is compared with,
+                # and the whole new picture would then look like a change (a leak was reported that way).
+                continue
+            self.process_frame(cam.id, frame, ts, buffer=False, meta=meta, analyzer=analyzer)
+            spare = period - (time.monotonic() - t0)
+            if spare > 0:
+                self._stop.wait(spare)
 
+    def _supervise(self) -> None:
+        while not self._stop.wait(1.0):
+            now = self.clock.now()
+            for cam in self.cameras.values():
+                if cam.finished:
+                    continue
+                for role, th in list(cam.threads.items()):
+                    if not th.is_alive() and not self._stop.is_set():
+                        cam.restarts += 1
+                        cam.degraded_until = now + 15.0
+                        log.error("%s thread of camera %s died; restarting it (restart %d)", role, cam.id, cam.restarts)
+                        if role == "worker":
+                            cam.analyzer = self._make_analyzer(cam.kind, cam.analyzer.cfg.attended)
+                        self._spawn(cam, role)
+            try:
+                self.tick(now)
+            except Exception:
+                log.exception("perception tick failed")
 
     # ---- one frame -------------------------------------------------------------------
     def _buffer(self, cam: CameraRuntime, frame: np.ndarray, ts: float) -> None:
@@ -235,13 +327,53 @@ class PerceptionService:
         return msg
 
     # ---- camera health -----------------------------------------------------------------
+    def _health_change(self, cam: CameraRuntime, ch: dict[str, Any]) -> None:
+        if ch["change"] == "open":
+            event_id = new_id("evt")
+            cam.health.open[ch["hazard"]]["event_id"] = event_id
+            within = cam.health.cooldown(ch["hazard"], ch["ts"], event_id)
+            ev = ConfirmedEvent(id=event_id, source=f"perception:{cam.id}", ts=r3(ch["ts"]), hazard=ch["hazard"],
+                                space=cam.space, camera=cam.id, sensor_id=cam.id, origin="camera_health",
+                                start_ts=r3(ch["start_ts"]), peak_confidence=1.0, mode="health",
+                                detectors=["camera.health"], within_cooldown_of=within, note=ch["note"])
+            log.warning("camera %s: %s", cam.id, ch["note"])
+            self.bus.publish(T_EVENT_CONFIRMED, ev.model_dump())
+        elif ch.get("event_id"):
+            self.bus.publish(T_EVENT_CLOSED, {"event_id": ch["event_id"], "ts": r3(ch["ts"]), "end_ts": r3(ch["ts"]),
+                                              "camera": cam.id, "space": cam.space, "hazard": ch["hazard"],
+                                              "peak_confidence": 1.0, "duration_s": r3(ch["ts"] - ch["start_ts"]),
+                                              "note": "picture restored"})
 
+    def camera_status(self, cam: CameraRuntime, now: float) -> dict[str, Any]:
+        state = cam.health.state
+        if state == "ok" and now < cam.degraded_until:
+            state = "degraded"
+        scene = cam.source.scene if cam.source is not None else None
+        return {"camera": cam.id, "name": cam.name, "space": cam.space, "kind": cam.kind, "ts": r3(now), "state": state,
+                "fps_in": round(cam.fps_in, 1), "fps_processed": round(cam.fps_out, 1), "inference_ms": round(cam.ms_ema, 1),
+                "dropped": cam.slot.dropped, "restarts": cam.restarts, "read_failures": cam.read_failures,
+                "last_frame_ts": cam.health.last_frame_ts, "person_present": cam.person_present,
+                "attended": cam.analyzer.cfg.attended, "detections": cam.detections,
+                "fault": cam.source.fault if cam.source is not None else None,
+                "source": self.source_info(cam), "is_default": self.is_default(cam),
+                "source_type": cam.source.label if cam.source is not None else "external",
+                "short_name": getattr(cam, "short_name", cam.name),
+                "footage": getattr(cam, "source_spec", {}).get("path"),
+                "scene": scene.active() if scene is not None else [], "frame_index": cam.frame_index}
 
     # ---- what the picture is ---------------------------------------------------------------
     def is_default(self, cam: CameraRuntime) -> bool:
         """Is the camera showing the source vessel.yaml gives it (and not a clip or scene someone started)?"""
         return getattr(cam, "source_spec", {}) == getattr(cam, "default_spec", {})
 
+    def source_info(self, cam: CameraRuntime | str, default: bool = False) -> dict[str, Any]:
+        """``{"kind": "live"|"recording"|"simulated", "title": ...}`` for what the camera shows now
+        (``default=True``: for its vessel.yaml source). A camera fed from outside this process is live."""
+        cam = self.cameras[cam] if isinstance(cam, str) else cam
+        if cam.source is None:
+            return {"kind": "live", "title": None}
+        spec = getattr(cam, "default_spec" if default else "source_spec", None)
+        return describe_source(spec, cam.kind, self.catalogue)
 
     def tick(self, now: float | None = None) -> None:
         """About once a second: notice lost cameras and publish each camera's status."""
@@ -274,4 +406,66 @@ class PerceptionService:
                 "process_fps": self.process_fps}
 
     # ---- demo and failure-injection controls ---------------------------------------------
+    def _on_control(self, topic_name: str, msg: dict[str, Any]) -> None:
+        cam = self.cameras.get(msg.get("camera") or topic_name.rsplit("/", 1)[-1])
+        if cam is None:
+            return
+        try:
+            self.control(cam.id, msg)
+        except Exception as exc:
+            log.warning("control message for %s rejected: %s", cam.id, exc)
 
+    def control(self, camera_id: str, msg: dict[str, Any]) -> dict[str, Any]:
+        from ..sim.scenes import make_effect
+        from .sources import make_source
+
+        cam = self.cameras[camera_id]
+        cmd = msg.get("cmd")
+        scene = cam.source.scene if cam.source is not None else None
+        if cmd == "effect":
+            if scene is None:
+                raise ValueError("this camera is not a synthetic scene")
+            params = dict(msg.get("params") or {})
+            for key in ("src", "base", "center", "spot", "origin"):
+                if key in params and params[key] is not None:
+                    params[key] = tuple(params[key])
+            scene.add(make_effect(msg["kind"], rng=np.random.default_rng(scene.seed + scene.t), **params))
+        elif cmd == "stop_effect":
+            if scene is not None:
+                scene.stop(msg.get("kind"))
+        elif cmd == "clear":
+            if scene is not None:
+                scene.clear()
+            if cam.source is not None:
+                cam.source.set(None)
+        elif cmd == "fault":
+            if cam.source is None:
+                raise ValueError("this camera has no source to disturb")
+            cam.source.set(msg.get("fault"))
+        elif cmd in ("source", "default"):
+            # Play other footage on this camera (a real clip from the video library, or a synthetic scene), or with
+            # "default" go back to the source vessel.yaml gives it.
+            if cam.source is None:
+                raise ValueError("this camera has no source to change")
+            spec = dict(cam.default_spec) if cmd == "default" else dict(msg["source"])
+            if cmd == "default" and self.is_default(cam) and not cam.finished:
+                cam.source.set(None)
+                return {"ok": True, "camera": camera_id, "cmd": cmd}
+            cam.source.swap(make_source(spec, kind=cam.kind, root=self.settings.root))
+            cam.source_gen += 1       # frames of the old picture still on their way are dropped by the worker
+            # The background models belong to the old picture.
+            cam.analyzer = self._make_analyzer(cam.kind, cam.analyzer.cfg.attended)
+            cam.source_spec = spec
+            if cam.finished:      # its reader stopped at the end of a file: start reading again
+                cam.finished = False
+                reader = cam.threads.get("reader")
+                if self._supervisor is not None and not self._stop.is_set() and (reader is None or not reader.is_alive()) \
+                        and threading.current_thread() is not reader:
+                    self._spawn(cam, "reader")
+        elif cmd == "crash":
+            cam.crash_next = True
+        elif cmd == "attended":
+            cam.analyzer.cfg.attended = bool(msg.get("value", True))
+        else:
+            raise ValueError(f"unknown perception command '{cmd}'")
+        return {"ok": True, "camera": camera_id, "cmd": cmd}
