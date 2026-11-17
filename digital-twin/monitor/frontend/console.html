@@ -449,7 +449,10 @@ async function openAlert(id) {
       <div><h3>What happened <span class="tag">${a.explanation_source === 'template' ? 'standard text' : 'AI suggestion · may be wrong'}</span></h3><p style="margin:0">${esc(a.explanation)}</p>
         ${a.citations?.length ? `<p class="muted" style="font-size:12px">Sources: ${a.citations.map(c => esc(c.title || c.id)).join('; ')}</p>` : ''}</div>
       ${(a.recommended_actions || []).length ? `<div><h3>Recommended</h3><ol style="margin:0;padding-left:18px">${a.recommended_actions.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
-
+      ${ev.clip ? `<div><h3>Evidence clip</h3><video src="/api/evidence/${esc(ev.clip.file)}" controls preload="metadata"></video></div>` : ''}
+      ${ev.snapshot ? `<div><h3>Snapshot</h3><img src="/api/evidence/${esc(ev.snapshot.file)}" alt="Snapshot at the alert"><p class="muted num" style="font-size:12px">SHA-256 ${esc(ev.snapshot.sha256.slice(0, 24))}…</p></div>` : ''}
+      <div><h3>Governor decisions</h3>${decs || '<p class="muted" style="margin:0">No actions yet.</p>'}</div>
+      <p class="muted eng-only" style="font-size:12px;margin:0">Technical record: ${a.provenance?.nodes?.length || 0} linked records (signed statements, samples, decisions).</p>
     </div>`;
   if (!dlg.open) dlg.showModal();
 }
