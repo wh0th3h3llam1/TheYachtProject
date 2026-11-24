@@ -29,6 +29,33 @@ class EvidenceWorker:
         self.dir.mkdir(parents=True, exist_ok=True)
         self.written = 0
 
+    def prune(self, now: float, retention_s: float, max_bytes: int, protected: set[str]) -> int:
+        """Retention: remove evidence files older than `retention_s`, then the oldest until the folder fits
+        `max_bytes`. Files of alerts in `protected` (not yet resolved) are never removed. Their SHA-256 stays in
+        the provenance graph, so the record of what was captured survives. Returns the number of files removed."""
+        files = []
+        for f in self.dir.glob("*"):
+            if not f.is_file():
+                continue
+            alert_id = f.name.split("_", 1)[0]
+            st = f.stat()
+            files.append((st.st_mtime, st.st_size, f, alert_id in protected))
+        files.sort()
+        total = sum(sz for _, sz, _, _ in files)
+        gone = 0
+        for mtime, size, f, keep in files:
+            if keep:
+                continue
+            if now - mtime > retention_s or total > max_bytes:
+                try:
+                    f.unlink()
+                    total -= size
+                    gone += 1
+                except OSError:
+                    continue
+        if gone:
+            log.info("evidence retention: removed %d files, %.0f MB kept", gone, total / 1e6)
+        return gone
 
     def start(self) -> None:
         self.bus.subscribe(T_ALERT_NEW, self._on_alert, "evidence.alerts")
