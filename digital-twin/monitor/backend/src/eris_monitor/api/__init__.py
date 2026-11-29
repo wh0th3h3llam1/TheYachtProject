@@ -193,6 +193,33 @@ def create_app(rt, *, project: bool = False, platform: FastAPI | None = None) ->
         return [{"step": i, **step} for i, step in enumerate(steps, 1)]
 
 
+    @app.get("/api/stream")
+    async def stream(request: Request):
+        loop = asyncio.get_running_loop()
+        q: asyncio.Queue = asyncio.Queue(maxsize=500)
+
+        def push(topic: str, payload: dict) -> None:
+            loop.call_soon_threadsafe(lambda: q.full() or q.put_nowait((topic, payload)))
+
+        sub = f"sse.{id(q)}"
+        for t in STREAM_TOPICS:
+            rt.bus.subscribe(t, push, sub)
+
+        async def gen():
+            yield "retry: 3000\n\n"
+            try:
+                while not await request.is_disconnected():
+                    try:
+                        topic, payload = await asyncio.wait_for(q.get(), timeout=15)
+                    except asyncio.TimeoutError:
+                        yield ": keep-alive\n\n"
+                        continue
+                    yield f"event: {topic.split('/')[0]}\ndata: {json.dumps({'topic': topic, 'data': payload}, default=str)}\n\n"
+            finally:
+                rt.bus.unsubscribe(sub)
+        return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
+
+
     return app
 
 def clip_title(name: str) -> str:
