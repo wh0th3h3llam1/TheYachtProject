@@ -34,6 +34,11 @@ async def migrate(pool: AsyncConnectionPool) -> dict:
                 await conn.execute((MIGRATIONS / "002_timescale.sql").read_text())
             await conn.execute("insert into schema_migration(name) values ('002_timescale')")
             applied.append("002_timescale")
+        if "003_vision" not in done:
+            async with conn.transaction():
+                await conn.execute((MIGRATIONS / "003_vision.sql").read_text())
+            await conn.execute("insert into schema_migration(name) values ('003_vision')")
+            applied.append("003_vision")
         if not has_ts:
             log.info("timescaledb not available: running on plain PostgreSQL (no compression or rollups)")
         await sync_points(conn)

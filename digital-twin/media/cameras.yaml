@@ -1,0 +1,37 @@
+# Camera list for the camera watch. `src` is a file in this folder (looped like a live feed)
+# or, later, an rtsp:// URL from a real camera. `crop` is x, y, w, h of the source frame.
+cameras:
+  - id: cam1
+    name: CAM 1
+    space: Main engine room
+    src: eisenhower-engine-fire.mp4
+    poster: eisenhower-engine-fire.jpg
+    track: cam1.json
+    stand_in: true
+    credit: President Eisenhower engine room CCTV, 28 Apr 2021 (news footage)
+  - id: cam2
+    name: CAM 2
+    space: Aux boiler flat
+    src: eisenhower-engine-fire.mp4
+    poster: eisenhower-engine-fire.jpg
+    crop: [0.335, 0.34, 0.665, 0.66]
+    track: cam2.json
+    stand_in: true
+    credit: President Eisenhower aux boiler CCTV, inset of the same recording
+  - id: cam3
+    name: CAM 3
+    space: Engine room
+    src: yacht-engine-room.mp4
+    poster: yacht-engine-room.jpg
+    track: cam3.json
+    stand_in: true
+    credit: Superyacht engine room, CO2 system demonstration video
+  - id: cam4
+    name: CAM 4
+    space: Genset bay
+    src: yacht-engine-room.mp4
+    poster: yacht-engine-room.jpg
+    mirror: true
+    track: cam4.json
+    stand_in: true
+    credit: Placeholder, the CAM 3 footage mirrored

@@ -4,6 +4,7 @@
   simulate   publish simulated Signal K deltas to a running API
   backfill   load a CSV of time,path,value into the database
   points     print the point registry
+  vision     camera watch: `vision scan <video> --camera cam1 --model <weights>`
 """
 from __future__ import annotations
 
@@ -23,6 +24,13 @@ def main() -> None:
     s.add_argument("--token", default=None)
     b = sub.add_parser("backfill"); b.add_argument("csv"); b.add_argument("--source", default="backfill")
     sub.add_parser("points")
+    v = sub.add_parser("vision").add_subparsers(dest="vcmd", required=True)
+    vs = v.add_parser("scan", help="run a YOLO model over a video and write a detection track")
+    vs.add_argument("video"); vs.add_argument("--camera", required=True)
+    vs.add_argument("--model", required=True, help="YOLO weights (.pt or .onnx) trained on fire/smoke/...")
+    vs.add_argument("--out", default=None, help="default: media/tracks/<camera>.json")
+    vs.add_argument("--fps", type=float, default=8.0); vs.add_argument("--device", default=None)
+    vs.add_argument("--conf", type=float, default=0.25); vs.add_argument("--confirm-conf", type=float, default=0.45)
     args = ap.parse_args()
 
     if args.cmd == "api":
@@ -32,10 +40,25 @@ def main() -> None:
         asyncio.run(_simulate(args))
     elif args.cmd == "backfill":
         asyncio.run(_backfill(args))
+    elif args.cmd == "vision":
+        _vision(args)
     elif args.cmd == "points":
         from . import registry
         for p in registry.load().values():
             print(f"{p.path:58} {p.unit or '-':8} {'candidate' if not p.sensed else ''}{'derived' if p.derived else ''}")
+
+
+def _vision(args) -> None:
+    import logging
+    from pathlib import Path
+    from .vision import cameras, detector
+    logging.basicConfig(level=logging.INFO)
+    cam = cameras.by_id(args.camera)
+    out = Path(args.out) if args.out else cameras.MEDIA / "tracks" / f"{args.camera}.json"
+    summary = detector.scan(Path(args.video), camera=args.camera, model_path=args.model, out=out,
+                            sample_fps=args.fps, crop=cam.crop if cam else (0, 0, 1, 1), min_conf=args.conf,
+                            confirm_conf=args.confirm_conf, device=args.device)
+    print(json.dumps(summary, indent=2))
 
 
 async def _simulate(args) -> None:

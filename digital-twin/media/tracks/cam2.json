@@ -1,0 +1,1 @@
+{"camera":"cam2","video":"eisenhower-engine-fire.mp4","model":null,"hand_timed":true,"note":"Boxes placed by hand.","rule":{"k":3,"n":5,"min_conf":0.45},"confirmed":[{"camera":"cam2","cls":"smoke","t":19.0,"first_t":18.0,"conf":0.82,"box":[0.04,0.04,0.92,0.92]}],"spans":[{"from":18,"to":62,"cls":"smoke","conf":0.82,"box":[0.04,0.04,0.92,0.92]}],"frames":[]}

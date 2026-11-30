@@ -16,6 +16,8 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8", "pytest-asyncio>=0.24"]
+# The detector runs on the machine with the cameras, not inside the API image.
+vision = ["ultralytics>=8.4", "opencv-python-headless>=4.10", "onnxruntime>=1.20"]
 
 [project.scripts]
 eris = "eris.cli:main"
