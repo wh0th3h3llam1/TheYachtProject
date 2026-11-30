@@ -1,0 +1,286 @@
+# Eris telemetry point schema, v0.1
+# Formalized from yacht/data-model.txt (author's hand list, 2021-2025 era).
+# Path convention follows Signal K where a standard path exists; custom paths
+# are marked. Units are the wire units; display conversion is the dashboard's
+# job. Engine/genset models deliberately unstated pending confirmation from
+# the vessel (do not guess into this file).
+#
+# vessel: Eris, ex-USCG Point-class cutter, 82 ft
+# hull number: C-1907 (owner-confirmed 2026-08-30)
+# sister-ship drawing set: USCGC Point Barnes (drawings/)
+#
+# plant (owner-confirmed 2026-08-30):
+#   mains:   2x Cummins VT900M (milspec designation VT1710)
+#   gensets: 2x Detroit Diesel 2-71, 20 kW, 3-phase, DELTA connected,
+#            floating neutral, 440 V
+#   note: delta + floating neutral means there is no line-to-neutral
+#   quantity to measure; AC voltage channels are LINE-TO-LINE, and any
+#   ground-referenced voltage measurement on this bus is meaningless by
+#   design. Sensor selection must respect this.
+
+defaults:
+  sample_interval_s: 2
+  history: victoriametrics
+  transport: TBD   # candidates: NMEA2000 -> Signal K server -> VM remote-write
+
+templates:
+  diesel_common: &diesel_common
+    fuelSolenoid:        {type: bool,  desc: fuel solenoid energized}
+    fuelPressure:        {unit: Pa,    desc: fuel oil pressure}
+    rawWaterInletTemp:   {unit: K,     desc: raw water inlet temp}
+    rawWaterExhaustTemp: {unit: K,     desc: raw water temp at exhaust mixer}
+    rawWaterPumpRpm:     {unit: rpm}
+    rawWaterPressure:    {unit: Pa}
+    freshWaterTemp:      {unit: K,     desc: jacket water temp}
+    freshWaterPumpRpm:   {unit: rpm}
+    freshWaterPressure:  {unit: Pa}
+    lubeOilPressure:     {unit: Pa}
+    rpm:                 {unit: rpm}
+    alternatorVolts:     {unit: V}
+    alternatorAmps:      {unit: A}
+    hours:               {unit: h,     desc: running hours counter}
+
+points:
+  propulsion:
+    port: &main_engine
+      model: "Cummins VT900M (milspec VT1710)"
+      <<: *diesel_common
+      egt:
+        left:  {unit: K, desc: exhaust gas temp, left bank}
+        right: {unit: K, desc: exhaust gas temp, right bank}
+      turboBoost:
+        1: {unit: Pa}
+        2: {unit: Pa}
+      transmissionOilPressure: {unit: Pa, desc: Twin Disc gear oil pressure (HP9400/HP10500 manuals in docs/)}
+      shaftRpm: {unit: rpm, desc: shaft tach after reduction}
+    starboard: *main_engine
+
+  electrical:
+    generators:
+      "1": &genset
+        model: "Detroit Diesel 2-71"
+        rating_kw: 20
+        <<: *diesel_common
+        # The hand list said "EGT R|L". A 2-71 is an inline two, no banks,
+        # so these are read as PER-CYLINDER probes, one per cylinder.
+        egt:
+          cyl1: {unit: K}
+          cyl2: {unit: K}
+        # Delta, floating neutral: line-to-line only (see header note).
+        acVoltsLineToLine: {unit: V, dims: [L1L2, L2L3, L3L1], nominal: 440}
+        acAmpsPerLine:     {unit: A, dims: [L1, L2, L3]}
+        frequency:         {unit: Hz}
+      "2": *genset
+
+    dc:
+      # starting banks (owner-confirmed 2026-08-30): 2x12V truck batteries
+      # in series per bank, 24V nominal. Three banks: one per main, one
+      # shared by both generators.
+      startBanks:
+        mainPort: &start_bank
+          nominal_v: 24
+          arrangement: 2x12V series, truck batteries
+          points:
+            voltage:  {unit: V}
+            midpoint: {unit: V, sensed: false, desc: 12V tap between the
+              series pair; divergence from V/2 reveals one battery failing
+              inside a healthy-looking 24V (software/bms IMBALANCE rule)}
+            current:  {unit: A, sensed: false, desc: candidate shunt}
+            temp:     {unit: K, sensed: false, desc: battery box; sag
+              thresholds are temp-relative}
+          derived:   # computed by software/bms, published back to Signal K
+            soc:            {unit: ratio, from: rested OCV table}
+            crankingMinV:   {unit: V, from: 10 Hz capture per start event}
+            alarms:         {codes: [LOW_VOLTS, SAG_TREND, IMBALANCE,
+                                     CHARGE_FAIL]}
+        mainStarboard: *start_bank
+        generators:
+          <<: *start_bank
+          note: shared by generators 1 and 2
+      # house/domestic DC, chargers, shore power, solar: still gaps below
+
+  tanks:
+    # capacities owner-confirmed 2026-08-30; plumbing topology (what feeds
+    # what, transfer/polishing valve lineup) not yet recorded -- see
+    # process/fuel_polishing_bpmn.xml for the polishing loop itself
+    fuel:
+      wingPort:      &tank
+        capacity_gal: 920
+        level:  {unit: ratio, desc: 0..1 of capacity}
+        volume: {unit: gal,   desc: derived from level x capacity}
+      wingStarboard:
+        <<: *tank
+        capacity_gal: 920
+      day:
+        <<: *tank
+        capacity_gal: 186
+    freshWater:
+      main:
+        <<: *tank
+        capacity_gal: 1500
+
+  ventilation:
+    engineRoom:
+      port: &er_fan
+        amps:    {unit: A}
+        rpm:     {unit: rpm}
+        airflow: {unit: cfm, custom: true}
+      starboard: *er_fan
+
+# --- hull (measured / derived 2026-08-30) ---
+hull:
+  beam_measured_in: 204          # just aft of the pilothouse, owner aboard
+  beam_max_ft_calibrated: 17.53  # Barnes drawings scaled by 0.980
+  max_beam_station: 0.39 forward of transom, as fraction of length
+  validation: >
+    The 204 in measurement agrees with the Point Barnes deck plan to within
+    2% across the whole midship region -- a systematic offset, not scatter,
+    and the size of the ink line width at the drawing's 101.5 px/ft. THE
+    DRAWINGS DESCRIBE ERIS. The whole Barnes set is now usable as a model,
+    scaled by 0.980, rather than as a loose reference.
+  lwl_ft: 78          # owner, aboard: read 77, then 79, settled on ~78
+  lwl_uncertainty_ft: 1
+  lwl_note: >
+    The +/-1 ft is not a sloppy measurement, it is a real property: a raked
+    stem means LWL grows with immersion, so the light-to-loaded swing is at
+    least this large. Chasing more precision is pointless. Sensitivity check
+    (software/analysis/trim_regime.py) confirms the band changes nothing:
+    across 77-79 ft, Fn stays 0.321-0.326, hull speed 11.8-11.9 kt, and the
+    stern-lift-device threshold 11.8-11.9 kt. Every conclusion holds.
+    nm/gal, ton-miles/gal and endurance do not depend on LWL at all.
+  draft_ft: 6          # about; owner aboard 2026-08-30, load state not recorded
+  still_open: >
+    trim and displacement. Freeboard survey is the path (see
+    docs/freeboard-survey.md): drawings give sections above baseline,
+    freeboard locates the real waterline against them, integration gives
+    displacement and LCB for a known load state. Replaces the 69 LT class
+    estimate the efficiency analysis currently uses.
+
+# --- performance (owner-reported 2026-08-30) ---
+performance:
+  cruise:
+    speed_kts: 9.6
+    burn_gph_combined: 14   # both mains + house load
+    range_nm_reported: 1500  # owner's figure, "about"
+    # arithmetic cross-check on recorded tankage: 2,026 gal / 14 gph =
+    # 144.7 h; x 9.6 kt = ~1,390 nm zero-reserve, ~1,250 nm with 10%.
+    # Consistent with "about 1,500" as a round no-reserve figure. The
+    # twin's fuel-flow channels will refine this to a measured curve.
+
+# --- raw water topology (owner-confirmed 2026-08-30) ---
+# Not telemetry points per se; the physical arrangement the points hang off.
+topology:
+  rawWater:
+    seaChests:
+      mainPort:      {serves: [propulsion.port],      strainers: duplex per consumer}
+      mainStarboard: {serves: [propulsion.starboard], strainers: duplex per consumer}
+      auxiliary:
+        serves: [electrical.generators.1, electrical.generators.2, firePump]
+        note: shared chest; each consumer has its own duplex strainer
+        common_mode: >
+          Analysis, not a vessel fact: fouling at the chest itself (not a
+          strainer basket) would take generator cooling and fire pump
+          suction together. Whether a blow-out connection or an emergency
+          crossover from a main's chest exists is not recorded.
+    # candidate future channels, NOT yet sensed: strainer differential
+    # pressure or vacuum per duplex basket -- the standard early-warning
+    # for fouling. Decide per-consumer when specifying senders.
+
+firePump:
+  driver: electric
+  suction: topology.rawWater.seaChests.auxiliary (own duplex strainer)
+  medium: seawater   # owner-confirmed 2026-09-24
+  piping: >
+    2 in copper, heavy wall; completely separate from the fresh water
+    system (owner-confirmed 2026-09-24). The only metal piping left from
+    the original ship's systems -- see removedSystems.
+  stations:
+    port:      {desc: hose attachment, adjacent to hose stowage}
+    starboard: {desc: hose attachment, adjacent to hose stowage}
+  # visible in drawings/eris_profile_view.jpg (hose reel amidships)
+  points:
+    runState:          {type: bool}
+    amps:              {unit: A}
+    dischargePressure: {unit: Pa, sensed: false, desc: candidate sensor}
+
+# --- hydraulic system (owner-confirmed 2026-08-30) ---
+# A departure from the class baseline, like the leeboards.
+hydraulics:
+  powerUnit:
+    location: lazarette
+    note: >
+      Large pump, originally sized to also power a transom crane that the
+      Navy removed. The steering+windlass load alone therefore runs well
+      inside the pump's envelope -- and that headroom is standing capacity
+      for future hydraulic consumers (crane replacement, leeboard actuation?).
+    driver: TBD   # electric or engine PTO -- from the vessel, not guessed
+    points:
+      pressure:       {unit: Pa,    sensed: false, desc: candidate sender}
+      oilTemp:        {unit: K,     sensed: false, desc: candidate sender}
+      reservoirLevel: {unit: ratio, sensed: false, desc: candidate sender}
+  consumers:
+    steering:
+      desc: hydraulic power steering
+      points:
+        rudderAngle: {unit: rad, desc: standard Signal K steering.rudderAngle}
+    windlass:
+      location: bow
+      points:
+        runState:  {type: bool, sensed: false}
+        chainOut:  {unit: m,    sensed: false, desc: candidate chain counter}
+    transomCrane: {status: removed, note: removed by the Navy; plumbing may remain}
+
+# --- fresh water system (owner-confirmed 2026-09-24) ---
+# Tank level/capacity points live at points.tanks.freshWater above. The
+# original ship's hot/cold piping was removed (see removedSystems); what is
+# aboard now is a PVC system installed by the previous owner. A PEX refit
+# is planned -- docs/freshwater-refit.md. Equipment models, pipe sizes and
+# fixture list are gaps until Jim's survey returns.
+freshWater:
+  source: points.tanks.freshWater.main   # 1,500 gal
+  components: [pump, accumulator, waterHeater, "hot/cold runs to sinks and showers"]
+  piping:
+    current: PVC, previous owner's install (PVC vs CPVC on hot side unconfirmed)
+    planned: PEX refit
+  pump:        {model: TBD, supply: TBD}
+  accumulator: {model: TBD}
+  waterHeater: {model: TBD, heat_source: TBD}   # electric only, or engine coolant too
+  points:
+    pumpRunState:      {type: bool, sensed: false, desc: candidate}
+    systemPressure:    {unit: Pa,   sensed: false, desc: candidate, downstream of accumulator}
+    heaterOutletTemp:  {unit: K,    sensed: false, desc: candidate}
+
+# --- original systems removed, reason unknown (owner-confirmed 2026-09-24) ---
+removedSystems:
+  freshWaterPiping:  {status: removed, note: original hot/cold plumbing; replaced by PO PVC}
+  hvacHydronic:      {status: removed, note: heating and chilled-water plumbing; nothing replaces it}
+  co2FireSuppression:
+    status: removed
+    note: >
+      Fixed CO2 system and its piping gone. Whether any fixed engine-room
+      suppression exists now is not recorded -- a safety gap, not only a
+      twin gap.
+  penetrations: >
+    Every removed run passed through bulkheads. Whether those holes are
+    open, plugged, or properly sealed (watertight / fire boundaries) is
+    not recorded. Any leftover lagging on 1960s pipe gets tested before
+    it is disturbed.
+
+# --- known gaps, to be specified from the vessel (not invented here) ---
+# electrical.dc: house bank (exists?), chargers, shore power, solar
+# tanks: black/gray water capacities; fuel plumbing topology (wing->day
+#   transfer path, polishing loop valve lineup); sender types per tank
+# firePump: motor rating; whether discharge pressure gets a sender
+# freshWater: pump/accumulator/heater models, pipe sizes and routing,
+#   fixture list -- survey list in docs/freshwater-refit.md
+# fire suppression: what (if anything) protects the engine room now that
+#   the CO2 system is gone
+# removedSystems: state of every abandoned bulkhead penetration
+# seaChests.auxiliary: blow-out connection? crossover from a main's chest?
+# hydraulics: pump driver (electric vs PTO) and rating; whether crane
+#   circuit plumbing survives in the lazarette
+# navigation: GPS, heading, depth, wind -- standard Signal K, arrives free
+#   with any N2K gateway
+# bilge: pump states, float switches, cycle counters
+# steering/leeboards: the active leeboard system (yacht/leeboard_blueprint_v1)
+#   will need position + load channels once built
