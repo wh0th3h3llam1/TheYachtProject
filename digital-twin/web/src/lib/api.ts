@@ -17,6 +17,7 @@ function cam(id: string, name: string, space: string, file: string, crop: Camera
   return {
     id, name, space, src: `${file}.mp4`, url: `/media/${file}.mp4`, poster_url: `/media/${file}.jpg`, crop, mirror,
     stand_in: true, credit, track_url: track ? `/media/tracks/${track}` : null,
+    extra: file === "eisenhower-engine-fire" ? { first_sign_t: 8.0 } : {},
   }
 }
 

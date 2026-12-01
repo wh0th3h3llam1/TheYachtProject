@@ -31,6 +31,8 @@ export interface Camera {
   stand_in: boolean
   credit: string | null
   track_url: string | null
+  /** When the incident first shows on screen, if someone has marked it. Detection delay is measured from here. */
+  extra?: { first_sign_t?: number }
 }
 
 export interface Confirmed {

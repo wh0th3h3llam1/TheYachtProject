@@ -7,6 +7,7 @@ cameras:
     src: eisenhower-engine-fire.mp4
     poster: eisenhower-engine-fire.jpg
     track: cam1.json
+    first_sign_t: 8.0   # first flash on screen (05:54:20 CCTV), used to time how late a detection is
     stand_in: true
     credit: President Eisenhower engine room CCTV, 28 Apr 2021 (news footage)
   - id: cam2
@@ -16,6 +17,7 @@ cameras:
     poster: eisenhower-engine-fire.jpg
     crop: [0.335, 0.34, 0.665, 0.66]
     track: cam2.json
+    first_sign_t: 8.0
     stand_in: true
     credit: President Eisenhower aux boiler CCTV, inset of the same recording
   - id: cam3

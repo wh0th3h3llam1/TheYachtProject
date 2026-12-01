@@ -56,7 +56,7 @@ export async function raiseDetection(cam: Camera, c: Pick<Confirmed, "cls" | "co
   const s = useTwin.getState()
   const key = `${cam.id}:${c.cls}`
   const fresh = s.raise({
-    key, camera: cam.id, cls: c.cls, source, firstVideoT: c.first_t ?? null, confirmedVideoT: c.t ?? null,
+    key, camera: cam.id, cls: c.cls, source, firstVideoT: source === "simulated" ? null : (cam.extra?.first_sign_t ?? c.first_t ?? null), confirmedVideoT: c.t ?? null,
     startedAt: performance.now(), eventId: null, acked: false,
   })
   if (!fresh) return
