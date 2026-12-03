@@ -47,3 +47,12 @@ Train `yolo11n-marine.pt` on fire and smoke images (for example the D-Fire datas
 All four cameras are stand-ins and say so on screen. CAM 1 and CAM 2 are the main engine and
 aux boiler views of the President Eisenhower CCTV recording (news footage). CAM 3 is a superyacht
 engine room clip; CAM 4 is that clip mirrored.
+## Results so far
+
+| Model | Training data | Mixed test mAP50 (fire / smoke) | Eisenhower: first flash at 8.0 s | Yacht clip |
+| --- | --- | --- | --- | --- |
+| fire-smoke-n | D-Fire | 0.72 (0.65 / 0.79) | smoke confirmed at 21.1 s (+13.1 s), flames at 58 s | no detections |
+| fire-smoke-n-v2 | D-Fire + 9,000 indoor images | 0.79 (0.74 / 0.84) | **fire confirmed at 8.9 s (+0.9 s)** | no detections |
+
+Both scored on the same 5,182 held-out images (D-Fire and indoor test splits). The Eisenhower and
+yacht clips were never used for training. Sources are in `training/SOURCES.md`.
