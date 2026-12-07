@@ -1,0 +1,95 @@
+{
+  "id": "flooding-find-the-source",
+  "title": "Flooding: find where the water is coming in",
+  "hazard_types": [
+    "flooding",
+    "leak"
+  ],
+  "text": "Pumping alone does not make the boat safe. Until the source is found and stopped or slowed, the boat stays at risk.\n1. Call out what you have found and where. Have someone start the pumps or bail while you search.\n2. Protect people first. Coast Guard boat crews are taught to try to switch off electrical power before entering a flooded compartment because of the shock risk, to wear life jackets, and to stay above deck if the boat might capsize or sink.\n3. Open the engine hatch and look there first. Leaks at through-hulls and in the raw-water cooling system sink many boats underway.\n4. Follow every hose from its seacock along its whole length. Hoses slip off fittings, clamps fail and hoses split.\n5. Check the shaft stuffing box, sea strainers, transducers, and the exhaust hose and muffler.\n6. Check the engine cooling system. If a cooling fitting lets go, water pours into the bilge while the engine overheats, and hot steam may meet you as the hatch is lifted. A split exhaust or muffler is worse because the engine goes on pumping water aboard.\n7. If the boat has just struck something, look under the engine hatch at once to be sure no water is coming in.\n8. Do not settle for the first explanation. In one UK fishing-vessel loss the crew assumed a stern seal had failed and closed no seacocks; the likely cause was a failed seawater pipe. If you are not sure, shut every seacock until the inflow stops; that may contain the flood and help you find the source.\n9. Keep checking the other compartments while you work.\nThe flow speeds up as the boat settles, and fittings that were above the waterline go under, so act early.",
+  "do_not": [
+    "Do not assume you know the source without checking; a wrong guess leaves the boat at risk.",
+    "Do not step into a flooded compartment without first trying to switch off its electrical power.",
+    "Do not go below deck if the boat might capsize or sink."
+  ],
+  "sources": [
+    {
+      "title": "Preventative Maintenance (Boating Safety Study Guide, The Boat chapter): Why Boats Sink Underway, Seacocks & Valves, Cooling System Leaks, Striking an Object",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "accessed": "2026-12-05",
+      "supports": "Boats sink underway from leaks at through-hulls and the raw-water cooling system; hoses slip off seacocks, clamps rust and hoses split, so check the whole length; leaks also occur at stuffing boxes, sea strainers, transducers and mufflers; a failed cooling fitting floods the bilge while the engine overheats, with steam on opening the hatch, and a split exhaust or muffler keeps pumping water aboard; after striking something open the engine hatch immediately; inflow grows as the boat settles and other through-hulls submerge."
+    },
+    {
+      "title": "MGN 165 Amendment 2 (F) fishing vessels: risk of flooding, What to do in an emergency",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "accessed": "2026-12-05",
+      "supports": "Written for UK fishing vessels: check all potential locations of water ingress and keep checking compartments during the emergency; shut the right sea valve and, if in doubt, close all sea valves until the flooding stops; misidentifying the source means the vessel remains at risk."
+    },
+    {
+      "title": "Safety flyer to the fishing industry - Freedom II (foundering, 21 February 2024)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/government/publications/what-would-you-do-if-your-vessel-flooded/safety-flyer-to-the-fishing-industry-freedom-ii",
+      "accessed": "2026-12-05",
+      "supports": "Fishing-vessel case: the crew believed a stern seal had failed and did not isolate any sea cocks, while the likely cause was a failed seawater pipe; if in doubt about the source, closing down the seawater system might contain the floodwater and help identify it; regular checks for progressive flooding inform decisions."
+    },
+    {
+      "title": "Templates for Written Safety Procedures for Small Fishing Vessels: Taking On Water",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2023-11/template-taking-on-water.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Template steps for small fishing vessels: call out where the water is, start pumps or have someone start bailing, and determine where the water is coming from."
+    },
+    {
+      "title": "Boat Crew Handbook - Boat Operations (BCH16114.1, December 2017), Chapter 5 Section B.11.a, Initial Actions on Scene",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Guidance for Coast Guard boat crews boarding a flooding vessel: try to secure electrical power before entering any flooded compartment to reduce the chance of shock, wear PFDs, and do not go below decks if there is any threat of capsizing or sinking."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "anchors": [
+        "or the raw water cooling system",
+        "Boats sink when hoses slip off",
+        "greeted by clouds of hot steam",
+        "open the engine hatch immediately",
+        "over 78 gallons of water will pour"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "anchors": [
+        "misidentifying the source of the water ingress",
+        "close all sea valves until the flooding stops",
+        "maintain regular checks of compartments for water ingress"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/what-would-you-do-if-your-vessel-flooded/safety-flyer-to-the-fishing-industry-freedom-ii",
+      "anchors": [
+        "did not isolate any sea cocks",
+        "closing down the seawater system might contain the floodwater",
+        "Regular checks for progressive flooding"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2023-11/template-taking-on-water.pdf",
+      "anchors": [
+        "Start pumps or have someone start bailing",
+        "Determine where the water is coming from"
+      ]
+    },
+    {
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "anchors": [
+        "to secure electrical power should be made",
+        "below decks if there is any threat of capsizing"
+      ]
+    }
+  ],
+  "_notes": "New passage. The MCA and MAIB material was written for fishing vessels and the Coast Guard handbook for rescue boat crews boarding another vessel; the text says so where it leans on them. The Coast Guard handbook is the official BCH16114.1 PDF but is hosted on the USCG Auxiliary District 7 site (dco.uscg.mil refuses automated requests)."
+}

@@ -1,0 +1,100 @@
+{
+  "id": "fuel-and-oil-leak-in-engine-room",
+  "title": "Fuel or oil leak found in the engine room",
+  "hazard_types": [
+    "fuel",
+    "leak"
+  ],
+  "text": "A fuel or oil leak is not yet a fire, but fuel, oil and grease left on the engine or in the engine room are a fire hazard.\n1. If fuel or oil is spraying, or the leak is near the exhaust or other hot parts, stop the engine and follow the procedure for spray onto hot surfaces.\n2. Do not start the engine until the cause has been found and fixed; one engine maker's manual says this for any fuel, oil or coolant leak. With a suspected fuel leak, do not run it at all.\n3. Find the source. Common places are flexible hoses, filters, small pipes to gauges, pipe joints and fittings, and parts that vibration has worked loose.\n4. Wear protective gloves when tracing a leak. Fluid escaping under pressure can pierce the skin and cause serious injury.\n5. Let the engine cool before work on the fuel system. Fuel spilled on a hot surface or an electrical part can catch fire.\n6. Clean up right away, and do not let oil collect in the bilge. Put oily rags in a metal container with a tight lid, because oil-soaked rags can heat up and ignite by themselves.\n7. Have the repair made with the correct parts. Fires have followed a gasket made of a material that breaks down in fuel and a pipe fitting assembled with the wrong sealing ring. Work on injection pumps and injectors belongs in an authorized workshop.\n8. After the repair, run the engine and check again for leaks.\nTo catch leaks early, check the engine and engine room before each start and after each stop, and keep the bilge clean and well lit.",
+  "do_not": [
+    "Do not start the engine until a fuel or oil leak has been found and fixed, and do not run it with a suspected fuel leak.",
+    "Do not trace a pressurized leak with bare hands.",
+    "Do not work on the fuel system while the engine is hot.",
+    "Do not leave oily rags loose in the engine room."
+  ],
+  "sources": [
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40 (Safety Information; Maintenance: Engine general and Fuel system)",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "Accumulations of fuel, oil and grease on the engine or in the engine room are a fire hazard and must be removed immediately; if an oil, fuel or coolant leak is detected the cause must be investigated and rectified before the engine is started; do not start or run the engine with a suspected fuel leak; use protective gloves when tracing leaks because liquids under pressure can penetrate body tissue; work on the fuel system only when the engine is cold because a spill on a hot surface or electrical component can cause a fire; oil-soaked rags can spontaneously ignite; injection pump and injector work at an authorized workshop; start the engine and check for leaks after fuel system work; inspect the engine and engine room before starting and after stopping."
+    },
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (2026 edition), sections 5.5 and 20.3 and the Chapter 20 summary",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Find the source of any oil leakage and repair it as soon as possible; do not allow waste oil to accumulate in the bilges; routinely inspect piping and fittings that handle flammable liquids, especially flexible hoses, filters and strainers, gauge piping and pipe fittings; keep used rags in covered metal containers; keep tank tops and bilges clean and well lit so that leaks may be easily found."
+    },
+    {
+      "title": "Safety Digest 1/2020 (Cases 2, 6 and 11)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/876845/2020-SD1-MAIBSafetyDigest.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Case 2: a fire from a compression joint on small-bore pipework to a pressure gauge that had been sealed with the wrong compression ring. Case 6: regular inspection of oil pipework, particularly joints, connections and brackets, is vital. Case 11: an oil filter cartridge worked itself loose; leakages of oil and fuel should be kept to a minimum, fittings securely fastened and vibration kept within limits."
+    },
+    {
+      "title": "Maritime Safety Awareness Bulletin Issue 11 (March 2020): Fire prevention on vessels",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/sites/default/files/maritime-safety-awareness-bulletin-issue-11.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Case study: the leaking flange had a blanking plate that did not meet the manufacturer's specifications and a silicone rubber gasket, a compound that breaks down when exposed to fuel, and there were no maintenance records; regular maintenance and inspection reduce the risk of fire."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), fire prevention tips and Appendix 4 maintenance schedule",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "Put oily rags in a metal container with a tight-fitting lid because they can heat and start a fire; inspect electrical and fuel systems regularly; check the engine for oil or fuel leaks; inspect and tighten hoses often and replace them when worn or cracked."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Always use protective gloves when tracing leaks",
+        "A fuel spill onto a hot surface or",
+        "Accumulations of fuel, oil and grease",
+        "fault rectified before the engine is started",
+        "Start the engine and check for leaks",
+        "must be carried out at an authorized workshop"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "Find the source of any oil leakage and repair",
+        "Do not allow waste oil to accumulate in the bilges",
+        "flexible hose installations",
+        "leaks may be easily found"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/876845/2020-SD1-MAIBSafetyDigest.pdf",
+      "anchors": [
+        "failed compression joint",
+        "Regular inspection of oil pipework, particularly joints, connections",
+        "fittings are securely fastened",
+        "that leakages of oil and fuel"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/sites/default/files/maritime-safety-awareness-bulletin-issue-11.pdf",
+      "anchors": [
+        "compound that breaks down when exposed to fuel",
+        "plate did not meet the manufacturer's specifications"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "Put oily rags in a metal container",
+        "Check the engine(s) for oil or fuel leaks",
+        "Inspect and tighten all hoses and drive belts often"
+      ]
+    }
+  ],
+  "_notes": "The engine-maker support is one manual (Volvo Penta D1/D2 small diesels); yanmar.com refused automated requests so no second maker was cited. The yacht's own engine manual may word the stop/restart rule differently."
+}

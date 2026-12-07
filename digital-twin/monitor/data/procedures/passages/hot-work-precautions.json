@@ -1,0 +1,65 @@
+{
+  "id": "hot-work-precautions",
+  "title": "Hot work (welding, cutting, grinding): precautions before, during, and after",
+  "hazard_types": ["fire", "general"],
+  "text": "Hot work means welding, flame cutting, grinding, or any other job that makes heat or sparks. US investigators have traced several vessel fires to material left smoldering after hot work.\n1. Plan first. The UK code for merchant ships calls for a permit to work when hot work is done outside a workshop, and for trained operators. A private yacht may have no permit system; the lesson investigators draw is that whoever supervises the job must check the area for fire hazards before work starts.\n2. Check the work spot, the spaces below and beside it, and the far side of any bulkhead or deck for anything that can burn, and for cables or pipes that heat could damage.\n3. Never work on a surface coated with oil or grease. Move combustible items to a safe distance. If something cannot be moved, shield it with flameproof covers or sheet metal.\n4. Close openings that sparks could fall through, and keep the space ventilated.\n5. Keep suitable fire extinguishers ready, and post a person with an extinguisher to watch any area the worker cannot see.\n6. Keep checking after the work stops. The UK code says to check frequently for at least two hours. A US workplace rule cited by investigators requires a fire watch for at least 30 minutes, but they warn that a smoldering fire can outlast the watch: one fire was discovered four hours after the work ended.\n7. Finish by looking into every neighboring compartment.",
+  "do_not": [
+    "Do not start hot work until nearby combustible material has been moved away or shielded.",
+    "Do not weld, cut, or grind on a surface covered with oil or grease.",
+    "Do not treat the job as finished when the tools go quiet; a smoldering fire can flare up hours later."
+  ],
+  "sources": [
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (COSWP), 2026 edition, Chapter 24 Hot work (key points, section 24.2, Annex 24.1)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Permit to work for hot work outside a workshop; trained operators; checking at, below and beside the work area and the far side of bulkheads and decks; no work on oily or greasy surfaces; moving combustibles to a safe distance; closing openings; ventilation; extinguishers ready and a person posted with an extinguisher; frequent checks for at least two hours after work stops; visiting all adjacent compartments on completion."
+    },
+    {
+      "title": "Marine Investigation Report MIR-22/10: Fire aboard Fish Processor Aleutian Falcon (sections 1.3.3, 2 and 3.2)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2210.pdf",
+      "accessed": "2026-12-05",
+      "supports": "A fire started by hot-work slag smoldered unnoticed after the fire watch left; the report cites the US workplace (OSHA) rule that a fire watch remains at least 30 minutes after hot work; lesson that supervisors must evaluate hot work areas for fire hazards and that people doing the work must identify hazards and remove or reduce them."
+    },
+    {
+      "title": "Safer Seas Digest 2023: Lessons Learned from Marine Investigations (SPC-24-05), passenger vessel Natchez fire",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Hot work ended at 1545 and the fire was discovered at 1945; lesson that the NTSB has investigated multiple smoldering fires after hot work, that such a fire can last for hours and outlast the fire watch, and that combustibles must be relocated or protected with flameproof covers or sheet metal."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "permit to work (see Chapter 14)",
+        "Never work on surfaces covered with grease, oil",
+        "Station a person with an extinguisher to keep watch",
+        "two hours after the work has stopped",
+        "check the far side of the divisions for materials",
+        "compartments to ensure that all is well"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2210.pdf",
+      "anchors": [
+        "at least 30 minutes after the completion of hot work",
+        "Lessons Learned: Preparing for Hot Work",
+        "identify hazards and take action to remove or"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "anchors": [
+        "Hot work was completed at 1545",
+        "LESSON LEARNED: Combustible Materials and Smoldering Fires",
+        "long outlast the time a fire watch observes"
+      ]
+    }
+  ],
+  "_notes": "Sources differ on how long to keep watching after hot work: COSWP (UK, merchant ships) says check frequently for at least two hours; the NTSB report cites the US OSHA workplace rule of at least 30 minutes and the NTSB digest warns a smoldering fire can outlast the watch (Natchez fire found four hours after work ended, 1545 to 1945). Both figures are given and attributed in the text. The permit-to-work system is merchant-ship practice; the passage says a private yacht may not have one and falls back on the NTSB lesson that supervisors must evaluate the area. The NTSB reports also quote a US rule of moving or shielding combustibles within 35 feet; left out of the text because it is a shipyard and workplace distance that is not practical to apply literally inside a yacht."
+}

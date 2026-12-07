@@ -1,0 +1,112 @@
+{
+  "id": "urgency-call-and-backup-distress-signals",
+  "title": "Pan-Pan urgency calls and backup ways to signal distress",
+  "hazard_types": [
+    "general"
+  ],
+  "text": "Pan-Pan is the urgency call. Use it when the situation is serious but nobody is in immediate danger: a leak you can control, a medical problem that is not life-threatening, or lost power while drifting toward a shipping lane. Sources draw the line differently (BoatUS lists a person overboard under Pan-Pan). If a life is in immediate danger, call Mayday.\n1. On VHF channel 16 say \"Pan-Pan\" three times, \"this is\" and the boat's name three times with its call sign, then your position, what is wrong, exactly what help you want, how many people are aboard, and a description of the boat.\n2. Wait for an answer. Repeat the call if there is none.\n3. UK guidance lets small boats send a DSC urgency call first, naming a working channel for the message. The U.S. Coast Guard says boaters' VHF radios can receive DSC urgency calls but not send them.\nBackups to the radio:\n4. A 406 MHz EPIRB or personal locator beacon, for grave and imminent danger. Try two-way communication first; if none is available, switch the beacon on. Keep its antenna pointing at the sky, tie an EPIRB by its lanyard to a person, the boat or the life raft, and leave it on until rescue services say otherwise. Register it and keep the contact details current.\n5. Flares. Fire them only when someone is likely to see them. Check the expiry date: the U.S. Coast Guard counts 42 months from manufacture, Transport Canada four years.\n6. A cell phone is an extra, not a substitute for a marine radio. It can lose signal, fail when wet, alerts no nearby boats and cannot be homed in on.",
+  "do_not": [
+    "Do not use Pan-Pan when a life is in immediate danger; call Mayday.",
+    "Do not switch a distress beacon off until rescue services tell you to.",
+    "Do not fire flares when nobody is in a position to see them.",
+    "Do not rely on a cell phone as a substitute for a marine radio."
+  ],
+  "sources": [
+    {
+      "title": "Safe Boating Guide (TP 511E), 2026 edition, distress flares (p. 24), cell phones and EPIRBs (p. 49), radio terms and Pan-Pan call (p. 51)",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Pan-Pan is for situations that are urgent but not life-threatening (non-life-threatening medical emergency, lost power drifting toward a shipping lane) and Mayday only for immediate danger; the Pan-Pan call format on channel 16, wait and repeat; cell phones are no substitute for a marine radio (lose reception, stop working when wet, do not alert nearby vessels, cannot be followed back to your location); only 406 MHz beacons, registered and with contact details kept current; use flares only when there is a chance they will be seen; flares are good for 4 years from manufacture."
+    },
+    {
+      "title": "Marine Communications (Boating Safety Study Guide, Boating Equipment chapter)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/marine-communication/",
+      "accessed": "2026-12-05",
+      "supports": "Pan-Pan signals urgent information and BoatUS gives someone fallen overboard as an example; make it like a distress call but state exactly what assistance you want, for example with a controllable leak; use pyrotechnic signals only when you see or hear a boat or aircraft or are reasonably sure someone ashore can see them; cell phones are less reliable on the water."
+    },
+    {
+      "title": "GMDSS VHF DSC procedures for small boat users (updated 24 July 2024)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+      "accessed": "2026-12-05",
+      "supports": "For concern about the safety of a person or vessel, a small boat can send a DSC All Ships Urgency Call nominating a working channel, make the Pan-Pan call on channel 16 and then send the urgency message on the working channel."
+    },
+    {
+      "title": "DSC Urgency and Safety (Navigation Center)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.navcen.uscg.gov/dsc-urgency",
+      "accessed": "2026-12-05",
+      "supports": "VHF radios used by boaters can receive but not send DSC urgency or safety calls."
+    },
+    {
+      "title": "Distress Beacons and MMSI Information (brochure)",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://beacons.amsa.gov.au/documents/amsa269-distress-beacon-and-mmsi-information-brochure.pdf",
+      "accessed": "2026-12-05",
+      "supports": "In grave or imminent danger first try two-way communications such as a phone or radio and activate the beacon if that is unavailable; keep the aerial pointing towards the sky and uncovered; attach an EPIRB by its lanyard to the person, vessel or life raft; do not turn the beacon off until advised by rescue services; keep registration contact details updated."
+    },
+    {
+      "title": "A Boater's Guide to the Federal Requirements for Recreational Boats (revised November 2023)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "accessed": "2026-12-05",
+      "supports": "406 MHz EPIRBs and PLBs alert rescuers even when all other communications fail and must be registered, which improves response time; pyrotechnic signals expire 42 months after manufacture; the Coast Guard does not advocate cell phones as a substitute for VHF marine radio, though they can be an added measure of safety."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "drifting towards an active shipping lane",
+        "If there is none, repeat the message",
+        "substitute for a marine radio when making a distress call",
+        "Only use flares in an emergency when you believe",
+        "flares are only good for 4 years"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/marine-communication/",
+      "anchors": [
+        "state exactly what assistance you want",
+        "you have a controllable leak",
+        "reasonably sure that someone on shore is in position"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+      "anchors": [
+        "nominating a working channel",
+        "Tune to the working channel and send your urgency message"
+      ]
+    },
+    {
+      "url": "https://www.navcen.uscg.gov/dsc-urgency",
+      "anchors": [
+        "can receive but not send urgency or safety calls",
+        "A VHF voice call or broadcast may be preceded"
+      ]
+    },
+    {
+      "url": "https://beacons.amsa.gov.au/documents/amsa269-distress-beacon-and-mmsi-information-brochure.pdf",
+      "anchors": [
+        "use two-way communications such as a phone or radio",
+        "Do not turn off your distress beacon until advised",
+        "person, vessel, or life raft (nothing that will sink)",
+        "The aerial must be pointing towards the sky"
+      ]
+    },
+    {
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "anchors": [
+        "even when all other communications fail",
+        "Check the expiration date (42 months after the date",
+        "does not advocate cellular phones as substitute",
+        "Registration is mandatory, improves response time, and reduces false alarms"
+      ]
+    }
+  ],
+  "_notes": "New passage. Sources differ in three places, all stated in the text: where Pan-Pan ends and Mayday begins (BoatUS lists a person overboard under Pan-Pan; Transport Canada reserves Mayday for immediate danger to life), whether a small-boat VHF can send a DSC urgency call (MCA: yes; Coast Guard Navigation Center: boaters' radios can receive but not send), and flare life (42 months in the U.S., 4 years in Canada). The BoatUS page also says to check that no more than 3 years have passed since a flare's manufacture, which does not match the Coast Guard's 42 months; the Coast Guard figure is used. Beacon handling is from an Australian (AMSA) brochure and registration bodies differ by country (NOAA in the U.S., the Canadian Beacon Registry, AMSA)."
+}

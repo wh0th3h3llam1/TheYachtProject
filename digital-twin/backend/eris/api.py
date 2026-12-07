@@ -26,6 +26,8 @@ from .sources import signalk_client
 from .sources.simulator import SCENARIOS, Simulator
 from .store import Store
 from .units import to_display
+from .vision import CLASSES, cameras as vision_cameras
+from .vision.service import VisionService
 
 log = logging.getLogger("eris.api")
 logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"))
@@ -37,6 +39,7 @@ class App:
     hub: Hub
     ai: Assistant
     sim: Simulator | None = None
+    vision: VisionService
     info: dict = {}
 
 
@@ -73,6 +76,8 @@ async def lifespan(app: FastAPI):
             await S.hub.publish({"type": "event.explained", "id": ev["id"], "explanation": text})
 
     S.pipeline = Pipeline(S.store, S.hub, on_alarm=on_alarm if S.ai.enabled else None)
+    S.vision = VisionService(S.store, S.hub,
+                             on_alarm=(lambda ev: asyncio.create_task(on_alarm(ev))) if S.ai.enabled else None)
     await S.pipeline.warm_start()
     stop = asyncio.Event()
     tasks = [asyncio.create_task(_flush_loop(stop)), asyncio.create_task(_live_loop(stop))]
@@ -292,7 +297,47 @@ async def set_scenario(body: ScenarioBody):
     return {"scenario": S.sim.scenario, "available": list(SCENARIOS)}
 
 
+# ---------------------------------------------------------------- camera watch
+@app.get("/api/vision/cameras")
+async def vision_camera_list():
+    return [c.public() for c in vision_cameras.load()]
+
+
+class DetectionBody(BaseModel):
+    camera: str = Field(min_length=1, max_length=40)
+    cls: str
+    conf: float = Field(ge=0, le=1)
+    box: list[float] = Field(min_length=4, max_length=4)
+    source: str = Field(pattern="^(model|simulated)$")
+    video_t: float | None = None
+    model: str | None = Field(default=None, max_length=120)
+
+
+@app.post("/api/vision/detections")
+async def vision_detection(body: DetectionBody):
+    """A confirmed detection: from the detector, from replaying a recorded track, or from a Simulate button."""
+    if body.cls not in CLASSES:
+        raise HTTPException(400, f"cls must be one of {', '.join(CLASSES)}")
+    if not vision_cameras.by_id(body.camera):
+        raise HTTPException(404, "No such camera")
+    return _jsonable(await S.vision.record(**body.model_dump()))
+
+
+@app.post("/api/vision/resolve")
+async def vision_resolve(camera: str | None = None):
+    return {"cleared": await S.vision.resolve(camera)}
+
+
+@app.get("/api/vision/detections")
+async def vision_recent(limit: int = 50):
+    return _jsonable(await S.vision.recent(limit))
+
+
 # ---------------------------------------------------------------- the dashboard
 SITE = Path(os.environ.get("SITE_DIR", Path(__file__).resolve().parents[2]))
+if vision_cameras.MEDIA.exists():
+    app.mount("/media", StaticFiles(directory=vision_cameras.MEDIA), name="media")
+if (SITE / "web" / "dist" / "index.html").exists():
+    app.mount("/app", StaticFiles(directory=SITE / "web" / "dist", html=True), name="app")
 if (SITE / "twin" / "index.html").exists():
     app.mount("/", StaticFiles(directory=SITE, html=True), name="site")

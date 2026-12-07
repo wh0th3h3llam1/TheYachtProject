@@ -1,0 +1,98 @@
+{
+  "id": "portable-extinguisher-use",
+  "title": "Using a portable fire extinguisher",
+  "hazard_types": [
+    "fire"
+  ],
+  "text": "Read the instructions on your extinguishers before you ever need them.\nFirst decide whether to fight. Tackle a fire only if all of these are true: it is small and still confined to where it started; you have a way out and can keep your back to it; the extinguisher is rated for what is burning; and you are confident you can use it. Have someone call for help at once, and get everyone into life jackets. If you have any doubt, do not try. The people aboard come first.\nTo use the extinguisher, remember PASS:\n1. Pull the pin at the top.\n2. Aim the nozzle at the base of the fire, not at the top or middle of the flames. Hold the unit upright.\n3. Squeeze the handle.\n4. Sweep from side to side across the base until the fire is out, then keep going for a few seconds more. Otherwise the fire may restart with too little left in the unit to stop it.\nA 2.5-pound unit empties in about ten seconds. Afterward, check for glowing embers and repeat if the fire flashes back.\nIf the boat is moving, turn it so the fire is downwind of you, and stop the engine if that is safe.\nFor a fire in the engine space, do not open the hatch or door. Use the fixed system, or discharge a gas-type extinguisher through the fire port if the boat has one.\nIf the fiberglass of the boat itself is burning, get off the boat at once.\nReplace or recharge the extinguisher after any use. A partly used dry chemical unit may not work again.",
+  "do_not": [
+    "Do not fight a fire that is spreading or that blocks your way out.",
+    "Do not aim at the top or middle of the flames.",
+    "Do not open an engine room hatch or door to fight a fire inside.",
+    "Do not put a used extinguisher back in service without recharging or replacing it."
+  ],
+  "sources": [
+    {
+      "title": "Fire Extinguishers: Requirements, Parts & Contents, How to Use (Boating Safety)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/boating-safety/fire-extinguishers/how-to-use/",
+      "accessed": "2026-12-05",
+      "supports": "P-A-S-S: pull the pin at the top, aim the nozzle at the base of the fire, squeeze the handle, sweep side to side at the base until it goes out; testers who aimed at the top or middle of a fire could not put it out; a partially discharged dry chemical unit was inoperable after seconds, so replace or service it; read the directions beforehand because in the heat of the moment they are an afterthought."
+    },
+    {
+      "title": "Dealing with Fires (Boating Safety Study Guide, Boating Equipment)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "Fight a fire only if it is small and confined, you have a way out with your back to the exit, the extinguisher is rated for the class and you are confident; aim at the base, hold the unit upright, sweep or use short blasts, check for embers and repeat on flashback; with the slightest doubt do not try, people come first, notify someone immediately; a 2.5-lb unit discharges in nine to ten seconds; for engine fires leave the hatch closed and use a fixed system or a gaseous extinguisher through a fire port; if fiberglass is burning get off the boat; recharge or replace after any use."
+    },
+    {
+      "title": "Boat Fire Safety Tests (Foundation Findings #55, October 2016)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/gear-tests-safety-guides/boat-fire-safety-tests/",
+      "accessed": "2026-12-05",
+      "supports": "PASS: pull the safety pin, aim at the base, squeeze the handle, sweep from side to side while discharging; opening the engine hatch gives the fire a blast of oxygen, and in the staged engine fire it was then too late to put the fire out."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511), Reacting to a fire",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Make sure everyone is wearing a lifejacket; aim at the base of the flames and sweep side to side, continuing for a few seconds once the flames are out because otherwise the fire could restart with not enough left in the extinguisher; if the boat is moving position it so the fire is downwind and stop the engine if safe."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), Chapter 5: Fire Safety Equipment and Controlling a Fire",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "Read the instructions on your extinguishers and understand how they work; direct the extinguisher at the base of the flames with short bursts, sweeping side to side; enclosed engine-space fires should be fought without opening the access hatch or door, through a discharge port or with a fixed system."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/boating-safety/fire-extinguishers/how-to-use/",
+      "anchors": [
+        "Remember the P-A-S-S word",
+        "im the nozzle at the base of the fire",
+        "aiming at the top or middle of the fire",
+        "partially discharged dry chemical extinguisher was inoperable after mere seconds"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "can fight with your back to the exit",
+        "Hold the unit upright",
+        "If fiberglass is burning, get off the boat immediately",
+        "leave the hatch closed and fight the fire",
+        "Recharge or replace after any use"
+      ]
+    },
+    {
+      "url": "https://boatus.org/gear-tests-safety-guides/boat-fire-safety-tests/",
+      "anchors": [
+        "Pull the safety pin",
+        "Sweep the hose from side to side while discharging",
+        "That blast of oxygen delivers fuel to the fire"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "for a few seconds once the flames are",
+        "position the boat so the fire is downwind",
+        "make sure everyone is wearing a lifejacket or PFD"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "Read the instructions on your fire extinguishers",
+        "short bursts and sweeping the hose from side to side",
+        "without needing to open the engine space access hatch"
+      ]
+    }
+  ],
+  "_notes": "The sweep technique differs slightly between sources (BoatUS: continuous sweep or short blasts; Transport Canada TP 14070: short bursts while sweeping); the passage gives the common PASS wording. The nine-to-ten-second discharge time is for a 2.5-lb unit only (BoatUS study guide)."
+}

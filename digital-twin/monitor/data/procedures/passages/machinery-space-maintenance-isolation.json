@@ -1,0 +1,88 @@
+{
+  "id": "machinery-space-maintenance-isolation",
+  "title": "Working on engine room machinery: stop it, isolate it, and make it safe first",
+  "hazard_types": ["general", "electrical"],
+  "text": "Before anyone works on the engine, generator, pumps, or anything they drive, make sure the machine cannot start and holds no stored energy.\n1. Stop the machine. Engine makers say maintenance is done with the engine stopped unless the manual says otherwise.\n2. Make starting impossible. Depending on the engine manual, remove the key and switch off and lock the battery main switch, or disconnect the battery cables. This matters most where an engine can start remotely or automatically.\n3. Put a warning sign at the controls saying that work is in progress.\n4. Release stored energy and pressure before opening anything. Let the engine cool: hot coolant and steam can spray out if the filler cap is opened hot, and the oil system must be free of pressure before work starts on it.\n5. Confirm the isolation. The UK code for merchant ships has a competent person verify that it is effective before anyone works on the equipment. On a private yacht that check still needs to be made by someone who knows the system.\n6. Wear close-fitting clothing and no jewelry. For work close to moving machinery, consider having a second person standing by.\n7. Close the seacock before opening the seawater system, so the boat cannot take on water.\n8. When finished, refit every guard and check that no tools are left on the engine before starting it.\n9. Get the skipper's agreement before switching off any alarm system, and keep escape routes and firefighting equipment clear throughout.\nThe exact way to lock out starting differs between engines, so use the method in your own manual.",
+  "do_not": [
+    "Do not work on machinery that could still be started from the helm, a remote panel, or an automatic control.",
+    "Do not open the coolant filler cap while the engine is hot.",
+    "Do not start the engine with guards removed or tools left on it.",
+    "Do not switch off an alarm system for a repair without the skipper's agreement."
+  ],
+  "sources": [
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (COSWP), 2026 edition, Chapter 20 Work on machinery and power systems (sections 20.2 and 20.5)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Master's authority before isolating any alarm system; keeping access to firefighting equipment and escape routes clear; isolating all power sources, locking the isolator off and posting a warning sign; dissipating stored energy and having a competent person verify the isolation; preventing remote or automatic starting and posting notices at the controls; depressurizing before opening; close-fitting clothing and considering a second person near moving machinery; replacing guards before testing."
+    },
+    {
+      "title": "Operator's manual, DI13 XPI Marine engine (OPM 270, Issue 2.0), safety and starting sections",
+      "publisher": "Scania",
+      "url": "https://til.scania.com/d/OPM/OPM%20270%202.0",
+      "accessed": "2026-12-05",
+      "supports": "Switch off the engine before maintenance unless otherwise indicated; make starting impossible by removing the key or cutting and locking the main or battery master switch, especially with remote or automatic starting; fix a warning plate; never open the coolant filler cap when hot; no pressure in the lubrication system before work; all guards in place and no tools left on the engine before starting."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40, Safety precautions for maintenance and service operations",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "Maintenance with the engine stopped unless otherwise specified; remove the ignition key, turn off and lock the main switch and put up a warning sign at the control position; reinstall guards and check no tools are left before starting; avoid opening the coolant filler cap when hot; lubrication system not under pressure before work; close the sea cock before working on the seawater system."
+    },
+    {
+      "title": "Operators Manual, D-NET Diesel Generators, EDE and EDEA models (Publication 053042), Safety Instructions",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/25.5-33.0%20ede-edea%20operator%20manual%2053042%20rev%205.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Disconnect the battery cables before servicing the engine or generator; do not service the engine while it is running; do not wear loose clothing or jewelry when servicing; reinstall all covers and guards before starting."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "before isolating any alarm system",
+        "lock the isolator in the 'off' position",
+        "post a warning sign that maintenance work is in progress",
+        "Dissipate any stored energy (for example, electrical, hydraulic or",
+        "a competent person must verify and",
+        "Before servicing or repairing machinery, prevent it being turned",
+        "Workers should wear close-fitting clothing",
+        "Always keep access to firefighting equipment, emergency escape"
+      ]
+    },
+    {
+      "url": "https://til.scania.com/d/OPM/OPM%20270%202.0",
+      "anchors": [
+        "Always switch off the engine before carrying out",
+        "Make it impossible to start the engine: Remove",
+        "Fix a warning plate somewhere appropriate",
+        "Secure the starting device or disconnect a battery cable",
+        "Hot coolant and steam may spray out",
+        "Ensure that all guards are in place before starting"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Stop the engine before opening or removing engine",
+        "the ignition key, turn off the power supply to the",
+        "Put up a warning sign in",
+        "Reinstall all guards removed during service operations",
+        "the sea cock before starting work on the system"
+      ]
+    },
+    {
+      "url": "https://westerbeke.com/operator's%20manual/25.5-33.0%20ede-edea%20operator%20manual%2053042%20rev%205.pdf",
+      "anchors": [
+        "Disconnect the battery cables before servicing the",
+        "Do not service the engine while it is running",
+        "Do not wear loose clothing or jewelry when servicing"
+      ]
+    }
+  ],
+  "_notes": "COSWP describes merchant-ship practice (padlocked isolators, a competent person verifying the isolation, master and chief engineer authority before isolating an alarm system). The passage keeps those points but says the yacht equivalent is someone who knows the system and the skipper; that adaptation is mine, not a quoted instruction. The three engine and generator manuals agree on the core steps but differ in method (lock the main switch versus disconnect battery cables), which the passage states. The Volvo Penta text was read from the cache made by another fork (fetched with curl using the system certificate store because the Python CA bundle could not verify the host; not a refusal)."
+}

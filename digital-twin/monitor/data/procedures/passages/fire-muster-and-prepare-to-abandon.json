@@ -1,0 +1,105 @@
+{
+  "id": "fire-muster-and-prepare-to-abandon",
+  "title": "Fire on board: account for everyone and prepare to abandon",
+  "hazard_types": [
+    "fire",
+    "general"
+  ],
+  "text": "While one or two people deal with the fire, someone else must look after the people.\n1. Sound the alarm. Whoever finds a fire, or any sign of one, tells everyone and says where it is.\n2. Send a Mayday on VHF Channel 16 early, with your position, the nature of the fire, the number of people on board and what you intend to do. A fire can burn through the battery cables and silence the radio.\n3. Get everyone who is not fighting the fire into a life jacket and gathered in one place in the open, clear of smoke and flames. Count heads, report the count to the skipper, and make sure nobody is left in the engine room.\n4. If under way, turn the boat so the fire is downwind of where people are gathered.\n5. Get ready to leave before you have to: put the life raft or tender over the side and have a handheld radio and signaling gear to hand.\n6. Leave on the skipper's order. The Coast Guard's boat-crew handbook says not to hesitate if people could be trapped by flames, nothing is left to fight the fire with, or an explosion is likely, such as flames near the fuel tanks. Other guides add a fire that is spreading quickly or cannot be controlled, and burning fiberglass.\n7. Once off, move upwind and well clear, and count everyone again.\nSources differ in emphasis: trained Coast Guard crews treat abandoning as a last resort, while BoatUS tells recreational boaters who doubt they can contain a fire not to try, because people come first.",
+  "do_not": [
+    "Do not delay the Mayday to see how the fire develops.",
+    "Do not gather people downwind of the fire or where smoke is collecting.",
+    "Do not stay aboard to fight a fire you doubt you can contain."
+  ],
+  "sources": [
+    {
+      "title": "Boat Crew Handbook - Boat Operations (BCH 16114.1, December 2017), Chapter 5: Rescue, Assistance, and Fire Fighting",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Section H.5: sound an alarm on any indication of fire, and report position, nature of fire, number of people on board and intentions at the earliest opportunity. H.6: Mayday, everyone into life jackets and to a smoke-free, flame-free area, put the life raft or dinghy over the side. H.9: all crew accounted for. H.10: abandoning is a last resort but should not be delayed if trapped by flames, out of firefighting equipment or an explosion is likely; checklist of distress call, life jackets, raft or dinghy, portable radio and signaling gear. G.2.b.1: staying upwind of a fire plume."
+    },
+    {
+      "title": "Domestic Commercial Vessel Emergency Procedures Idea Generator (AMSA 581): Fire, Smoke - No Fire and Abandon Ship cards",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/sites/default/files/amsa581-emergency-procedures-flipchart.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Fire and Abandon Ship cards: issue lifejackets, move people to muster stations, conduct a head count and report it to the master, make sure the engine room is clear of personnel, send a Mayday, abandon ship on the master's orders, deploy liferafts; fire or smoke calls for immediate assistance on VHF channel 16."
+    },
+    {
+      "title": "Passenger vessel fire and evacuation (safety lesson, last updated 14 March 2024)",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/news/safety-lessons/ferry-fire-evacuation-busy-harbour",
+      "accessed": "2026-12-05",
+      "supports": "On confirming an engine-compartment fire the master first ordered the crew to prepare to abandon; deckhands had passengers put on lifejackets, the authorities were told by radio and a ferry took all passengers off."
+    },
+    {
+      "title": "Small Commercial Vessel Safety Guide (TP 14070), 'Fire Safety', 'Fire prevention tips' and 'Controlling a Fire'",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "'Controlling a Fire': send out a distress signal, position the boat so the fire is downwind, order passengers and crew not fighting the fire to put on lifejackets, and consider evacuation if the fire is spreading quickly or cannot be brought under control."
+    },
+    {
+      "title": "Dealing with Fires (Boating Safety Study Guide, Boating Equipment chapter)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "'Fighting Fires': with the slightest doubt about containing a fire do not try, because the first concern is the people aboard; notify someone of your situation and location before the fire burns through the battery cables or forces you off; get off immediately if fiberglass is burning."
+    },
+    {
+      "title": "Engine Room Fire aboard Towing Vessel Desperado (Marine Investigation Report MIR-24-18)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2418.pdf",
+      "accessed": "2026-12-05",
+      "supports": "After sealing the engine room the captain made a Mayday call on VHF 16, the crew took their life vests and evacuated to a responding vessel, which moved about half a mile upwind; no injuries were reported."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "anchors": [
+        "should only be considered as a last resort",
+        "An explosion is likely (flames by the fuel tanks)",
+        "smoke-free and flame-free area of the boat"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/sites/default/files/amsa581-emergency-procedures-flipchart.pdf",
+      "anchors": [
+        "Conduct a head count",
+        "Abandon ship on Masters orders"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/news/safety-lessons/ferry-fire-evacuation-busy-harbour",
+      "anchors": [
+        "prepare to abandon the vessel",
+        "instructed the passengers to put on lifejackets"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "Consider evacuation if the fire is spreading quickly",
+        "Send out a distress signal"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "Your first concern is the safety of the people aboard",
+        "If fiberglass is burning, get off the boat immediately"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2418.pdf",
+      "anchors": [
+        "mayday call on VHF radio channels 13 and 16",
+        "moved upwind about a half mile away"
+      ]
+    }
+  ],
+  "_notes": "Sources differ on when to give up fighting the fire (USCG handbook for trained crews: last resort; BoatUS for recreational boaters: do not try if in doubt); the passage states both. Wording of the Mayday itself is left to the distress-communication passages."
+}

@@ -1,6 +1,6 @@
 # The Yacht Project site
 
-Static site, no build step.
+The homepage and Bridge run as a static site. The [integrated control room](monitor/README.md) also serves the existing camera watch, recorded-video detection and saved incidents. See the [four-person history proposal](docs/integration-history-plan.md) for the August–December review.
 
 - `/` — The Yacht Project homepage (Eclipse direction).
 - `/twin/` — Eris bridge twin: a digital-twin dashboard for M/Y Eris built on [ahb-sjsu/eris](https://github.com/ahb-sjsu/eris). 3D hull lofted from the repo's deck offsets, engine RPM gauges, tanks, gensets, BMS start banks and trim regime. Values are simulated until the Signal K feed is live.

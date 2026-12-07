@@ -1,0 +1,96 @@
+{
+  "id": "vhf-dsc-distress-alert",
+  "title": "Sending a DSC distress alert from a VHF radio",
+  "hazard_types": [
+    "general"
+  ],
+  "text": "Digital selective calling (DSC) lets a VHF radio send an automatic distress alert on channel 70 that identifies the boat and, if the radio is set up for it, gives its position.\nBefore you need it:\n1. Get a nine-digit MMSI number and have it programmed into the radio. Who issues it depends on the country and where you cruise. In the U.S., approved organizations issue it for boats that stay in U.S. waters and the FCC for boats that also go abroad. Keep the registration current.\n2. Connect the radio to a GPS, or use a radio with GPS built in. Without GPS the alert carries no position.\nIn grave and imminent danger:\n3. Press and hold the red distress button. A U.S. Coast Guard guide says five seconds; UK guidance says until the alert is sent.\n4. Wait for a DSC acknowledgement; the radio should then switch itself to channel 16. UK guidance says to go ahead after about 15 seconds even without one.\n5. Make the Mayday voice call on channel 16. Do this also when no DSC reply arrives.\nIf you send an alert by mistake:\n6. Cancel it at once as the radio's manual describes, then announce the cancellation on channel 16 with the boat's name and MMSI. The U.S. Coast Guard says not to power the radio off before cancelling, because most radios resume the alert when switched back on; Transport Canada's steps begin with switching the unit off and on. Follow the manual for your radio. An accidental alert that is cancelled immediately will not get you into trouble.\nAn acknowledgement comes only within VHF range of a coast station; a low antenna or handheld radio shortens that range.",
+  "do_not": [
+    "Do not power the radio off to stop an accidental alert before you have cancelled it (U.S. Coast Guard advice).",
+    "Do not send a distress alert unless there is grave and imminent danger; a false alert that is not cancelled is unlawful.",
+    "Do not use channel 70 for voice.",
+    "Do not assume the alert carries your position unless the radio has GPS built in or connected."
+  ],
+  "sources": [
+    {
+      "title": "DSC Distress (Navigation Center)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.navcen.uscg.gov/dsc-distress",
+      "accessed": "2026-12-05",
+      "supports": "A DSC distress alert includes position only if the radio has an internal GPS or is connected to one; after the alert, contact the Coast Guard on channel 16; the Coast Guard acknowledges digitally if you are in VHF range; cancel an inadvertent alert immediately and you will not get into trouble; do not power off the radio before cancelling because most radios resume transmitting; then announce the cancellation, MMSI and boat name on channel 16."
+    },
+    {
+      "title": "A Boater's Guide to the Federal Requirements for Recreational Boats (revised November 2023)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Interconnect GPS and the DSC radio and obtain an MMSI through approved organizations; press the red DSC Emergency Call Button for 5 seconds; on acknowledgement the radio should shift to channel 16; if no reply, use the voice Mayday procedure on channel 16; an unintentional false alert must be cancelled and leaving it uncancelled is unlawful."
+    },
+    {
+      "title": "GMDSS VHF DSC procedures for small boat users (updated 24 July 2024)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+      "accessed": "2026-12-05",
+      "supports": "Distress alerts are only for grave and imminent danger; press and hold the button until the alert is sent; on a DSC acknowledgement or after about 15 seconds transmit the distress call on channel 16; DSC coverage (sea area A1) is smaller with a lower antenna or a portable radio."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511E), 2026 edition, marine VHF radio, MMSI and accidental distress call sections, pp. 48-52",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "DSC on channel 70 provides automatic digital distress alerts and voice is not allowed on channel 70; connect the radio to GPS; an MMSI is a 9-digit number programmed into the radio (issued in Canada by Innovation, Science and Economic Development Canada); to cancel an accidental distress call follow the DSC manual, with steps that begin 'switching the unit off and on', then broadcast the boat name and MMSI on channel 16."
+    },
+    {
+      "title": "Maritime Mobile Service Identity (Navigation Center)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.navcen.uscg.gov/maritime-mobile-service-identity",
+      "accessed": "2026-12-05",
+      "supports": "MMSIs are nine-digit numbers; a recreational boater using the boat in U.S. waters only registers through an approved organization, and one going into international waters gets the MMSI with an FCC Ship Station License; the registration must be kept current."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.navcen.uscg.gov/dsc-distress",
+      "anchors": [
+        "DO NOT power off the radio before cancelling the alert",
+        "only if the radio has an internal GPS",
+        "contact the Coast Guard on VHF channel 16",
+        "if you cancel it immediately"
+      ]
+    },
+    {
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "anchors": [
+        "press the red DSC Emergency Call Button for 5 seconds",
+        "radio should automatically shift to Channel 16",
+        "unintentionally transmit a false distress alert without taking steps"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users",
+      "anchors": [
+        "press and hold the button until the alert is sent",
+        "or after about 15 seconds, transmit the distress call",
+        "the antenna is lower or it is a portable radio"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "switching the unit off and on",
+        "VHF channel 70 is only used for DSC",
+        "9-digit number, that identifies your vessel or boat"
+      ]
+    },
+    {
+      "url": "https://www.navcen.uscg.gov/maritime-mobile-service-identity",
+      "anchors": [
+        "Contact an approved organization to register an MMSI number",
+        "Contact the FCC for a Ship Station License",
+        "It is necessary to keep the MMSI registration current"
+      ]
+    }
+  ],
+  "_notes": "New passage. Two points where sources differ are stated in the text: how long to hold the button (5 seconds in the Coast Guard guide, until the alert is sent in MCA guidance) and how to cancel a false alert (Navigation Center: do not power off before cancelling; Transport Canada: the manual's steps include switching the unit off and on). The BoatUS study guide's DSC paragraph says the Coast Guard is 'not yet responding to DSC transmissions nationally'; the Navigation Center page read today says the Coast Guard responds to DSC distress alerts, so the BoatUS statement was treated as out of date and is not used. Procedures vary by radio model, so the passage defers to the radio's manual."
+}

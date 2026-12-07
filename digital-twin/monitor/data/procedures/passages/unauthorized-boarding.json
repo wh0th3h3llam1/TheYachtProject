@@ -1,0 +1,81 @@
+{
+  "id": "unauthorized-boarding",
+  "title": "Unknown person / unauthorized boarding or suspicious activity",
+  "hazard_types": [
+    "general"
+  ],
+  "text": "1. Do not approach, challenge or confront the person. Stay back, keep watching and note what is out of the ordinary.\n2. If there is immediate danger to life or property, call 911 (in the U.S.) or the Coast Guard on VHF channel 16.\n3. Otherwise report it. In the U.S., call the National Response Center at 1-877-24WATCH, or tell the local authorities, the Coast Guard or the port authority. In Canada, call the local police or the RCMP. These contacts apply only in those countries; elsewhere the right authority will differ.\n4. Be specific. Say what is happening and where, and describe the person's appearance and clothing, the type of boat or vehicle, and any registration number or license plate. Take a picture if you can, but keep your distance if the situation looks hostile.\n5. Search the boat for anything suspicious that was placed aboard, left behind or removed while it was unattended. If you find a suspicious package or object, do not handle it; contact the local authorities right away.\nThings worth reporting include someone trying to get access to boats or facilities, people or goods being transferred between vessels, and a vessel anchored or running without lights in the dark. Judge the behavior, not the person.\nTo make the boat harder to board or steal: lock doors, hatches and storage areas when you leave, take the ignition key with you, consider an alarm that warns of unauthorized movement, and mark and photograph the boat and its equipment so the authorities can identify them.",
+  "do_not": [
+    "Do not confront suspicious individuals yourself.",
+    "Do not handle a suspicious package or object found aboard.",
+    "Do not move in close to take a photograph if the situation looks hostile."
+  ],
+  "sources": [
+    {
+      "title": "National Security (Boating Safety Study Guide, Navigation and Maneuvering chapter)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/navigation-maneuvering/national-security/",
+      "accessed": "2026-12-05",
+      "supports": "Keep a sharp eye out for things that are out of the ordinary; report activities that seem suspicious to the local authorities, the Coast Guard or the port authority; do not approach or challenge those acting in a suspicious manner."
+    },
+    {
+      "title": "A Boater's Guide to the Federal Requirements for Recreational Boats (revised November 2023), 'America's Waterway Watch', p. 49",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Report suspicious activity to the National Response Center at 1-877-24WATCH; if there is immediate danger to life or property call 911 or the Coast Guard on channel 16; boaters are not expected to patrol."
+    },
+    {
+      "title": "America's Waterway Watch (U.S. Coast Guard Auxiliary web portal; page last reviewed 9 January 2012)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.cgaux.org/aww.php",
+      "accessed": "2026-12-05",
+      "supports": "People are not suspicious, behavior is; never approach someone who may be about to commit a crime; make notes of appearance, clothing, license plate and the type of boat or vehicle; take a picture if you can but keep your distance if the situation seems hostile; be specific when reporting, including location and registration number."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511E), 2026 edition, 'Security measures', pp. 59-60",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Search the boat for anything suspicious placed on board, left behind or removed while it was alone, contact local authorities and do not handle suspicious packages or objects; lock doors, hatches and storage areas, take the ignition key, fit an alarm for unauthorized movement, mark and photograph the vessel and equipment; examples of suspicious activity; never approach or challenge anyone suspicious; report to local police or the RCMP."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/study-guide/navigation-maneuvering/national-security/",
+      "anchors": [
+        "Do not approach or challenge those acting",
+        "things that are out of the ordinary",
+        "the local authorities, the Coast Guard, or the port authority"
+      ]
+    },
+    {
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "anchors": [
+        "Call the National Response Center at 1-877-24WATCH",
+        "call 911 or the U.S. Coast Guard on Channel 16",
+        "You are NOT expected to patrol any particular area"
+      ]
+    },
+    {
+      "url": "https://www.cgaux.org/aww.php",
+      "anchors": [
+        "Take a picture if you can, but keep your distance",
+        "Be specific in details whenever you report something amiss",
+        "people are not suspicious, behavior is"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "Do not handle suspicious packages or objects",
+        "never approach or challenge anyone you think is suspicious",
+        "Report suspicious activity to your local police",
+        "take the ignition key with you",
+        "mark and photograph your vessel and equipment"
+      ]
+    }
+  ],
+  "_notes": "Converted from the October procedure 'unauthorized-boarding'. Its BoatUS source was re-opened today and still supports the three original immediate actions and the do_not. The old follow-up 'Save the camera clip and timestamps for the authorities' is not stated in any source read and was dropped; the nearest sourced advice (Coast Guard Auxiliary page) is to make notes and take a picture if you can while keeping your distance. No source read today deals with a stranger actually aboard a private yacht: everything here is general suspicious-activity guidance from U.S. and Canadian programs, and the telephone contacts are for those two countries only. The Coast Guard Auxiliary page shows 'last reviewed January 9, 2012'; its reporting number matches the Coast Guard's November 2023 guide. The Auxiliary is cited under the publisher 'U.S. Coast Guard' because cgaux.org is its official portal."
+}

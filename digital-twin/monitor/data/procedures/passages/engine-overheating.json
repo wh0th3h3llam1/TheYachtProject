@@ -1,0 +1,81 @@
+{
+  "id": "engine-overheating",
+  "title": "Engine overheating or an abnormal hot spot",
+  "hazard_types": [
+    "overheat"
+  ],
+  "text": "A temperature gauge that is climbing, a high-temperature alarm or an unusual hot spot on the engine means something is wrong and needs attention now.\n1. If the temperature is rising quickly, shut the engine down at once.\n2. If an alarm sounds, follow the engine maker's instructions. Volvo Penta's manual for its D1 and D2 diesels, for example, says to bring the engine back to idle in neutral, and to stop it if the temperature does not come down. Northern Lights tells generator owners to shut down and investigate whenever a gauge leaves its normal range.\n3. Find and correct the cause before you run the engine again. The makers' fault tables list possible causes: a blocked seawater intake, pipe or strainer; too little coolant; a worn or broken seawater pump impeller; a slipping pump drive belt; and a faulty thermostat.\n4. Check the raw-water intake and strainer. The intake can suck up dirt and debris and clog the cooling system, for example when backing off after running aground.\n5. Check the cooling hoses and fittings: look for anything loose and for hoses that have gone brittle or split. A fitting that lets go can put water in the bilge while the engine overheats, so look in the bilge too, and expect hot steam when you open the engine hatch.\n6. Leave the coolant filler cap alone while the engine is hot.\n7. A hot spot that is not part of the cooling system may be electrical. A loose battery connection can arc, and the heat from arcing is a fire hazard, so have the battery terminals and connections cleaned and inspected.\nAfterward, inspect the seawater pump impeller, replace it if it is cracked or damaged, and carry a spare.",
+  "do_not": [
+    "Do not keep running an engine whose temperature is climbing.",
+    "Do not open the coolant filler cap on a hot engine; you can be scalded by steam or coolant.",
+    "Do not restart until the cause has been found and corrected."
+  ],
+  "sources": [
+    {
+      "title": "Emergency Preparation (Boating Safety Study Guide): If You Run Aground, Backing Off",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "accessed": "2026-12-05",
+      "supports": "When backing off a grounding watch the temperature gauges: the raw water intake may suck up dirt and debris and clog or damage the cooling system; shut the engine down immediately on a rapid rise in temperature."
+    },
+    {
+      "title": "Preventative Maintenance (Boating Safety Study Guide, The Boat chapter): Cooling System Leaks, Additional Preventative Maintenance",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "accessed": "2026-12-05",
+      "supports": "A failed cooling fitting can pour water into the bilge while the engine overheats, with hot steam on opening the engine hatch; cooling-system fittings should be inspected for loose connections and brittle or split hoses; loose battery connections can arc, creating an enormous amount of heat and a fire hazard, so clean and inspect battery terminals and connections."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40 (publication 7745857): Warning display, Checking instruments, Safety information, Impeller, Fault-tracing",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "For these Volvo Penta engines: on a coolant temperature alarm reduce speed to idle in neutral, stop the engine if the temperature does not drop, then investigate and correct the malfunction; fault-tracing lists too little coolant, blocked seawater intake, pipe or filter, slipping circulation pump drive belt, defective impeller and defective thermostat; avoid opening the coolant filler cap when hot because steam or hot coolant can spray out; replace a cracked impeller and always carry a spare."
+    },
+    {
+      "title": "OM864W Operator's Manual, for models M864W, M864W3 and M864W3G (07/25): Operating, Shutdowns and Alarms, Trouble Shooting",
+      "publisher": "Northern Lights",
+      "url": "https://www.northern-lights.com/media/PDFs/manual_pdfs/OM864W.pdf",
+      "accessed": "2026-12-05",
+      "supports": "For these marine generator sets: if gauges deviate from normal levels shut down and investigate; use the trouble shooting guide to isolate the cause of an overheat; do not remove the water fill cap of an overheated engine; listed causes of overheating include low coolant, a defective thermostat and a worn or broken water pump impeller."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "anchors": [
+        "raw water intake may suck up dirt and debris",
+        "rapid rise in temperature"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "anchors": [
+        "greeted by clouds of hot steam",
+        "inspected periodically for loose connections and brittle or split hoses",
+        "creates an enormous amount of heat"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Stop the engine if the temperature does not drop",
+        "Engine coolant temperature too high 20, 21, 22, 23, 24",
+        "Blocked seawater intake/pipe/filter",
+        "Steam or hot coolant can spray out and cause",
+        "Always carry a spare impeller on board"
+      ]
+    },
+    {
+      "url": "https://www.northern-lights.com/media/PDFs/manual_pdfs/OM864W.pdf",
+      "anchors": [
+        "shut down the generator set and investigate",
+        "isolate the cause of the overheat",
+        "remove the water fill cap of an overheated engine",
+        "Check the impeller and replace if necessary"
+      ]
+    }
+  ],
+  "_notes": "Converted from the October procedure 'engine-overheating', which was verified:false. Both original sources were re-opened today (the maintenance URL redirects to the URL cited) and every original item is supported by them: shut down on a rapid rise, raw-water intake debris, hoses and fittings, and the battery-terminal item (it is on the maintenance page as a fire-hazard point about arcing connections, so it is kept as the 'abnormal hot spot' step rather than as a cooling fault). 'Find the cause before restarting' and the impeller check were not in the BoatUS pages and are now supported by the Volvo Penta and Northern Lights operator manuals added today. The original do_not item is kept. No temperatures are given here; see engine-restart-after-overheat for maker-specific figures."
+}

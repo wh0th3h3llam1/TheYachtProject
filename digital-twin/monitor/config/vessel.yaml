@@ -1,0 +1,46 @@
+# The demonstration vessel: spaces, cameras and telemetry sensors. Provisioning creates one
+# Ed25519 key per physical sensor from this file. The engine-room forward camera and the berth camera play real
+# recorded fixed-CCTV footage from data/cctv (see data/cctv/README.md for provenance); the generator-room camera
+# plays public-domain US Navy footage of diesel sets. The thermal camera shows a still made from a real frame of the
+# engine room in thermal style, with sensor noise: no openly licensed thermal recording exists.
+vessel:
+  name: "M/Y Eris (simulated)"
+
+spaces:
+  - {id: engine_room, name: Engine room, attended: true}
+  - {id: generator_room, name: Generator room, attended: false}
+  - {id: berth, name: Berth and aft deck, attended: false}
+
+cameras:
+  # short_name is what the control-room screen calls the device. Every camera starts on a calm picture: the
+  # fire recordings are demo scenarios (they play once, then the camera returns to the source given here).
+  - {id: cam-er-1, name: Engine room forward camera, short_name: Forward camera, space: engine_room, sensor_type: camera,
+     source: {type: file, path: data/cctv/yacht_engine_room_normal.mp4}}   # real fixed camera: superyacht engine room, normal running
+  - {id: cam-er-3-ir, name: Engine room thermal camera, short_name: Thermal camera, space: engine_room, sensor_type: thermal_camera,
+     physical_id: cam-er-3, source: {type: synthetic, seed: 9, fps: 10, background: data/cctv/thermal_engine_room_base.png,
+              hot_spot: [458, 212], title: "Thermal view made from a real frame of this engine room (illustration)"}}
+     # no openly licensed thermal recording exists; see data/tools/video/make_thermal_base.py
+  - {id: cam-gr-1, name: Generator room camera, short_name: Generator room camera, space: generator_room, sensor_type: camera,
+     source: {type: file, path: data/cctv/caperay_generator_sets_normal.mp4,
+              title: "Diesel sets, MV Cape Ray engine room (US Navy, public domain)"}}   # real footage, see data/cctv/README.md
+  - {id: cam-berth-1, name: Berth camera (marina), short_name: Berth camera, space: berth, sensor_type: camera,
+     source: {type: file, path: data/cctv/ntsb_sunny_isles_marina_normal_night.mp4,
+              title: "Marina CCTV, normal night (NTSB docket DCA25FM046)"}}   # real marina CCTV, NTSB docket DCA25FM046
+
+sensors:
+  - {id: me-load, name: Main engine load, short_name: Engine load, space: engine_room, sensor_type: load, quantity: engine.load, unit: "%", engine: main}
+  - {id: er-coolant-temp, name: Main engine coolant temperature, short_name: Coolant temperature, space: engine_room, sensor_type: temperature, quantity: engine.coolant_temp, unit: degC, engine: main}
+  - {id: me-exhaust-temp, name: Main engine exhaust temperature, short_name: Exhaust temperature, space: engine_room, sensor_type: temperature, quantity: engine.exhaust_temp, unit: degC, engine: main}
+  - {id: me-oil-temp, name: Main engine oil temperature, short_name: Oil temperature, space: engine_room, sensor_type: temperature, quantity: engine.oil_temp, unit: degC, engine: main}
+  - {id: me-oil-pressure, name: Main engine oil pressure, short_name: Oil pressure, space: engine_room, sensor_type: pressure, quantity: engine.oil_pressure, unit: bar, engine: main}
+  - {id: me-vibration, name: Main engine vibration, short_name: Vibration, space: engine_room, sensor_type: vibration, quantity: engine.vibration, unit: mm/s, engine: main}
+  - {id: me-raw-water-flow, name: Raw-water flow, short_name: Sea-water flow, space: engine_room, sensor_type: flow, quantity: cooling.raw_water_flow, unit: L/min, engine: main}
+  - {id: er-air-temp, name: Engine room air temperature, short_name: Air temperature, space: engine_room, sensor_type: temperature, quantity: space.air_temp, unit: degC}
+  - {id: er-smoke, name: Engine room smoke detector, short_name: Smoke detector, space: engine_room, sensor_type: smoke_detector, quantity: space.smoke_obscuration, unit: "%/m"}
+  - {id: er-bilge, name: Engine room bilge level, short_name: Bilge level, space: engine_room, sensor_type: level, quantity: bilge.level, unit: cm}
+
+# Demo operators. PINs are for the simulated console only; change them before any real use.
+operators:
+  - {id: captain, name: Captain, role: captain, pin: "2468"}
+  - {id: engineer, name: Chief engineer, role: chief_engineer, pin: "1357"}
+  - {id: second, name: Second engineer, role: engineer, pin: "1111"}

@@ -1,0 +1,327 @@
+<title>Eris Camera Watch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the real dashboard's chrome on top, a Cameras view below it (feed left, rail right), then the build plan as a plain document. Single dark look, matching the twin dashboard. */
+:root{
+  --bg:#090a0d; --panel:#111318; --panel-2:#171a21; --ink:#f1ede4; --dim:rgba(241,237,228,.6); --faint:rgba(241,237,228,.34);
+  --line:rgba(241,237,228,.10); --line-2:rgba(241,237,228,.2);
+  --amber:#ff9a1f; --sea:#6cc4d8; --ok:#7fd6a0; --warn:#f2c14e; --crit:#ff5a4f;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:14px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.label{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.note{display:inline-flex;gap:8px;align-items:center;font:500 12px var(--mono);color:var(--dim);border:1px dashed var(--line-2);border-radius:999px;padding:5px 12px;margin-bottom:14px}
+/* dashboard chrome */
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.brand{font-weight:700;letter-spacing:.02em}.brand span{color:var(--amber)}
+.tabs{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;color:var(--dim);font-weight:600;font-size:13px}
+.tabs button[aria-selected="true"]{background:var(--panel-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.tabs button:focus-visible,.btn:focus-visible,.cam:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.status{display:flex;gap:10px;align-items:center}
+.pill{font:500 12px var(--mono);padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--ok);display:inline-flex;gap:6px;align-items:center}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.crit{color:var(--crit);border-color:rgba(255,90,79,.5);background:rgba(255,90,79,.08);animation:pulse 1s infinite}
+@keyframes pulse{50%{background:rgba(255,90,79,.22)}}
+/* cameras view */
+.view{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;margin-top:14px}
+@media(max-width:900px){.view{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px;min-width:0}
+.feedhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.feedhead h2{margin:0;font-size:15px}
+.stage{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:10px;overflow:hidden;background:#000}
+.stage canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;pointer-events:none;font:500 11px var(--mono);color:rgba(255,255,255,.85)}
+.hud .tl{position:absolute;left:12px;top:10px;display:flex;gap:10px;align-items:center}
+.hud .tr{position:absolute;right:12px;top:10px;text-align:right}
+.hud .bl{position:absolute;left:12px;bottom:10px}
+.rec{color:var(--crit)}.rec::before{content:"● "}
+.banner{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,90,79,.92);color:#fff;font:600 13px var(--sans);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.sim{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{all:unset;cursor:pointer;font:600 12px var(--sans);padding:7px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink);background:var(--panel-2)}
+.btn:hover{border-color:var(--amber)}
+.btn.primary{background:var(--amber);color:#1a1206;border-color:var(--amber)}
+.btn.ghost{color:var(--dim)}
+.rail{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cam{all:unset;cursor:pointer;position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#000}
+.cam canvas{width:100%;height:100%;display:block}
+.cam span{position:absolute;left:6px;bottom:5px;font:500 10px var(--mono);color:#fff;text-shadow:0 1px 2px #000}
+.cam[aria-pressed="true"]{border-color:var(--amber)}
+.cam.alert{border-color:var(--crit);box-shadow:0 0 0 1px var(--crit)}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.ev{border-left:3px solid var(--warn);background:var(--panel-2);border-radius:6px;padding:8px 10px}
+.ev.crit{border-color:var(--crit)}.ev.ok{border-color:var(--ok)}
+.ev b{display:block;font-size:13px}.ev small{font:11px var(--mono);color:var(--dim)}
+.empty{color:var(--faint);font-size:13px}
+.model{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font:12px var(--mono);color:var(--dim)}.model dd{margin:0;color:var(--ink);text-align:right}
+/* toast */
+.toasts{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:calc(16px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:8px;z-index:20;max-width:min(360px,calc(100vw - 32px))}
+.toast{background:var(--panel-2);border:1px solid rgba(255,90,79,.6);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:in .35s cubic-bezier(.22,1,.36,1)}
+.toast b{color:var(--crit)}.toast p{margin:4px 0 0;color:var(--dim);font-size:13px}
+@keyframes in{from{transform:translateY(-8px);opacity:.2}}
+/* bridge mini */
+.bridge{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+@media(max-width:900px){.bridge{grid-template-columns:1fr}}
+.ghostpanel{border:1px dashed var(--line-2);border-radius:var(--r);min-height:260px;display:grid;place-items:center;color:var(--faint);font:12px var(--mono);text-align:center;padding:16px}
+/* plan */
+.plan{max-width:820px;margin:56px auto 0}
+.plan h2{font-size:22px;margin:40px 0 10px;text-wrap:balance}
+.plan h3{font-size:15px;margin:22px 0 6px}
+.plan p,.plan li{color:var(--dim);max-width:68ch}.plan strong{color:var(--ink)}
+.plan code{font:12.5px var(--mono);color:var(--sea)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+td{color:var(--dim)}td:first-child{color:var(--ink);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+pre.flow{font:12.5px/1.7 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<div class="wrap">
+  <span class="note">UI mockup · nothing is built yet · the buttons below work so you can feel the flow</span>
+
+  <header class="top">
+    <div class="brand">ERIS <span>Bridge Twin</span></div>
+    <div class="tabs" role="tablist" aria-label="Dashboard views">
+      <button role="tab" id="tab-bridge" aria-selected="false">Bridge</button>
+      <button role="tab" id="tab-cams" aria-selected="true">Cameras</button>
+    </div>
+    <div class="status">
+      <span class="pill" id="alarmPill"><i></i><span id="alarmTxt">All clear</span></span>
+      <span class="pill" style="color:var(--sea)"><i></i>YOLO11n · local</span>
+    </div>
+  </header>
+
+  <!-- CAMERAS VIEW -->
+  <section class="view" id="viewCams">
+    <div class="panel">
+      <div class="feedhead">
+        <h2 id="feedTitle">Engine room · CAM 1</h2>
+        <span class="label">Source: engine_room_loop.mp4 (static video, looping)</span>
+      </div>
+      <div class="stage">
+        <canvas id="main" width="960" height="540" aria-label="Simulated engine room camera feed"></canvas>
+        <div class="hud">
+          <div class="tl"><span class="rec">LIVE</span><span id="camId">CAM 1</span></div>
+          <div class="tr"><div id="clock">--:--:--</div><div id="fps">8.0 fps · 41 ms</div></div>
+          <div class="bl" id="det">0 detections</div>
+        </div>
+        <div class="banner" id="banner" hidden></div>
+      </div>
+      <div class="sim">
+        <span class="label" style="margin-right:4px">Simulate</span>
+        <button class="btn primary" data-a="fire">Fire</button>
+        <button class="btn" data-a="smoke">Smoke</button>
+        <button class="btn" data-a="sparks">Sparks</button>
+        <button class="btn" data-a="water">Water ingress</button>
+        <button class="btn" data-a="overheat">Overheating</button>
+        <button class="btn ghost" id="clear">Clear</button>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <div class="panel">
+        <div class="label" style="margin-bottom:10px">Cameras</div>
+        <div class="cams" id="cams"></div>
+      </div>
+      <div class="panel">
+        <div class="label" style="margin-bottom:10px">Detections</div>
+        <div class="log" id="log"><div class="empty">No detections yet. Press a Simulate button.</div></div>
+      </div>
+      <div class="panel">
+        <div class="label" style="margin-bottom:10px">Detector</div>
+        <dl class="model">
+          <dt>Model</dt><dd>yolo11n-marine.onnx</dd>
+          <dt>Runs on</dt><dd>CPU · ONNX Runtime</dd>
+          <dt>Classes</dt><dd>fire smoke sparks water</dd>
+          <dt>Confirm after</dt><dd>3 of 5 frames</dd>
+          <dt>Mode</dt><dd style="color:var(--warn)">SIMULATION</dd>
+        </dl>
+      </div>
+    </aside>
+  </section>
+
+  <!-- BRIDGE VIEW (mini feed) -->
+  <section id="viewBridge" hidden>
+    <div class="bridge">
+      <div class="ghostpanel">Existing Bridge view: 3D twin, engines, tanks, power, charts.<br>Unchanged.</div>
+      <div class="panel">
+        <div class="feedhead"><h2 style="font-size:13px">Camera · picture in picture</h2><button class="btn" id="openCams">Open</button></div>
+        <div class="stage"><canvas id="mini" width="480" height="270" aria-label="Mini camera feed"></canvas>
+          <div class="hud"><div class="tl"><span class="rec">LIVE</span><span id="miniId">CAM 1</span></div></div>
+        </div>
+        <p style="color:var(--dim);font-size:12px;margin:8px 0 0">The video keeps running while you are on the Bridge. A detection still raises the alarm and the toast here.</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="plan">
+    <span class="label">Build plan</span>
+    <h2 style="margin-top:8px">Camera watch for the Eris twin</h2>
+    <p>A new <strong>Cameras</strong> view in the existing twin dashboard. A looping video stands in for the engine room camera. A YOLO model runs on your own machine, draws boxes on the video, and every confirmed detection becomes a normal twin alarm: the header pill turns red, a toast appears on any view, and it goes into the alarm log and the database next to the engine alarms. For now the Simulate buttons inject detections, so the demo works without a trained model.</p>
+
+    <h2>What the screens do</h2>
+    <ul>
+      <li><strong>Cameras view:</strong> the main feed with boxes and labels drawn on top, a row of camera thumbnails, the detection log, and the detector status. Clicking a thumbnail swaps the main feed.</li>
+      <li><strong>Bridge view:</strong> unchanged, plus a small picture-in-picture feed so the video keeps playing in the second view.</li>
+      <li><strong>Everywhere:</strong> a detection turns the alarm pill red, shows a toast with the camera and what was seen, and rings the thumbnail red until you clear it.</li>
+    </ul>
+
+    <h2>Which YOLO</h2>
+    <div class="tbl"><table>
+      <tr><th>Model</th><th>Why or why not</th></tr>
+      <tr><td>YOLO11n / 11s</td><td><strong>My pick.</strong> Current, stable Ultralytics release. It's more accurate than v8 at the same size and runs at real-time speed on a laptop CPU when exported to ONNX. It's easy to fine-tune.</td></tr>
+      <tr><td>YOLOv8n</td><td>Fine and very well documented, but YOLO11 is a drop-in upgrade with the same API, so there's no reason to stay on v8.</td></tr>
+      <tr><td>Newer releases</td><td>I'll check the latest Ultralytics release when I build it. The code loads any model file, so switching is a one-line config change.</td></tr>
+    </table></div>
+    <p><strong>Licence to know about:</strong> Ultralytics YOLO is AGPL-3.0. That's fine for a university project and a demo. A closed commercial product needs their enterprise licence, or an Apache-licensed detector such as RT-DETR from another library.</p>
+    <p><strong>Training:</strong> stock YOLO weights know people and cars, not fire or smoke. I'd fine-tune on public fire and smoke datasets (D-Fire has about 21,000 labelled images), add a small set of spark and water frames, and save the result as <code>yolo11n-marine.onnx</code>. That's the step after the simulation works.</p>
+    <p><strong>Overheating is the honest exception.</strong> A normal camera can't see heat. Until there's a thermal camera, "overheating" comes from the engine temperature alarms we already have, and the simulation shows how it would look on a thermal feed.</p>
+
+    <h2>How a frame flows</h2>
+<pre class="flow">engine_room_loop.mp4  (later: RTSP camera on the boat)
+   │  OpenCV reads frames, ~8 per second
+   ▼
+YOLO11 on CPU (ONNX Runtime)  ──►  boxes: class, confidence, x y w h
+   │  confirm: same class in 3 of 5 frames, confidence ≥ 0.45
+   ▼
+vision event  ──►  twin pipeline: alarm table + event log (Postgres)
+   │                         └─►  Claude explains it, like any alarm
+   ▼
+WebSocket /ws/vision  ──►  dashboard draws boxes on &lt;canvas&gt; over the &lt;video&gt;
+                           + red pill, toast, log entry, thumbnail ring
+Simulate button  ──►  POST /api/vision/simulate {kind}  ──►  same event path</pre>
+    <p>The browser plays the video itself, and the server sends only the boxes and their timestamps, so the video stays smooth even if detection is slow. The simulation goes through the same event path as real detections, so swapping in the real model changes nothing on the dashboard.</p>
+
+    <h2>What gets added</h2>
+    <div class="tbl"><table>
+      <tr><th>Where</th><th>What</th></tr>
+      <tr><td><code>backend/eris/vision/</code></td><td><code>detector.py</code> (YOLO wrapper; loads any .pt or .onnx), <code>stream.py</code> (reads video or RTSP, keeps frame times), <code>confirm.py</code> (3-of-5 rule and cooldown), <code>simulate.py</code> (scripted fire, smoke, sparks, water and overheat tracks that move over a few seconds)</td></tr>
+      <tr><td><code>api.py</code></td><td><code>GET /api/vision/cameras</code>, <code>POST /api/vision/simulate</code>, <code>POST /api/vision/clear</code>, <code>/ws/vision</code>, and the sample video served from <code>/media/</code></td></tr>
+      <tr><td>Database</td><td>New migration: a <code>vision_event</code> table (camera, class, confidence, box, frame time, snapshot path). Confirmed events also open a normal alarm, so the existing alarm list and Claude see them.</td></tr>
+      <tr><td><code>twin/index.html</code></td><td>Bridge and Cameras tabs, the Cameras view, the picture-in-picture feed, the toast system, and drawing boxes on a canvas overlay</td></tr>
+      <tr><td><code>media/</code></td><td>One or two short, freely licensed engine-room clips (a few MB), looped</td></tr>
+      <tr><td>Docker</td><td>A separate <code>vision</code> service in Compose, so the API image stays small. It uses CPU-only ONNX Runtime and needs no GPU.</td></tr>
+      <tr><td>Tests</td><td>Confirm-rule tests, a simulate-to-alarm test, and a detector test on a few frames (skipped if the model file is missing)</td></tr>
+    </table></div>
+
+    <h2>Order of work</h2>
+    <ol>
+      <li>Dashboard: tabs, Cameras view, looping video, canvas overlay, toast and alarm pill, all driven by the Simulate buttons in the browser.</li>
+      <li>Backend: vision event table, simulate endpoint and WebSocket, so a click goes server → database → alarm → back to every open dashboard.</li>
+      <li>Detector: YOLO11n on the video through ONNX Runtime, the confirm rule, and the separate Compose service.</li>
+      <li>Fine-tune on fire and smoke data and swap the model file in. This is a separate step, and I'd check with you first.</li>
+    </ol>
+    <p>Steps 1 and 2 give you the full demo. Step 3 makes the boxes come from a real model on the video.</p>
+
+    <h2>Decisions for you</h2>
+    <ol>
+      <li><strong>Model:</strong> YOLO11n (my pick), or tell me if you want v8 or the newest release.</li>
+      <li><strong>Which dashboard:</strong> I'm putting this in the Eris twin (<code>digital-twin/twin/</code>). The older React app in <code>frontend/</code> has a text-only video simulation. I'd leave it as it is unless you want it replaced.</li>
+      <li><strong>Sample video:</strong> I'll find a free engine-room clip, or you can send the one you want to use.</li>
+    </ol>
+  </article>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(()=>{
+const KINDS={
+  fire:{label:"Fire",color:"#ff5a4f",sev:"crit",cls:"fire",conf:.91,box:[.56,.42,.16,.3],msg:"Open flame next to the starboard main exhaust."},
+  smoke:{label:"Smoke",color:"#b9c0c9",sev:"crit",cls:"smoke",conf:.84,box:[.46,.12,.3,.32],msg:"Smoke plume rising above the genset."},
+  sparks:{label:"Sparks",color:"#ffd38a",sev:"warn",cls:"sparks",conf:.77,box:[.2,.38,.1,.16],msg:"Sparking at the switchboard panel."},
+  water:{label:"Water ingress",color:"#6cc4d8",sev:"crit",cls:"water",conf:.88,box:[.06,.74,.5,.22],msg:"Water spreading across the bilge plates."},
+  overheat:{label:"Overheating",color:"#ff9a1f",sev:"warn",cls:"hot spot",conf:.8,box:[.6,.36,.18,.26],msg:"Hot spot on the port turbo (thermal view)."}
+};
+const CAMS=[{id:"CAM 1",name:"Engine room"},{id:"CAM 2",name:"Genset bay"},{id:"CAM 3",name:"Bilge"},{id:"CAM 4",name:"Lazarette"}];
+let cur=0, active=null, alertCam=null, t0=performance.now();
+const main=document.getElementById("main"), mini=document.getElementById("mini");
+const camsEl=document.getElementById("cams");
+const thumbs=CAMS.map((c,i)=>{const b=document.createElement("button");b.className="cam";b.setAttribute("aria-pressed",i===0);b.innerHTML=`<canvas width="240" height="150"></canvas><span>${c.id} · ${c.name}</span>`;b.onclick=()=>select(i);camsEl.appendChild(b);return b});
+function select(i){cur=i;thumbs.forEach((b,j)=>b.setAttribute("aria-pressed",j===i));document.getElementById("feedTitle").textContent=`${CAMS[i].name} · ${CAMS[i].id}`;document.getElementById("camId").textContent=CAMS[i].id;document.getElementById("miniId").textContent=CAMS[i].id}
+
+function scene(ctx,w,h,t,seed,thermal){
+  // dim engine room: floor plates, two engine blocks, pipes, a lamp flicker
+  const g=ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,thermal?"#120a2a":"#1c1f24");g.addColorStop(1,thermal?"#200b3a":"#0d0f12");
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle=thermal?"rgba(120,60,200,.35)":"rgba(255,255,255,.06)";ctx.lineWidth=1;
+  for(let i=0;i<12;i++){ctx.beginPath();ctx.moveTo(w*(i/12),h*.7);ctx.lineTo(w*(i/12)+(i-6)*w*.04,h);ctx.stroke()}
+  ctx.beginPath();ctx.moveTo(0,h*.7);ctx.lineTo(w,h*.7);ctx.stroke();
+  const blocks=seed%2?[[.12,.38,.3,.32],[.58,.36,.3,.34]]:[[.18,.4,.26,.3],[.52,.34,.34,.36]];
+  blocks.forEach(([x,y,bw,bh],k)=>{
+    ctx.fillStyle=thermal?(k?"#ff8a2a":"#7a2fb0"):(k?"#3a3f47":"#33373e");
+    ctx.fillRect(x*w,y*h,bw*w,bh*h);
+    ctx.fillStyle=thermal?"rgba(255,220,120,.5)":"rgba(255,255,255,.05)";
+    for(let r=0;r<4;r++)ctx.fillRect((x+.02)*w,(y+.05+r*.06)*h,(bw-.04)*w,h*.015);
+  });
+  ctx.strokeStyle=thermal?"#c05a9a":"#4b525c";ctx.lineWidth=Math.max(2,w/120);
+  ctx.beginPath();ctx.moveTo(0,h*.18);ctx.lineTo(w,h*.22);ctx.moveTo(w*.3,0);ctx.lineTo(w*.3,h*.38);ctx.stroke();
+  const flick=.55+.08*Math.sin(t*7+seed)+.04*Math.sin(t*23);
+  const lg=ctx.createRadialGradient(w*.5,0,0,w*.5,0,w*.7);lg.addColorStop(0,`rgba(255,230,180,${thermal?.05:flick*.18})`);lg.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=lg;ctx.fillRect(0,0,w,h);
+  // sensor noise
+  ctx.fillStyle="rgba(255,255,255,.035)";
+  for(let i=0;i<w*h/900;i++)ctx.fillRect(Math.random()*w,Math.random()*h,1,1);
+}
+function effect(ctx,w,h,t,k){
+  const [bx,by,bw,bh]=k.box, cx=(bx+bw/2)*w, cy=(by+bh/2)*h;
+  if(k===KINDS.fire){for(let i=0;i<26;i++){const a=Math.random();ctx.fillStyle=`rgba(255,${120+Math.random()*100|0},40,${.5*a})`;ctx.beginPath();ctx.arc(cx+(Math.random()-.5)*bw*w*.6,cy+bh*h*.3-Math.random()*bh*h*.8,6+Math.random()*w/40,0,7);ctx.fill()}}
+  if(k===KINDS.smoke){for(let i=0;i<14;i++){const p=(t*.3+i/14)%1;ctx.fillStyle=`rgba(190,195,205,${.22*(1-p)})`;ctx.beginPath();ctx.arc(cx+Math.sin(i*2+t)*bw*w*.3,cy+bh*h*.4-p*bh*h,w/30+p*w/14,0,7);ctx.fill()}}
+  if(k===KINDS.sparks){ctx.strokeStyle="#ffe7a0";ctx.lineWidth=2;for(let i=0;i<10;i++){if(Math.random()<.5)continue;const a=Math.random()*6.3,r=Math.random()*bw*w*.6;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke()}}
+  if(k===KINDS.water){ctx.fillStyle="rgba(90,170,210,.35)";ctx.beginPath();ctx.ellipse(cx,cy,bw*w*.5*(.85+.05*Math.sin(t*2)),bh*h*.4,0,0,7);ctx.fill()}
+  if(k===KINDS.overheat){const r=ctx.createRadialGradient(cx,cy,0,cx,cy,bw*w*.6);r.addColorStop(0,"rgba(255,255,200,.95)");r.addColorStop(.4,"rgba(255,140,30,.7)");r.addColorStop(1,"rgba(255,60,20,0)");ctx.fillStyle=r;ctx.fillRect(cx-bw*w,cy-bh*h,bw*w*2,bh*h*2)}
+}
+function box(ctx,w,h,t,k){
+  const j=Math.sin(t*3)*.004, [bx,by,bw,bh]=k.box, x=(bx+j)*w,y=(by-j)*h,W=bw*w,H=bh*h;
+  ctx.strokeStyle=k.color;ctx.lineWidth=Math.max(2,w/320);ctx.strokeRect(x,y,W,H);
+  const c=Math.min(W,H)*.18;ctx.lineWidth*=2;ctx.beginPath();
+  [[x,y,1,1],[x+W,y,-1,1],[x,y+H,1,-1],[x+W,y+H,-1,-1]].forEach(([px,py,dx,dy])=>{ctx.moveTo(px,py+dy*c);ctx.lineTo(px,py);ctx.lineTo(px+dx*c,py)});ctx.stroke();
+  const conf=(k.conf+Math.sin(t*5)*.02).toFixed(2), txt=`${k.cls} ${conf}`, fs=Math.max(11,w/60);
+  ctx.font=`600 ${fs}px JetBrains Mono, monospace`;const tw=ctx.measureText(txt).width+12;
+  ctx.fillStyle=k.color;ctx.fillRect(x,y-fs-8,tw,fs+8);ctx.fillStyle="#111";ctx.fillText(txt,x+6,y-6);
+  ctx.fillStyle=k.color+"22";ctx.fillRect(x,y,W,H);
+}
+function frame(now){
+  const t=(now-t0)/1000;
+  const thermal=active===KINDS.overheat;
+  const showOn=i=>active&&alertCam===i;
+  [[main,cur],[mini,cur]].forEach(([cv,i])=>{if(cv.offsetParent===null)return;const c=cv.getContext("2d");scene(c,cv.width,cv.height,t,i,thermal&&showOn(i));if(showOn(i)){effect(c,cv.width,cv.height,t,active);box(c,cv.width,cv.height,t,active)}});
+  thumbs.forEach((b,i)=>{const cv=b.firstChild,c=cv.getContext("2d");scene(c,cv.width,cv.height,t,i,false);if(showOn(i)){effect(c,cv.width,cv.height,t,active);box(c,cv.width,cv.height,t,active)}});
+  document.getElementById("clock").textContent=new Date().toLocaleTimeString([], {hour12:false});
+  document.getElementById("det").textContent=active&&alertCam===cur?`1 detection · ${active.cls}`:"0 detections";
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function trigger(key){
+  const k=KINDS[key]; active=k; alertCam=cur;
+  thumbs.forEach((b,i)=>b.classList.toggle("alert",i===cur));
+  const pill=document.getElementById("alarmPill");pill.classList.add("crit");document.getElementById("alarmTxt").textContent=`${k.label} · ${CAMS[cur].id}`;
+  const ban=document.getElementById("banner");ban.hidden=false;ban.textContent=`${k.label} detected · confirmed 3/5 frames`;
+  const time=new Date().toLocaleTimeString([], {hour12:false});
+  const log=document.getElementById("log");if(log.querySelector(".empty"))log.innerHTML="";
+  const ev=document.createElement("div");ev.className="ev "+(k.sev==="crit"?"crit":"");ev.innerHTML=`<b>${k.label}</b><small>${time} · ${CAMS[cur].id} ${CAMS[cur].name} · conf ${k.conf}</small>`;log.prepend(ev);
+  const to=document.createElement("div");to.className="toast";to.innerHTML=`<b>${k.label} detected</b><p>${CAMS[cur].name} (${CAMS[cur].id}). ${k.msg}</p>`;
+  document.getElementById("toasts").prepend(to);setTimeout(()=>to.remove(),6000);
+}
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>trigger(b.dataset.a));
+document.getElementById("clear").onclick=()=>{
+  if(active){const log=document.getElementById("log"),ev=document.createElement("div");ev.className="ev ok";ev.innerHTML=`<b>Cleared</b><small>${new Date().toLocaleTimeString([], {hour12:false})} · acknowledged by crew</small>`;log.prepend(ev)}
+  active=null;alertCam=null;thumbs.forEach(b=>b.classList.remove("alert"));
+  document.getElementById("alarmPill").classList.remove("crit");document.getElementById("alarmTxt").textContent="All clear";document.getElementById("banner").hidden=true;
+};
+const tabB=document.getElementById("tab-bridge"),tabC=document.getElementById("tab-cams");
+function show(v){const c=v==="cams";tabC.setAttribute("aria-selected",c);tabB.setAttribute("aria-selected",!c);document.getElementById("viewCams").hidden=!c;document.getElementById("viewBridge").hidden=c}
+tabB.onclick=()=>show("bridge");tabC.onclick=()=>show("cams");document.getElementById("openCams").onclick=()=>show("cams");
+})();
+</script>

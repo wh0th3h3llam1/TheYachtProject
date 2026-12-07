@@ -1,0 +1,128 @@
+{
+  "id": "overheated-machinery-hot-spot",
+  "title": "Overheated machinery or electrical hot spot",
+  "hazard_types": [
+    "overheat"
+  ],
+  "text": "A hot spot is a part running hotter than it should: a bearing, a drive belt, an alternator or generator, a battery terminal, a breaker or a wire connection. It can be an early warning of fire. In one ship fire a failed bearing made enough heat to set a rubber belt alight. In a yacht fire the first sign was a smell like burning plastic from a generator whose connections may have been arcing.\nSigns: a high reading on a thermal camera or infrared thermometer, a smell of hot plastic or insulation, terminals that show signs of overheating, a slipping belt, or a noisy or rough-sounding bearing.\n1. Tell the skipper. If there is smoke, treat it as a fire and keep the engine room closed.\n2. Before anyone inspects it, stop the engine or generator involved, then switch off its electrical supply. One engine maker warns that opening the main switch while the engine runs can seriously damage its generator.\n3. Let the part cool. Hot engine parts cause burns.\n4. Look for the cause. Belts: slackness, cracks, wear or oil on the belt; a slipping belt leads to high operating temperatures. Electrical: loose, corroded, damp or dirty connections, damaged insulation, or a circuit carrying more than its rated load. Generator: clogged ventilation openings. Exhaust: damaged insulation, or anything combustible touching it.\n5. Fix the cause before restarting. If a fuse or breaker has tripped, find out why before you reset it.\n6. Keep checking the spot afterward. Infrared thermometers and thermal imaging are recognized ways to find overheated surfaces and electrical parts. UK guidance says insulated hot surfaces should not exceed 220 °C (428 °F).\nWhich switches to use depends on the boat's machinery, so learn them in advance.",
+  "do_not": [
+    "Do not check or adjust a belt, or touch wiring, while the engine is running.",
+    "Do not reset a tripped fuse or breaker without finding the cause.",
+    "Do not leave rags or other combustible material against the exhaust or other hot surfaces.",
+    "Do not open the engine room if smoke is coming from it."
+  ],
+  "sources": [
+    {
+      "title": "Maritime Safety Awareness Bulletin Issue 17 Fire safety - Case study 2",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/maritime-safety-awareness-bulletin-issue-17-fire-safety/case-study-2",
+      "accessed": "2026-12-05",
+      "supports": "A fire was likely the result of a failed bearing in a ship's conveyor system that created the heat necessary to ignite the rubber conveyor belt; the ship was declared a total loss."
+    },
+    {
+      "title": "Engine Room Fire aboard Yacht La Dolce Vita (Marine Investigation Report MIR-22/16)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2216.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The first sign was a smell like burning plastic, then smoke from the generator enclosure; the mate left and closed the engine room door; the captain stopped both generators at their cutoff switches; the generator manual called for keeping connections tight and free of moisture and dust, and loose, moist or dusty connections possibly went undetected and caused arcing that burned wire insulation."
+    },
+    {
+      "title": "Operators Manual, D-NET Diesel Generators 22.0/17.0/13.5 EDE (Publication No. 053852)",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "accessed": "2026-12-05",
+      "supports": "A slack drive belt or oil on the belt causes belt slipping, resulting in high operating temperatures; check belts for slipping, cracking and wear; never check or adjust belt tension while the engine is running; inspect the generator for tightness of connections, evidence of overheated terminals and loose or damaged wires; clogged ventilation openings may cause excessive heating; a noisy or rough-sounding bearing should be replaced; deficiencies must be corrected before start-up."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40 (Safety Information; Maintenance: Engine general and Electrical system)",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "Always stop the engine and break the current with the main switches before working on the electrical system, and isolate shore current; the main switch must never be turned off before the engine has stopped because the generator can be seriously damaged; always investigate the cause of an overload when the fuse trips; check that connections are dry, free of oxidation and not loose; beware of hot surfaces and burns; look for worn or slack drive belts, loose connections and damaged cables; check that the belt is not cracked or damaged."
+    },
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (2026 edition), sections 5.2, 20.3 and 20.18 and the Chapter 20 summary",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Overloading circuits makes wires overheat, destroying insulation and risking a short circuit and fire; never exceed the rated load of wires and fuses; keep battery connections clean and tight to avoid sparking and overheating; keep the insulation of hot surfaces properly maintained; monitor hot surfaces by thermographic survey or infrared thermometers so that surface temperatures do not exceed 220 degrees C."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), fire prevention tips, Chapter 5 and Appendix 4 maintenance schedule",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "Do not leave combustible material in contact with the engine exhaust or other hot surfaces; inspect and tighten drive belts and replace them when worn or cracked; inspect the starter motor and alternator; wire insulation should be intact and contacts and connectors secure and clean; engine-space fires should be fought without opening the access hatch or door."
+    },
+    {
+      "title": "Maritime Safety Awareness Bulletin Issue 11 (March 2020): Fire prevention on vessels",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/sites/default/files/maritime-safety-awareness-bulletin-issue-11.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Infra-red thermography can be used as part of maintenance; a photo caption shows thermography revealing hotspots on a circuit breaker."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.amsa.gov.au/maritime-safety-awareness-bulletin-issue-17-fire-safety/case-study-2",
+      "anchors": [
+        "failed bearing in the ship's conveyor system",
+        "heat necessary to ignite the rubber conveyor belt"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2216.pdf",
+      "anchors": [
+        "like plastic was burning",
+        "loose, moist, or dusty connections went undetected",
+        "secure both generators via their cutoff switches"
+      ]
+    },
+    {
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "anchors": [
+        "can cause belt slipping, resulting in high operating temperatures",
+        "overheated terminals and loose or damaged wires",
+        "Clogged ventilation openings may cause excessive heating",
+        "noisy or rough-sounding, have it replaced",
+        "be corrected before start up"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "The main switch must never be turned off before the",
+        "Always investigate the cause of the overload",
+        "Beware of hot surfaces",
+        "worn or slack drive belts",
+        "free of oxidation and that there are no loose"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "this causes the wires to overheat",
+        "Keep all battery connections clean and tight",
+        "survey or using infra-red thermometers",
+        "The insulation of hot surfaces should be properly maintained"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "Do not leave any combustible material in contact with",
+        "Inspect the starter motor and alternator",
+        "Wire insulation should be intact"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/sites/default/files/maritime-safety-awareness-bulletin-issue-11.pdf",
+      "anchors": [
+        "Thermography can be used",
+        "hotspots on a circuit breaker"
+      ]
+    }
+  ],
+  "_notes": "THIN: no source read today gives a step-by-step response to a hot bearing, belt, alternator or connection found before a fire. Steps 2 to 5 are assembled from engine-maker instructions on safe inspection (stop the engine, isolate the electrical supply, correct deficiencies before start-up, investigate an overload) and from the casualty reports; no 'reduce load' step is given because no source states it. 'Hot spot' as a term and the thermal-camera framing come from the project, with COSWP and AMSA supporting infrared checks in general. In the Volvo Penta manual 'generator' means the engine's charging alternator. 428 °F is the arithmetic conversion of 220 °C. The Westerbeke text.txt is OCR of a scanned manual; anchors were chosen from cleanly recognised lines. Engine coolant overheating is covered by another cluster's passage and is not repeated here."
+}

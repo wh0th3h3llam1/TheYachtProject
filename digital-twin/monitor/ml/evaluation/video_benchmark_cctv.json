@@ -1,0 +1,79 @@
+{
+  "fps": 3.0,
+  "max_s_per_clip": 600.0,
+  "clips": 5,
+  "by_config": {
+    "rules": {
+      "positive_clips": 3,
+      "detected": 3,
+      "recall": 1.0,
+      "negative_clips": 2,
+      "false_alarm_clips": 0,
+      "false_alarm_rate": 0.0,
+      "negative_minutes": 10.8,
+      "median_time_to_alarm_s": 13.01,
+      "by_label": {
+        "engine_room": {
+          "clips": 1,
+          "alarmed": 0
+        },
+        "negative": {
+          "clips": 1,
+          "alarmed": 0
+        },
+        "shipboard_fire": {
+          "clips": 3,
+          "alarmed": 3
+        }
+      }
+    },
+    "yolo": {
+      "positive_clips": 3,
+      "detected": 3,
+      "recall": 1.0,
+      "negative_clips": 2,
+      "false_alarm_clips": 0,
+      "false_alarm_rate": 0.0,
+      "negative_minutes": 10.8,
+      "median_time_to_alarm_s": 21.02,
+      "by_label": {
+        "engine_room": {
+          "clips": 1,
+          "alarmed": 0
+        },
+        "negative": {
+          "clips": 1,
+          "alarmed": 0
+        },
+        "shipboard_fire": {
+          "clips": 3,
+          "alarmed": 3
+        }
+      }
+    },
+    "both": {
+      "positive_clips": 3,
+      "detected": 3,
+      "recall": 1.0,
+      "negative_clips": 2,
+      "false_alarm_clips": 0,
+      "false_alarm_rate": 0.0,
+      "negative_minutes": 10.8,
+      "median_time_to_alarm_s": 9.01,
+      "by_label": {
+        "engine_room": {
+          "clips": 1,
+          "alarmed": 0
+        },
+        "negative": {
+          "clips": 1,
+          "alarmed": 0
+        },
+        "shipboard_fire": {
+          "clips": 3,
+          "alarmed": 3
+        }
+      }
+    }
+  }
+}

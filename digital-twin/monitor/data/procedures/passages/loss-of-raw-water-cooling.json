@@ -1,0 +1,89 @@
+{
+  "id": "loss-of-raw-water-cooling",
+  "title": "Loss of raw-water (seawater) cooling",
+  "hazard_types": [
+    "overheat"
+  ],
+  "text": "On a diesel or generator cooled through a heat exchanger, coolant circulates inside the engine, and seawater, called raw water, is pumped through the heat exchanger to carry the heat away and then leaves the boat with the exhaust. If the raw water stops flowing, the engine overheats.\nSigns: a temperature gauge above normal, or a high coolant or exhaust temperature alarm. Westerbeke also cautions operators to make sure raw water is flowing at start-up.\n1. Stop the engine or generator. Its seawater pump must not run dry, because the rubber impeller is damaged without water.\n2. Check that the cooling-water seacock is open.\n3. Check the raw-water strainer, closing the seacock before you open it. Silt, leaves, grass or seaweed caught in it slow the flow. Clean it, reassemble it and reopen the seacock.\n4. If the strainer is clear, the makers' fault tables point to a blocked through-hull intake or hose, a worn or broken pump impeller, or a slipping pump drive belt.\n5. Look for a leak. A hose that has slipped off, a loose pump or a failed fitting sends the cooling water into the bilge. A split exhaust hose or muffler is worse because the engine goes on pumping water aboard.\n6. After a repair, restart, check for leaks and keep watching the temperature gauge. Northern Lights, for one, has the operator check for water gushing from the exhaust outlet after an impeller is refitted.\nEngines differ. On some the strainer is an optional or owner-fitted part, and some generator sets are keel-cooled. Use the manual for your own engine to find the parts and the checks that apply.",
+  "do_not": [
+    "Do not run an engine or generator without raw-water flow; the pump impeller is damaged when it runs dry.",
+    "Do not open the strainer or the seawater pump without closing the seacock first; water can flow into the boat.",
+    "Do not open the coolant filler cap while the engine is hot."
+  ],
+  "sources": [
+    {
+      "title": "Operators Manual, D-NET Diesel Generators 22.0/17.0 EDE 60 Hz and 17.0/13.5 EDE 50 Hz (Publication No. 053852): Cooling System, Engine Troubleshooting",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "accessed": "2026-12-05",
+      "supports": "For these Westerbeke generators: fresh water coolant is cooled by raw water in a heat exchanger and the raw water is discharged overboard through the exhaust; the raw water pump must never run dry and raw water flow should be confirmed at start-up; a higher than normal temperature may mean silt, leaves or grass in the strainer; for high exhaust temperature inspect the thru hull fitting, hose and strainer and the pump impeller, and for high coolant temperature the pump impeller and the water pump drive belt; after cleaning the strainer or changing the impeller, run the engine and check for leaks; the raw water strainer is shown as owner installed; let an overheated engine cool before touching it or checking coolant."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40 (publication 7745857): Starting the engine, Maintenance: Seawater system, Fault-tracing",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "For these Volvo Penta engines: open the cooling water intake sea cock before starting; high coolant temperature causes include a blocked seawater intake, pipe or filter, a slipping circulation pump drive belt and a defective impeller; the seawater filter is an accessory and clogs in weedy or dirty water so the engine overheats; always close the seawater cock before opening the seawater system because water can flow in; the impeller is damaged if it runs dry."
+    },
+    {
+      "title": "OM864W Operator's Manual, for models M864W, M864W3 and M864W3G (07/25): Operating Procedures, Trouble Shooting",
+      "publisher": "Northern Lights",
+      "url": "https://www.northern-lights.com/media/PDFs/manual_pdfs/OM864W.pdf",
+      "accessed": "2026-12-05",
+      "supports": "For these marine generator sets: after refitting the seawater pump impeller, restart and check the exhaust overboard outlet for gushes of water; overheating causes include a worn or broken water pump impeller; some marine sets are keel-cooled (keel cooling tubes are listed in the trouble shooting table); watch the temperature gauge regularly after a restart."
+    },
+    {
+      "title": "Preventative Maintenance (Boating Safety Study Guide, The Boat chapter): Cooling System Leaks",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "accessed": "2026-12-05",
+      "supports": "Cooling-system failures that flood the bilge: a cooling water pump not adequately tightened, hoses that slipped off, a burst heat exchanger end cap and a split muffler; a break in the exhaust or muffler lets the engine continue to pump water aboard."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "anchors": [
+        "exhaust system where finally it is discharged overboard",
+        "On no account should this pump be run dry",
+        "make sure raw water flow is present at",
+        "silt, leaves or grass",
+        "Inspect thru hull fitting, hose and strainer",
+        "Run the engine and check for leaks",
+        "Run the unit and check for leaks",
+        "Check water pump drive belt",
+        "TYPICAL RAW WATER STRAINER (OWNER INSTALLED)",
+        "allow the engine to cool before touching the engine"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Open the cooling water intake sea cock",
+        "Blocked seawater intake/pipe/filter",
+        "The seawater filter is an accessory",
+        "a risk the filter will clog and the engine will",
+        "So always close the seawater cock",
+        "The impeller will be damaged if it runs dry"
+      ]
+    },
+    {
+      "url": "https://www.northern-lights.com/media/PDFs/manual_pdfs/OM864W.pdf",
+      "anchors": [
+        "check the exhaust overboard outlet for gushes of water",
+        "Water pump impeller worn",
+        "Keel cooling tubes (marine sets)"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "anchors": [
+        "hoses slipped off, a raw water heat exchanger burst",
+        "the engine will continue to pump",
+        "greeted by clouds of hot steam"
+      ]
+    }
+  ],
+  "_notes": "New passage. Two of the three maker manuals are for generators (Westerbeke, Northern Lights) and one for small propulsion diesels (Volvo Penta); yanmar.com refused the fetch (HTTP 403) so no Yanmar manual is cited. No cited source lists reduced water at the exhaust outlet as a symptom in so many words, so the text does not call it a sign: it gives Westerbeke's caution to make sure raw-water flow is present at start-up, and Northern Lights' check of the exhaust overboard outlet, which that manual gives for the restart after the impeller has been taken out and refitted. A change in exhaust note is not given as a sign of lost cooling water by any cited source, so it is left out. The Westerbeke fault table is OCR text in which the problem names are printed apart from their rows; the rows are matched to 'high coolant temperature' and 'high exhaust temperature' by their order. The Westerbeke text is OCR of a scanned manual; the URL file name says rev4 while the title page reads Revision 5, March 2015."
+}
