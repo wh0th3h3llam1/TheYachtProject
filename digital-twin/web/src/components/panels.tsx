@@ -120,7 +120,7 @@ export function EventsCard() {
           <div className="flex flex-col gap-2"><AnimatePresence initial={false}>
             {log.map((e) => (
               <AnimatedListItem key={e.id}><div className="grid grid-cols-[8px_1fr_auto] items-start gap-3 rounded-lg border bg-muted/40 p-3">
-                <span className="mt-1.5 size-2 rounded-full" style={{ background: e.cls === "cleared" ? "var(--color-muted-foreground)" : BOX_COLOR[e.cls] }} />
+                <span className="mt-1.5 size-2 rounded-full" style={{ background: (e.cls === "cleared" || e.cls === "monitor") ? "var(--color-muted-foreground)" : BOX_COLOR[e.cls] }} />
                 <div className="min-w-0"><div className="text-sm font-medium">{e.title}</div><div className="text-xs text-muted-foreground">{e.detail}</div></div>
                 <time className="font-mono text-[11px] text-muted-foreground">{e.time.toLocaleTimeString([], { hour12: false })}</time>
               </div></AnimatedListItem>
