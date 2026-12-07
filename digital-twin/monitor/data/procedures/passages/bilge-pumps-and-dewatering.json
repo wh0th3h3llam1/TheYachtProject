@@ -1,0 +1,114 @@
+{
+  "id": "bilge-pumps-and-dewatering",
+  "title": "Bilge pumps and getting the water out",
+  "hazard_types": [
+    "flooding"
+  ],
+  "text": "Pumps give you time to find and stop a leak. They may not keep up with a serious one: BoatUS figures that a two-inch hole a foot below the waterline lets in over 78 gallons a minute.\nIn an emergency:\n1. Start every bilge pump, and bail with a bucket or bailer as well if that will shift water.\n2. Check regularly that each pump is really discharging water overboard, and know how to clear a blocked pump.\n3. If your pumping system has valves, set it for maximum pumping. On a UK fishing vessel that was lost, sea suction valves opened to prime the pumps were left partly open, which cut the water drawn from the bilge. Shut the sea suction once the pump is primed.\n4. Judge early whether the pumps will cope. If they may not, ask for help and for portable pumps by radio.\n5. Run an engine-driven portable pump only somewhere well ventilated, ideally on deck. Its exhaust in an enclosed space can cause fatal carbon monoxide poisoning.\n6. Keep watching the pumps and the water level. In 2019 the owner of a 71-foot US yacht ran one engine as an emergency bilge pump, drawing its cooling water from the engine room, believed it was keeping up and went ashore. The engine stopped and the yacht sank about two hours after the flooding began.\nBefore you need them:\n7. Show everyone aboard how the bilge pump is worked.\n8. Test pumps and alarms routinely, and repair anything that does not work before leaving. A backup pump is for when the main one fails; it does not replace it.\n9. Keep the bilge clean so that debris cannot clog a pump. A pump that runs often during normal use may mean a leak.",
+  "do_not": [
+    "Do not treat a running pump as proof that the boat is safe; keep checking the water level.",
+    "Do not run an engine-driven portable pump in an enclosed space.",
+    "Do not leave sea suction valves open after priming a bilge pump."
+  ],
+  "sources": [
+    {
+      "title": "Preventative Maintenance (Boating Safety Study Guide, The Boat chapter): Why Boats Sink",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "accessed": "2026-12-05",
+      "supports": "A two-inch hole a foot below the waterline lets in over 78 gallons of water per minute; skippers who rely on bilge pumps lose boats when the pump fails; keep the bilge clean because debris can foul and clog a bilge pump."
+    },
+    {
+      "title": "MGN 165 Amendment 2 (F) fishing vessels: risk of flooding, Portable salvage pumps, Effective use of the bilge pumping system, What to do in an emergency",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "accessed": "2026-12-05",
+      "supports": "Written for UK fishing vessels: the required minimum pumping capacity is not guaranteed to cope with a serious hull or pipework failure; start bilge pumps and monitor them; check pumps are discharging; consider whether a bailer or bucket will remove water, whether pumps will cope, and request portable pumps; know how to clear pump blockages; close the sea suction after priming; a portable salvage pump run in an enclosed space can cause fatal carbon monoxide poisoning and belongs in a well-ventilated space, preferably on deck."
+    },
+    {
+      "title": "Safety flyer to the fishing industry - Ocean Quest (flooding and foundering, 18 August 2019)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/government/publications/safety-lessons-understanding-bilge-pumping-systems-on-fishing-vessels/safety-flyer-to-the-fishing-industry-ocean-quest",
+      "accessed": "2026-12-05",
+      "supports": "Fishing-vessel case: sea suction valves partly opened to prime the pumps were left open, which reduced the water drawn from the bilge; crews must understand their bilge pumping system and distinguish routine pumping from an emergency that needs maximum pumping effort."
+    },
+    {
+      "title": "Marine Accident Brief MAB-20/20: Grounding and Sinking of Recreational Vessel Silver Lining (23 July 2019)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAB2020.pdf",
+      "accessed": "2026-12-05",
+      "supports": "A 71-foot yacht: the owner ran the port engine as an emergency bilge pump by switching its cooling suction to the engine room, felt it was keeping up and left; the engine stopped, a Coast Guard portable pump could not keep the vessel afloat, and it sank about 2 hours after it started taking on water."
+    },
+    {
+      "title": "Emergency Preparation (Boating Safety Study Guide): Pre-Departure",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "accessed": "2026-12-05",
+      "supports": "Before departure show everyone aboard how to operate the bilge pump and the VHF radio; call the Coast Guard on Channel 16 if the boat is in danger of sinking."
+    },
+    {
+      "title": "Ship Safety Bulletin 09/2002, Bilge Pumping Systems: Early Detection Saves Lives",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/marine-safety/ship-safety-bulletins/bulletin-no-09-2002",
+      "accessed": "2026-12-05",
+      "supports": "Routinely test bilge pumping and alarm systems; components that do not work should be repaired before any voyage; back-up systems are not a replacement for the primary system; pumps that run frequently or continuously may mean leakage."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "anchors": [
+        "over 78 gallons of water will pour",
+        "The pump fails and the boat sinks",
+        "importance of keeping a clean bilge"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "anchors": [
+        "adequate for dealing with serious hull or pipework failure",
+        "check bilge pumps are discharging on a regular basis",
+        "consider if bailer or bucket will remove water",
+        "request portable pumps",
+        "be aware of how to clear blockages in bilge pumps",
+        "close the sea suction after any priming of bilge pumps",
+        "used in a well-ventilated space, preferably on deck"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/safety-lessons-understanding-bilge-pumping-systems-on-fishing-vessels/safety-flyer-to-the-fishing-industry-ocean-quest",
+      "anchors": [
+        "partially opened the sea suction valves to help prime",
+        "reduced the amount of water being drawn from the bilge",
+        "distinguish between routine pumping and an emergency situation"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAB2020.pdf",
+      "anchors": [
+        "which could operate as an emergency bilge pump",
+        "port engine was keeping up with the water",
+        "the port engine had stopped",
+        "dewatering efforts would not keep the vessel afloat"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "anchors": [
+        "Show everyone how to operate the bilge pump",
+        "call the Coast Guard on Channel 16"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/marine-safety/ship-safety-bulletins/bulletin-no-09-2002",
+      "anchors": [
+        "routinely test bilge pumping and bilge alarm systems",
+        "they should be repaired before undertaking any voyage",
+        "Back-up systems should not be considered as a replacement",
+        "there may be leakage or ingress of water"
+      ]
+    }
+  ],
+  "_notes": "New passage. No pump capacities or run times are given because no source read gives figures that apply to a yacht. Sea suction and priming valves (step 3) exist only on larger pumping systems, so the step is conditional. The Silver Lining case is reported as fact; the NTSB brief does not criticize the owner's use of the engine as a pump."
+}

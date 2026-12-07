@@ -1,0 +1,29 @@
+# docker compose up  ->  dashboard at http://localhost:8000/twin/ fed by the simulator.
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_USER: eris
+      POSTGRES_PASSWORD: eris
+      POSTGRES_DB: eris
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eris"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://eris:eris@db:5432/eris
+      SIMULATE: "1"                      # built-in simulator; set to 0 when real data flows in
+      SIM_SCENARIO: cruise
+      # SIGNALK_URL: ws://boat.local:3000/signalk/v1/stream?subscribe=all
+      # INGEST_TOKEN: change-me
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      REPORT_EVERY_H: "0"
+
+volumes:
+  pgdata:

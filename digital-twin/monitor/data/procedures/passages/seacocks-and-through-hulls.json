@@ -1,0 +1,98 @@
+{
+  "id": "seacocks-and-through-hulls",
+  "title": "Seacocks and through-hull fittings: know them, work them, close them",
+  "hazard_types": [
+    "flooding",
+    "leak"
+  ],
+  "text": "A seacock is a shut-off valve on a through-hull fitting. Closing the right one isolates a failed hose or fitting behind it.\nBefore you need them:\n1. Find every seacock and through-hull valve on the boat, and make sure everyone aboard knows where they are and how to close them. UK guidance for fishing vessels adds labels and a diagram of the valve positions at the engine-room entrance. In one loss there, the crew could not get to valves that were under the engine-room floor plates.\n2. Open and close each valve regularly so that it does not seize. That guidance says at least monthly. At spring fitting-out, inspect the seacocks and lubricate them.\n3. Know which type you have. A glance shows whether a seacock is open or closed. A gate valve does not show it, is regarded as less reliable, and closes by turning the wheel clockwise.\n4. Hoses at through-hull fittings should be the reinforced type, held by two stainless steel clamps. Replace rusted clamps and suspect hoses. Lock removable transducers in securely.\n5. Keep a spare plug aboard for every through-hull fitting.\nIn an emergency:\n6. Close the seacock that feeds the leaking hose or fitting. If you cannot tell which one it is, close them all until the flooding stops.\n7. Remember that an engine or generator draws its cooling water through a seacock. Volvo Penta's manual says to open the cooling-water seacock before starting, and that the pump impeller is damaged if it runs dry.\nLeaving the boat: BoatUS notes that seacocks can be closed when the skipper is away for long, and Volvo Penta has the cooling-water seacock closed after the engine is stopped. Reopen it before the next start.",
+  "do_not": [
+    "Do not leave seacocks open while you hunt for a leak you cannot find; if in doubt, close them all.",
+    "Do not remove a hose, plug or similar fitting below the waterline without closing its seacock first.",
+    "Do not start an engine or generator with its cooling-water seacock closed."
+  ],
+  "sources": [
+    {
+      "title": "Preventative Maintenance (Boating Safety Study Guide, The Boat chapter): Seacocks & Valves, Spring Fitting Out Checklists, Storage in Water",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "accessed": "2026-12-05",
+      "supports": "Seacocks or gate valves at through-hulls below the heeled waterline can be closed in an emergency or when the skipper is away for extended periods; a glance shows whether a seacock is open, a gate valve does not, and seacocks are regarded as more reliable; hoses must be reinforced and double-clamped with stainless steel clamps, rusted clamps and suspect hoses replaced; removable transducers must be locked in place; inspect and lubricate seacocks at spring fitting-out; gate valves close by turning the wheel clockwise."
+    },
+    {
+      "title": "MGN 165 Amendment 2 (F) fishing vessels: risk of flooding, Sea valves and pipework and Reducing the risk during operation",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "accessed": "2026-12-05",
+      "supports": "Written for UK fishing vessels: everyone on board should know the locations of all sea valves and how to close them; label them and display a diagram at the engine-room entrance; open and close sea water valves at least monthly so they do not seize; shut the right sea valve and, if in doubt, close all sea valves until the flooding stops."
+    },
+    {
+      "title": "Safety flyer to the fishing industry - Opportune (flooding and foundering, 24 March 2024)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/government/publications/are-you-prepared-for-a-flood/safety-flyer-to-the-fishing-industry-opportune",
+      "accessed": "2026-12-05",
+      "supports": "Fishing-vessel case: the crew could not enter the engine room to close the sea inlet valves, which sat below the floor plates; valves should be clearly marked, with location diagrams displayed close to the engine room entrance, and everybody should know how to close them."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511E, 2026): Pre-Departure Checklist",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Pre-departure checklist for pleasure craft: carry spare plugs for all through hull fittings, and check all hoses and lines for leaks or cracks."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40 (publication 7745857): Starting the engine, Stopping the engine, Maintenance: Seawater system",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "For these Volvo Penta engines: open the cooling water intake sea cock before starting; after stopping, close the sea cock for the cooling water intake and remember to open it before the next start; water may flow into the boat if a hose or plug below the waterline is removed, so always close the seawater cock; the impeller is damaged if it runs dry."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "anchors": [
+        "which can be closed in an emergency",
+        "a quick glance at a seacock will tell you",
+        "double-clamped with stainless steel clamps",
+        "Inspect and lubricate seacocks",
+        "Gate valves are closed by turning the wheel clockwise"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "anchors": [
+        "everyone on board knows the locations of all sea valves",
+        "sea water valves at least monthly to ensure",
+        "diagrams showing the location of sea inlet valves",
+        "close all sea valves until the flooding stops"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/are-you-prepared-for-a-flood/safety-flyer-to-the-fishing-industry-opportune",
+      "anchors": [
+        "nor were they able to close the sea inlet valves",
+        "these valves are clearly marked",
+        "displayed close to the engine room entrance"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "Carry spare plugs for all through hull fittings",
+        "Check all hoses and lines for leaks or cracks"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Open the cooling water intake sea cock",
+        "So always close the seawater cock",
+        "The impeller will be damaged if it runs dry",
+        "Close the fuel cock and sea cock for the cooling"
+      ]
+    }
+  ],
+  "_notes": "New passage. Which way a seacock handle points when closed is left out on purpose: the BoatUS wording ('handle parallel to the hull') is ambiguous and no other source read states it. The monthly interval is from fishing-vessel guidance and is attributed as such. The Volvo Penta manual was downloaded with plain curl (system certificate store) and registered in the shared cache because the Python CA bundle could not verify pubs.volvopenta.com; certificate checking was not disabled."
+}

@@ -1,0 +1,110 @@
+{
+  "detector": "fs-v1-dfire",
+  "fps": 3.0,
+  "max_s_per_clip": 30.0,
+  "clips": 143,
+  "frame_processing_ms": {
+    "frames": 10821,
+    "median": 130.12,
+    "p95": 461.69,
+    "note": "one frame through rules + fire/smoke model (+ person model when due), one process, 4 ONNX threads, laptop CPU"
+  },
+  "by_config": {
+    "rules": {
+      "positive_clips": 94,
+      "detected": 70,
+      "recall": 0.745,
+      "negative_clips": 49,
+      "false_alarm_clips": 33,
+      "false_alarm_rate": 0.673,
+      "negative_minutes": 19.4,
+      "median_time_to_alarm_s": 2.67,
+      "by_label": {
+        "engine_room": {
+          "clips": 11,
+          "alarmed": 10
+        },
+        "fire": {
+          "clips": 50,
+          "alarmed": 33
+        },
+        "negative": {
+          "clips": 38,
+          "alarmed": 23
+        },
+        "shipboard_fire": {
+          "clips": 13,
+          "alarmed": 13
+        },
+        "smoke": {
+          "clips": 31,
+          "alarmed": 24
+        }
+      }
+    },
+    "yolo": {
+      "positive_clips": 94,
+      "detected": 61,
+      "recall": 0.649,
+      "negative_clips": 49,
+      "false_alarm_clips": 4,
+      "false_alarm_rate": 0.082,
+      "negative_minutes": 19.4,
+      "median_time_to_alarm_s": 2.34,
+      "by_label": {
+        "engine_room": {
+          "clips": 11,
+          "alarmed": 2
+        },
+        "fire": {
+          "clips": 50,
+          "alarmed": 33
+        },
+        "negative": {
+          "clips": 38,
+          "alarmed": 2
+        },
+        "shipboard_fire": {
+          "clips": 13,
+          "alarmed": 8
+        },
+        "smoke": {
+          "clips": 31,
+          "alarmed": 20
+        }
+      }
+    },
+    "both": {
+      "positive_clips": 94,
+      "detected": 86,
+      "recall": 0.915,
+      "negative_clips": 49,
+      "false_alarm_clips": 33,
+      "false_alarm_rate": 0.673,
+      "negative_minutes": 19.4,
+      "median_time_to_alarm_s": 2.67,
+      "by_label": {
+        "engine_room": {
+          "clips": 11,
+          "alarmed": 10
+        },
+        "fire": {
+          "clips": 50,
+          "alarmed": 45
+        },
+        "negative": {
+          "clips": 38,
+          "alarmed": 23
+        },
+        "shipboard_fire": {
+          "clips": 13,
+          "alarmed": 13
+        },
+        "smoke": {
+          "clips": 31,
+          "alarmed": 28
+        }
+      }
+    }
+  }
+}

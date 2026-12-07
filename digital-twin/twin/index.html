@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+<title>Eris Bridge Twin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a night bridge console. Two engine stacks flank a live 3D hull; tanks, power and hydrodynamics run underneath. */
+:root {
+  --bg: #090a0d;
+  --panel: rgba(17, 19, 24, .72);
+  --panel-solid: #111318;
+  --ink: #f1ede4;
+  --dim: rgba(241, 237, 228, .58);
+  --faint: rgba(241, 237, 228, .32);
+  --line: rgba(241, 237, 228, .10);
+  --line-2: rgba(241, 237, 228, .18);
+  --amber: #ff9a1f;
+  --sun: #ffd38a;
+  --sea: #6cc4d8;
+  --ok: #7fd6a0;
+  --warn: #f2c14e;
+  --crit: #ff5a4f;
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --r: 14px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+  font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.app {
+  position: relative; z-index: 1; max-width: 1680px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px 28px; display: grid; gap: 12px;
+}
+
+/* ---------- header ---------- */
+header.top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.mark { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.mark svg { flex-shrink: 0; }
+.mark b { font-size: 18px; letter-spacing: .14em; font-weight: 700; }
+.mark span { display: block; font-size: 12px; color: var(--dim); letter-spacing: .01em; }
+.spacer { flex: 1; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 12px; color: var(--dim); background: rgba(9,10,13,.5); white-space: nowrap; }
+.chip .led { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); animation: pulse 2.4s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(9,10,13,.6); gap: 2px; flex-wrap: wrap; }
+.seg button { appearance: none; border: 0; background: transparent; color: var(--dim); font: inherit; font-size: 12.5px; font-weight: 600; height: 30px; padding: 0 14px; border-radius: 999px; cursor: pointer; transition: color .2s var(--ease), background-color .2s var(--ease), transform .15s var(--ease); touch-action: manipulation; }
+.seg button:hover { color: var(--ink); }
+.seg button:active { transform: scale(.97); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #0c0d10; }
+.seg button.fault[aria-pressed="true"] { background: var(--crit); color: #170504; }
+button:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+.clock { font-size: 12px; color: var(--dim); }
+
+/* ---------- grid ---------- */
+.deck { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2.1fr) minmax(280px, 1fr); gap: 12px; }
+.lower { display: grid; grid-template-columns: 1.25fr 1.25fr 1fr; gap: 12px; }
+.strip { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 12px; }
+.ai { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; }
+.ask form { display: flex; gap: 8px; }
+.ask input { flex: 1; min-width: 0; height: 40px; border-radius: 10px; border: 1px solid var(--line-2); background: rgba(9,10,13,.6); color: var(--ink); font: inherit; padding: 0 12px; }
+.ask input:focus-visible { outline: 2px solid var(--sun); outline-offset: 1px; }
+.btn { appearance: none; border: 0; height: 40px; padding: 0 16px; border-radius: 10px; background: var(--ink); color: #0c0d10; font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s var(--ease), opacity .2s; white-space: nowrap; }
+.btn:active { transform: scale(.97); } .btn[disabled] { opacity: .45; cursor: default; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-2); }
+.sugs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.sugs button { appearance: none; border: 1px solid var(--line-2); background: transparent; color: var(--dim); font: inherit; font-size: 12px; border-radius: 999px; padding: 5px 10px; cursor: pointer; }
+.sugs button:hover { color: var(--ink); border-color: var(--sun); }
+.answer { margin-top: 12px; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; max-height: 260px; overflow: auto; color: var(--ink); }
+.answer .q { color: var(--sun); font-weight: 600; margin-top: 10px; }
+.answer .q:first-child { margin-top: 0; }
+.answer .trace { font-family: var(--mono); font-size: 10.5px; color: var(--faint); margin-top: 4px; }
+.answer .thinking { color: var(--dim); animation: pulse 1.4s infinite; }
+.pipe { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 14px; }
+.pipe div { display: grid; } .pipe .n { font-family: var(--mono); font-size: 18px; } .pipe .l { font-size: 11px; color: var(--dim); }
+.flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--dim); margin: 2px 0 12px; }
+.flow span { font-family: var(--mono); padding: 3px 7px; border: 1px solid var(--line-2); border-radius: 6px; }
+.flow.on span { border-color: rgba(127,214,160,.5); color: var(--ink); }
+.report { margin-top: 12px; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; max-height: 180px; overflow: auto; color: var(--dim); }
+.log li .why { grid-column: 1 / -1; font-size: 11.5px; color: var(--dim); white-space: pre-wrap; border-left: 2px solid var(--amber); padding-left: 8px; margin-top: 4px; }
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r);
+  backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%);
+  padding: 14px 16px; min-width: 0; position: relative;
+  animation: rise .9s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms);
+  transition: border-color .4s var(--ease), box-shadow .4s var(--ease);
+}
+.panel.hot { border-color: rgba(255,154,31,.55); box-shadow: 0 0 0 1px rgba(255,154,31,.2), 0 0 40px -12px rgba(255,154,31,.45); }
+.panel.alarm { border-color: rgba(255,90,79,.6); box-shadow: 0 0 40px -14px rgba(255,90,79,.6); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.ph { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.ph h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.ph small { font-size: 11px; color: var(--faint); font-family: var(--mono); }
+.tag { font-family: var(--mono); font-size: 10.5px; color: var(--faint); letter-spacing: .02em; }
+
+/* ---------- engine ---------- */
+.engine .gwrap { position: relative; width: 100%; max-width: 300px; margin: 0 auto; aspect-ratio: 1 / .78; }
+.engine svg.gauge { width: 100%; height: 100%; display: block; overflow: visible; }
+.gread { position: absolute; left: 0; right: 0; top: 47%; text-align: center; pointer-events: none; }
+.gread .v { font-size: 40px; font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+.gread .u { font-size: 11px; color: var(--dim); margin-top: 4px; letter-spacing: .06em; }
+.gread .s { font-size: 12px; color: var(--sun); margin-top: 6px; }
+.kv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 6px; }
+.kv > div { display: grid; gap: 4px; min-width: 0; }
+.kv .k { font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; gap: 6px; }
+.kv .k i { font-style: normal; color: var(--faint); font-family: var(--mono); font-size: 10.5px; }
+.kv .val { font-family: var(--mono); font-size: 15px; font-variant-numeric: tabular-nums; }
+.bar { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar > b { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--sun); transition: width .6s var(--ease), background-color .4s; }
+.bar > b.warn { background: var(--warn); } .bar > b.crit { background: var(--crit); }
+.egt { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; margin-top: 12px; font-size: 11px; color: var(--dim); }
+.egt .bar { height: 6px; }
+
+/* ---------- twin ---------- */
+.twin { padding: 0; overflow: hidden; min-height: 520px; display: grid; }
+#spots { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.twin > .hud { grid-area: 1 / 1; }
+.twin canvas#three { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.twin canvas#three:active { cursor: grabbing; }
+.twin .hud { position: relative; z-index: 2; pointer-events: none; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+.hud-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.hud h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.hud .sub { color: var(--dim); font-size: 12px; margin-top: 2px; }
+.hud-bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.big { display: flex; gap: 22px; flex-wrap: wrap; }
+.big div { display: grid; }
+.big .n { font-size: 34px; font-weight: 500; letter-spacing: -.03em; line-height: 1.05; }
+.big .l { font-size: 11px; color: var(--dim); letter-spacing: .04em; }
+.compass { width: 108px; height: 108px; flex-shrink: 0; }
+.legend { display: flex; gap: 12px; font-size: 11px; color: var(--dim); flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.hotspot { position: absolute; z-index: 3; transform: translate(-50%, -50%); pointer-events: auto; display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; color: var(--ink); white-space: nowrap; background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--sans); transition: opacity .3s; }
+.hotspot .d { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(255,154,31,.18), 0 0 14px var(--amber); flex-shrink: 0; }
+.hotspot.crit .d { background: var(--crit); box-shadow: 0 0 0 5px rgba(255,90,79,.25), 0 0 18px var(--crit); animation: pulse 1s infinite; }
+.hotspot .t { padding: 3px 8px; border-radius: 999px; background: rgba(9,10,13,.72); border: 1px solid var(--line-2); opacity: 0; transform: translateX(-4px); transition: opacity .25s var(--ease), transform .25s var(--ease); }
+.hotspot:hover .t, .hotspot:focus-visible .t, .hotspot.on .t { opacity: 1; transform: none; }
+
+/* ---------- tanks ---------- */
+.tanks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tank { display: grid; gap: 6px; justify-items: center; min-width: 0; }
+.tank svg { width: 100%; max-width: 86px; height: 150px; display: block; }
+.tank .nm { font-size: 11.5px; font-weight: 600; text-align: center; }
+.tank .cap { font-size: 10.5px; color: var(--faint); font-family: var(--mono); }
+.tank .pc { font-family: var(--mono); font-size: 15px; }
+.range { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.range div { display: grid; }
+.range .n { font-family: var(--mono); font-size: 18px; }
+.range .l { font-size: 11px; color: var(--dim); }
+.polish { margin-top: 12px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--dim); flex-wrap: wrap; }
+.polish .st { font-family: var(--mono); padding: 3px 8px; border: 1px solid var(--line-2); border-radius: 6px; position: relative; overflow: hidden; }
+.polish.on .st::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(108,196,216,.35), transparent); animation: flow 1.6s linear infinite; }
+.polish.on .st:nth-of-type(2)::after { animation-delay: .3s; } .polish.on .st:nth-of-type(3)::after { animation-delay: .6s; }
+@keyframes flow { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* ---------- electrical ---------- */
+.gens { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gen { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; }
+.gen svg { width: 76px; height: 76px; }
+.gen .rows { display: grid; gap: 3px; font-size: 11px; color: var(--dim); min-width: 0; }
+.gen .rows b { font-family: var(--mono); font-weight: 400; color: var(--ink); font-size: 12px; }
+.gen .rows > div { display: flex; justify-content: space-between; gap: 6px; }
+.banks { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bank { display: grid; gap: 6px; min-width: 0; }
+.bank .nm { font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; gap: 6px; }
+.bank .v { font-family: var(--mono); font-size: 18px; }
+.cells { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.cell { height: 22px; border-radius: 4px; border: 1px solid var(--line-2); position: relative; overflow: hidden; font-family: var(--mono); font-size: 10px; display: grid; place-items: center; color: var(--ink); }
+.cell > i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(127,214,160,.28); transition: width .8s var(--ease), background-color .4s; z-index: -1; }
+.cell.bad > i { background: rgba(255,90,79,.4); }
+.pill { font-size: 10.5px; font-family: var(--mono); padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; }
+.pill.ok { color: var(--ok); } .pill.warn { color: var(--warn); } .pill.crit { color: var(--crit); } .pill.off { color: var(--faint); }
+
+/* ---------- hydro ---------- */
+.regime { position: relative; margin-top: 8px; }
+.regime .band { display: grid; grid-template-columns: 30fr 10fr 30fr 40fr; height: 30px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line-2); }
+.regime .band div { font-size: 10px; color: var(--dim); display: grid; place-items: center; border-right: 1px solid var(--line); text-align: center; line-height: 1.1; padding: 0 4px; }
+.regime .band div:last-child { border-right: 0; }
+.regime .band div.cur { background: rgba(255,154,31,.14); color: var(--sun); }
+.regime .mk { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--amber); box-shadow: 0 0 12px var(--amber); transition: left 1s var(--ease); border-radius: 2px; }
+.regime .ax { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--faint); margin-top: 6px; }
+.hydro-kv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+.hydro-kv div { display: grid; }
+.hydro-kv .n { font-family: var(--mono); font-size: 18px; }
+.hydro-kv .l { font-size: 11px; color: var(--dim); }
+.note { font-size: 11.5px; color: var(--dim); margin: 12px 0 0; max-width: 60ch; }
+.rudder { margin-top: 12px; }
+.rudder svg { width: 100%; height: 46px; display: block; }
+
+/* ---------- charts + log ---------- */
+.chart { position: relative; height: 170px; }
+.chart canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.series { display: flex; gap: 14px; font-size: 11px; color: var(--dim); flex-wrap: wrap; }
+.series span { display: inline-flex; gap: 6px; align-items: center; }
+.series i { width: 14px; height: 2px; border-radius: 2px; display: inline-block; }
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 196px; overflow: auto; }
+.log li { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 12px; animation: slide .5s var(--ease) both; }
+.log li time { font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+.log li .msg { color: var(--dim); min-width: 0; }
+.log li .msg b { color: var(--ink); font-weight: 600; }
+@keyframes slide { from { opacity: 0; transform: translateY(-6px); } }
+.contract { display: grid; gap: 6px; font-size: 11.5px; }
+.contract div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; min-width: 0; }
+.contract code { font-family: var(--mono); font-size: 10.5px; color: var(--sun); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contract span { color: var(--dim); white-space: nowrap; }
+.gap { color: var(--faint) !important; }
+footer { font-size: 11px; color: var(--faint); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer a { color: var(--dim); }
+
+@media (max-width: 1180px) {
+  .deck { grid-template-columns: 1fr 1fr; }
+  .twin { grid-column: 1 / -1; order: -1; min-height: 440px; }
+  .lower, .strip { grid-template-columns: 1fr 1fr; }
+  .ai { grid-template-columns: 1fr; }
+  .lower > :last-child, .strip > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .deck, .lower, .strip, .ai { grid-template-columns: 1fr; }
+  .ask form { flex-wrap: wrap; }
+  .twin { min-height: 380px; }
+  .tanks { grid-template-columns: repeat(2, 1fr); }
+  .gens, .banks { grid-template-columns: 1fr; }
+  .hud .big .n { font-size: 26px; }
+  .compass { width: 84px; height: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+<meta name="eris-platform" content="">
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="app">
+  <header class="top">
+    <a class="mark" href="https://github.com/ahb-sjsu/eris" target="_blank" rel="noopener" aria-label="Eris repository">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="17" cy="17" r="15" fill="none" stroke="#ff9a1f" stroke-width="1.5" opacity=".9"/>
+        <circle cx="21" cy="14" r="11" fill="#090a0d"/>
+        <path d="M5 22 C 11 19, 23 19, 29 22" stroke="#ffd38a" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div><b>ERIS</b><span>M/Y Eris · ex-USCG Point-class · C-1907</span></div>
+    </a>
+    <span class="chip" id="feed"><i class="led"></i><span id="feed-t">Offline demo · simulated in the browser</span></span>
+    <div class="spacer"></div>
+    <div class="seg" role="group" aria-label="Scenario">
+      <button type="button" data-sc="anchor">At anchor</button>
+      <button type="button" data-sc="cruise" aria-pressed="true">Cruise 9.6 kn</button>
+      <button type="button" data-sc="full">Full ahead</button>
+      <button type="button" data-sc="fault" class="fault">Inject fault</button>
+    </div>
+    <span class="clock mono" id="clock">--:--:-- UTC</span>
+    <a class="chip" href="../" style="text-decoration:none;color:var(--ink)">The Yacht Project home ↗</a>
+  </header>
+
+  <section class="deck">
+    <!-- PORT MAIN -->
+    <article class="panel engine" id="p-port" style="--i:1">
+      <div class="ph"><h2>Port main</h2><small>propulsion.port</small></div>
+      <div class="gwrap"><svg class="gauge" id="g-port" viewBox="0 0 300 234" aria-label="Port main engine RPM"></svg>
+        <div class="gread"><div class="v mono" id="port-rpm">0</div><div class="u">RPM</div><div class="s mono" id="port-shaft">shaft 0</div></div></div>
+      <div class="kv" id="kv-port"></div>
+      <div class="egt" id="egt-port"></div>
+    </article>
+
+    <!-- TWIN -->
+    <article class="panel twin" id="twin" style="--i:0">
+      <canvas id="three" aria-label="3D model of Eris built from the Point Barnes deck offsets"></canvas>
+      <div id="spots"></div>
+      <div class="hud">
+        <div class="hud-top">
+          <div><h1>Digital twin</h1><div class="sub">Hull lofted from <span class="mono">deck_offsets.json</span> · 82 ft LOA · 17.5 ft beam · 6 ft draft</div></div>
+          <svg class="compass" id="compass" viewBox="0 0 120 120" aria-label="Heading"></svg>
+        </div>
+        <div class="hud-bot">
+          <div class="big">
+            <div><span class="n mono" id="sog">0.0</span><span class="l">SPEED · KN</span></div>
+            <div><span class="n mono" id="hdg">000°</span><span class="l">HEADING · TRUE</span></div>
+            <div><span class="n mono" id="burn">0.0</span><span class="l">BURN · GPH</span></div>
+          </div>
+          <div class="legend"><span><i style="background:var(--amber)"></i>Mains</span><span><i style="background:var(--sea)"></i>Fuel</span><span><i style="background:#9fb7ff"></i>Fresh water</span><span><i style="background:var(--ok)"></i>Gensets</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- STBD MAIN -->
+    <article class="panel engine" id="p-stbd" style="--i:2">
+      <div class="ph"><h2>Starboard main</h2><small>propulsion.starboard</small></div>
+      <div class="gwrap"><svg class="gauge" id="g-stbd" viewBox="0 0 300 234" aria-label="Starboard main engine RPM"></svg>
+        <div class="gread"><div class="v mono" id="stbd-rpm">0</div><div class="u">RPM</div><div class="s mono" id="stbd-shaft">shaft 0</div></div></div>
+      <div class="kv" id="kv-stbd"></div>
+      <div class="egt" id="egt-stbd"></div>
+    </article>
+  </section>
+
+  <section class="lower">
+    <article class="panel" id="p-tanks" style="--i:3">
+      <div class="ph"><h2>Tanks</h2><small>points.tanks · 2,026 gal fuel</small></div>
+      <div class="tanks" id="tanks"></div>
+      <div class="range">
+        <div><span class="n" id="r-fuel">0</span><span class="l">Fuel aboard, gal</span></div>
+        <div><span class="n" id="r-end">0</span><span class="l">Endurance at this burn, h</span></div>
+        <div><span class="n" id="r-nm">0</span><span class="l">Range, nm (10% reserve)</span></div>
+      </div>
+      <div class="polish" id="polish"><span>Fuel polishing loop</span><span class="st">100 µm</span>→<span class="st">30 µm</span>→<span class="st">10 µm</span><span id="polish-st" class="pill off">idle</span></div>
+    </article>
+
+    <article class="panel" id="p-elec" style="--i:4">
+      <div class="ph"><h2>Power</h2><small>Detroit 2-71 · 20 kW · 440 V Δ</small></div>
+      <div class="gens" id="gens"></div>
+      <div class="banks" id="banks"></div>
+    </article>
+
+    <article class="panel" id="p-hydro" style="--i:5">
+      <div class="ph"><h2>Hydrodynamics</h2><small>trim_regime.py</small></div>
+      <div class="regime">
+        <div class="band" id="band"><div data-r="0">displacement</div><div data-r="1">upper</div><div data-r="2">semi-disp.</div><div data-r="3">semi-planing</div></div>
+        <div class="mk" id="fn-mk"></div>
+        <div class="ax"><span>Fn 0</span><span>0.30</span><span>0.40</span><span>0.70</span><span>1.0</span></div>
+      </div>
+      <div class="hydro-kv">
+        <div><span class="n" id="fn">0.000</span><span class="l">Froude number, LWL 78 ft</span></div>
+        <div><span class="n" id="slr">0.00</span><span class="l">Speed–length ratio</span></div>
+        <div><span class="n">11.8</span><span class="l">Hull speed, kn</span></div>
+        <div><span class="n" id="nmg">0.00</span><span class="l">nm per gallon</span></div>
+      </div>
+      <div class="rudder"><div class="ph" style="margin:0"><h2 style="font-size:11px;color:var(--dim);font-weight:500">Rudder angle · steering.rudderAngle</h2><small class="mono" id="rud-v">0.0°</small></div><svg id="rudder" viewBox="0 0 300 46" aria-hidden="true"></svg></div>
+    </article>
+  </section>
+
+  <section class="strip">
+    <article class="panel" style="--i:6">
+      <div class="ph"><h2>Last 10 minutes</h2>
+        <div class="series"><span><i style="background:var(--amber)"></i>Port RPM</span><span><i style="background:var(--sun)"></i>Stbd RPM</span><span><i style="background:var(--sea)"></i>Speed, kn</span></div></div>
+      <div class="chart"><canvas id="c-trend"></canvas></div>
+    </article>
+    <article class="panel" style="--i:7">
+      <div class="ph"><h2>Exhaust gas, °F</h2><div class="series"><span><i style="background:var(--amber)"></i>Port L/R</span><span><i style="background:var(--crit)"></i>Stbd L/R</span></div></div>
+      <div class="chart"><canvas id="c-egt"></canvas></div>
+    </article>
+    <article class="panel" id="p-log" style="--i:8">
+      <div class="ph"><h2>Events</h2><small>BMS + engine rules</small></div>
+      <ul class="log" id="log"></ul>
+    </article>
+  </section>
+
+  <section class="ai">
+    <article class="panel ask" id="p-ask" style="--i:9">
+      <div class="ph"><h2>Ask the twin</h2><small id="ask-mode">Claude · reads the twin's database</small></div>
+      <form id="ask-f" autocomplete="off"><label for="ask-q" class="tag" style="position:absolute;left:-9999px">Question</label>
+        <input id="ask-q" name="q" placeholder="e.g. Why did the starboard EGT alarm fire?" maxlength="2000">
+        <button class="btn" id="ask-b" type="submit">Ask</button></form>
+      <div class="sugs" id="sugs">
+        <button type="button">How are the start batteries?</button>
+        <button type="button">Compare port and starboard EGT over the last hour</button>
+        <button type="button">How much range do we have at this speed?</button>
+        <button type="button">What alarms are open and what should I check?</button>
+      </div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+    </article>
+    <article class="panel" id="p-pipe" style="--i:10">
+      <div class="ph"><h2>Data pipeline</h2><small id="pipe-db">–</small></div>
+      <div class="flow" id="flow"><span>Signal K</span>→<span>ingest</span>→<span>transform</span>→<span>database</span>→<span>rules + AI</span>→<span>dashboard</span></div>
+      <div class="pipe">
+        <div><span class="n" id="pp-rate">–</span><span class="l">Readings in the last hour</span></div>
+        <div><span class="n" id="pp-live">–</span><span class="l">Live channels of <span id="pp-reg">–</span> in the schema</span></div>
+        <div><span class="n" id="pp-open">–</span><span class="l">Open alarms</span></div>
+        <div><span class="n" id="pp-q">–</span><span class="l">Quarantined readings</span></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost" id="rep-b" type="button">Write watch report</button></div>
+      <div class="report" id="report"></div>
+    </article>
+  </section>
+
+  <footer>
+    <span>Every channel maps to <span class="mono">schema/points.yaml</span>. With the twin API connected, values come from its database; without it, the page simulates them; sensors marked “candidate” in the schema are shown dimmed.</span>
+    <span><a href="https://github.com/ahb-sjsu/eris" target="_blank" rel="noopener">github.com/ahb-sjsu/eris</a></span>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { amber: css("--amber"), sun: css("--sun"), sea: css("--sea"), ok: css("--ok"), warn: css("--warn"), crit: css("--crit"), ink: css("--ink"), dim: css("--dim"), faint: css("--faint"), line: css("--line") };
+
+/* ================= repo constants (eris/schema + software) ================= */
+const LWL_FT = 78, G = 9.80665, KT = 0.514444, FT = 0.3048;
+const OCV_SOC = [[25.4,1],[25.1,.9],[24.9,.8],[24.4,.7],[24.1,.6],[23.9,.5],[23.5,.3],[23.0,.1]];
+const LOW_WARN_V = 24.4, LOW_ALARM_V = 23.8, IMBALANCE_V = 0.35;
+const TANKS = [
+  { id: "wingPort", name: "Wing port", cap: 920, kind: "fuel" },
+  { id: "day", name: "Day tank", cap: 186, kind: "fuel" },
+  { id: "wingStarboard", name: "Wing stbd", cap: 920, kind: "fuel" },
+  { id: "fresh", name: "Fresh water", cap: 1500, kind: "water" },
+];
+// Point Barnes main-deck half-breadths, ft, frac 0 = bow (software/hull/deck_offsets.json), scaled 0.980 per points.yaml hull.validation
+const HB = [0.67,7.39,7.59,8.24,7.92,8.21,8.63,8.57,8.66,8.83,8.7,8.67,8.65,8.61,8.54,8.37,8.03,7.44,6.4,4.5,0.53].map(v => v * 0.98);
+function socFromOcv(v) {
+  if (v >= OCV_SOC[0][0]) return 1; if (v <= OCV_SOC[OCV_SOC.length-1][0]) return Math.max(0, .1 * v / 23);
+  for (let i = 0; i < OCV_SOC.length - 1; i++) { const [v1,s1] = OCV_SOC[i], [v2,s2] = OCV_SOC[i+1]; if (v2 <= v && v <= v1) return s2 + (s1 - s2) * (v - v2) / (v1 - v2); }
+  return 0;
+}
+const froude = kn => kn * KT / Math.sqrt(G * LWL_FT * FT);
+
+/* ================= simulation ================= */
+const SC = {
+  anchor: { rpm: [0, 0], rud: 0, gen: [.42, 0], hdg: 212, polish: true },
+  cruise: { rpm: [1650, 1650], rud: 2, gen: [.55, 0], hdg: 318, polish: false },
+  full:   { rpm: [2350, 2350], rud: -4, gen: [.62, .3], hdg: 322, polish: false },
+  fault:  { rpm: [1650, 1500], rud: 6, gen: [.55, 0], hdg: 318, polish: false, fault: true },
+};
+let sc = "cruise";
+const S = {
+  t: 0,
+  eng: { port: mkEng(1650), stbd: mkEng(1650) },
+  kn: 9.6, hdg: 318, rud: 2, burn: 14,
+  tanks: { wingPort: .74, day: .66, wingStarboard: .71, fresh: .58 },
+  gen: [{ load: .55, on: true }, { load: 0, on: false }],
+  banks: { mainPort: { v: 26.9, mid: 13.45 }, mainStarboard: { v: 26.8, mid: 13.4 }, generators: { v: 26.7, mid: 13.36 } },
+};
+function mkEng(r) { return { rpm: r, tgt: r, oil: 55, jw: 178, boost: [12, 12], egt: [820, 815], gear: 240, alt: [27.8, 32], hours: 0 }; }
+S.eng.port.hours = 6412.4; S.eng.stbd.hours = 6398.9;
+
+function noise(a) { return (Math.random() - .5) * a; }
+function step(dt) {
+  S.t += dt;
+  const s = SC[sc];
+  ["port", "stbd"].forEach((k, i) => {
+    const e = S.eng[k]; e.tgt = s.rpm[i];
+    e.rpm = lerp(e.rpm, e.tgt, 1 - Math.exp(-dt * .9)) + (e.tgt > 0 ? noise(10) : 0);
+    if (e.rpm < 5) e.rpm = 0;
+    const L = e.rpm / 2400;
+    e.oil = lerp(e.oil, e.rpm > 0 ? 38 + 22 * L : 0, .1) + noise(.6);
+    e.jw = lerp(e.jw, e.rpm > 0 ? 172 + 12 * L : 92, .02) + noise(.3);
+    const bst = e.rpm > 0 ? 2 + 18 * L * L : 0;
+    e.boost = [lerp(e.boost[0], bst, .1) + noise(.3), lerp(e.boost[1], bst * .98, .1) + noise(.3)];
+    let eg = e.rpm > 0 ? 380 + 640 * L : 120;
+    e.egt = [lerp(e.egt[0], eg, .05) + noise(6), lerp(e.egt[1], eg - 6, .05) + noise(6)];
+    e.gear = lerp(e.gear, e.rpm > 0 ? 220 + 40 * L : 0, .1) + noise(1);
+    e.alt = [e.rpm > 0 ? 27.8 + noise(.1) : 0, e.rpm > 0 ? 18 + 20 * L + noise(1) : 0];
+    if (e.rpm > 0) e.hours += dt / 3600;
+  });
+  if (s.fault) { // stbd right bank EGT climbing: plausible raw-water / injector issue for the demo
+    const e = S.eng.stbd; e.egt[1] = lerp(e.egt[1], 1135, .12); e.jw = lerp(e.jw, 203, .05);
+  }
+  const avg = (S.eng.port.rpm + S.eng.stbd.rpm) / 2;
+  const kn = avg * 0.00596;
+  S.kn = lerp(S.kn, kn, .05) + (kn > 0 ? noise(.04) : 0);
+  if (S.kn < .05) S.kn = 0;
+  const house = 4 * (S.gen[0].load + S.gen[1].load) / .55 * .55 + (S.gen[0].on ? 0 : 0);
+  const prop = S.kn > 0 ? 10 * Math.pow(S.kn / 9.6, 3) : 0;
+  S.burn = lerp(S.burn, prop + Math.max(1.6, 4 * (S.gen[0].load + S.gen[1].load) / .55), .08);
+  S.hdg = (S.hdg + ((s.hdg - S.hdg + 540) % 360 - 180) * .02 + noise(.15) + 360) % 360;
+  S.rud = lerp(S.rud, s.rud + Math.sin(S.t * .4) * 2.2, .05);
+  S.gen.forEach((g, i) => { g.load = lerp(g.load, s.gen[i], .05) + (s.gen[i] ? noise(.01) : 0); g.on = s.gen[i] > 0 || g.load > .03; if (!g.on) g.load = 0; });
+  // fuel draw: burn gph, demo-accelerated x60 so movement is visible
+  const gal = S.burn * dt / 3600 * 60;
+  S.tanks.day -= gal / 186 * .3; S.tanks.wingPort -= gal / 920 * .35; S.tanks.wingStarboard -= gal / 920 * .35;
+  if (S.tanks.day < .35) { S.tanks.day += .002; S.tanks.wingPort -= .002 * 186 / 920; }
+  S.tanks.fresh = clamp(S.tanks.fresh - dt * .00002, 0, 1);
+  // banks: charging when engine running, rested otherwise
+  const bk = S.banks;
+  bk.mainPort.v = lerp(bk.mainPort.v, S.eng.port.rpm > 0 ? 27.6 : 25.2, .02) + noise(.02);
+  bk.mainStarboard.v = lerp(bk.mainStarboard.v, S.eng.stbd.rpm > 0 ? 27.5 : 25.15, .02) + noise(.02);
+  bk.generators.v = lerp(bk.generators.v, S.gen[0].on ? 27.3 : 25.0, .02) + noise(.02);
+  for (const k in bk) bk[k].mid = bk[k].v / 2 + noise(.01);
+  if (s.fault) bk.generators.mid = bk.generators.v / 2 - .52 + noise(.02);
+}
+
+/* ================= gauges ================= */
+function buildRpm(svg, max = 2800, red = 2600) {
+  const cx = 150, cy = 150, R = 118, a0 = -225, a1 = 45;
+  const ang = v => (a0 + (a1 - a0) * v / max) * Math.PI / 180;
+  const P = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const arc = (v0, v1, r) => { const [x0,y0] = P(ang(v0), r), [x1,y1] = P(ang(v1), r); const large = (ang(v1) - ang(v0)) > Math.PI ? 1 : 0; return `M${x0} ${y0} A${r} ${r} 0 ${large} 1 ${x1} ${y1}`; };
+  const defs = el("defs", {}, svg);
+  const gr = el("linearGradient", { id: svg.id + "-g", x1: "0", x2: "1" }, defs);
+  el("stop", { offset: "0", "stop-color": C.sun, "stop-opacity": ".25" }, gr); el("stop", { offset: "1", "stop-color": C.amber }, gr);
+  el("path", { d: arc(0, max, R), stroke: C.line, "stroke-width": 10, fill: "none", "stroke-linecap": "round" }, svg);
+  el("path", { d: arc(red, max, R), stroke: C.crit, "stroke-width": 10, fill: "none", opacity: .55 }, svg);
+  const prog = el("path", { d: arc(0, max, R), stroke: `url(#${svg.id}-g)`, "stroke-width": 10, fill: "none", "stroke-linecap": "round" }, svg);
+  const len = prog.getTotalLength(); prog.style.strokeDasharray = len; prog.style.strokeDashoffset = len;
+  for (let v = 0; v <= max; v += 100) {
+    const major = v % 500 === 0, a = ang(v);
+    const [x0,y0] = P(a, R - 14), [x1,y1] = P(a, R - (major ? 26 : 19));
+    el("line", { x1: x0, y1: y0, x2: x1, y2: y1, stroke: v >= red ? C.crit : (major ? C.dim : C.faint), "stroke-width": major ? 1.6 : 1 }, svg);
+    if (major) { const [tx,ty] = P(a, R - 40); const t = el("text", { x: tx, y: ty + 3.5, "text-anchor": "middle", fill: C.faint, "font-size": 10, "font-family": "JetBrains Mono, monospace" }, svg); t.textContent = v / 100; }
+  }
+  const tx = el("text", { x: cx, y: cy + 64, "text-anchor": "middle", fill: C.faint, "font-size": 9, "letter-spacing": ".1em", "font-family": "Manrope, sans-serif" }, svg); tx.textContent = "× 100";
+  const needle = el("g", {}, svg);
+  el("path", { d: `M${cx - 2.5} ${cy - R + 62} L${cx} ${cy - R + 14} L${cx + 2.5} ${cy - R + 62} Z`, fill: C.amber }, needle);
+  return { set(v) { const f = clamp(v / max, 0, 1); prog.style.strokeDashoffset = len * (1 - f); needle.setAttribute("transform", `rotate(${(a0 + (a1 - a0) * f) + 90} ${cx} ${cy})`); } };
+}
+const gauges = { port: buildRpm($("#g-port")), stbd: buildRpm($("#g-stbd")) };
+const disp = { port: 0, stbd: 0 };
+
+const KV = [
+  ["oil", "Lube oil", "psi", 0, 80, v => v.toFixed(0), (v, e) => e.rpm > 0 && v < 30 ? "crit" : ""],
+  ["jw", "Jacket water", "°F", 60, 230, v => v.toFixed(0), v => v > 200 ? "crit" : v > 192 ? "warn" : ""],
+  ["boost", "Turbo boost 1 / 2", "psi", 0, 25, (v) => v[0].toFixed(1) + " / " + v[1].toFixed(1), () => ""],
+  ["gear", "Gear oil · Twin Disc", "psi", 0, 300, v => v.toFixed(0), () => ""],
+  ["alt", "Alternator", "V · A", 0, 40, v => v[0].toFixed(1) + " · " + v[1].toFixed(0), () => ""],
+  ["hours", "Hours", "h", 0, 10000, v => v.toFixed(1), () => ""],
+];
+const kvEls = {};
+["port", "stbd"].forEach(side => {
+  const box = $("#kv-" + side); kvEls[side] = {};
+  KV.forEach(([k, label, unit]) => {
+    const d = document.createElement("div");
+    d.innerHTML = `<span class="k">${label}<i>${unit}</i></span><span class="val">–</span><span class="bar"><b></b></span>`;
+    box.appendChild(d); kvEls[side][k] = { val: d.querySelector(".val"), bar: d.querySelector(".bar b") };
+  });
+  const eg = $("#egt-" + side);
+  eg.innerHTML = `<span>EGT L</span><span class="bar"><b></b></span><span class="mono" style="color:var(--ink)">–</span><span>EGT R</span><span class="bar"><b></b></span><span class="mono" style="color:var(--ink)">–</span>`;
+  kvEls[side].egt = [...eg.querySelectorAll(".bar b")]; kvEls[side].egtv = [...eg.querySelectorAll(".mono")];
+});
+
+/* ================= tanks ================= */
+const tankEls = {};
+TANKS.forEach((t, i) => {
+  const d = document.createElement("div"); d.className = "tank";
+  const col = t.kind === "water" ? "#9fb7ff" : C.sea;
+  d.innerHTML = `<svg viewBox="0 0 80 150" aria-label="${t.name} level"><defs><clipPath id="tc${i}"><rect x="6" y="6" width="68" height="138" rx="10"/></clipPath>
+    <linearGradient id="tg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".85"/><stop offset="1" stop-color="${col}" stop-opacity=".18"/></linearGradient></defs>
+    <rect x="6" y="6" width="68" height="138" rx="10" fill="rgba(241,237,228,.03)" stroke="rgba(241,237,228,.18)"/>
+    <g clip-path="url(#tc${i})"><path class="liq" fill="url(#tg${i})"/><path class="liq2" fill="${col}" opacity=".25"/></g>
+    ${[.25,.5,.75].map(f => `<line x1="6" x2="14" y1="${6+138*(1-f)}" y2="${6+138*(1-f)}" stroke="rgba(241,237,228,.3)"/>`).join("")}
+    <line x1="6" x2="74" y1="${6+138*.85}" y2="${6+138*.85}" stroke="${C.crit}" stroke-dasharray="2 3" opacity=".5"/>
+  </svg><span class="pc">–</span><span class="nm">${t.name}</span><span class="cap">${t.cap.toLocaleString()} gal</span>`;
+  $("#tanks").appendChild(d);
+  tankEls[t.id] = { liq: d.querySelector(".liq"), liq2: d.querySelector(".liq2"), pc: d.querySelector(".pc"), disp: S.tanks[t.id === "fresh" ? "fresh" : t.id] };
+});
+function wavePath(level, t, ph, amp) {
+  const y0 = 6 + 138 * (1 - level); let d = `M0 ${y0}`;
+  for (let x = 0; x <= 80; x += 4) d += ` L${x} ${y0 + Math.sin(x / 9 + t * 2 + ph) * amp}`;
+  return d + " L80 150 L0 150 Z";
+}
+
+/* ================= electrical ================= */
+const genEls = [];
+[0, 1].forEach(i => {
+  const d = document.createElement("div"); d.className = "gen";
+  d.innerHTML = `<svg viewBox="0 0 80 80" aria-label="Generator ${i+1} load"><circle cx="40" cy="40" r="32" fill="none" stroke="rgba(241,237,228,.1)" stroke-width="7"/>
+    <circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="${C.ok}" stroke-width="7" stroke-linecap="round" transform="rotate(-90 40 40)" stroke-dasharray="201" stroke-dashoffset="201" style="transition:stroke-dashoffset .8s var(--ease)"/>
+    <text class="kw" x="40" y="42" text-anchor="middle" fill="${C.ink}" font-size="15" font-family="JetBrains Mono, monospace">0</text>
+    <text x="40" y="55" text-anchor="middle" fill="${C.faint}" font-size="8" font-family="Manrope, sans-serif">kW / 20</text></svg>
+    <div class="rows"><div><span style="color:var(--ink);font-weight:600">Genset ${i+1}</span><span class="pill st">–</span></div>
+    <div><span>V line–line</span><b class="vll">–</b></div><div><span>A per line</span><b class="amp">–</b></div>
+    <div><span>Frequency</span><b class="hz">–</b></div><div><span>EGT cyl 1 · 2</span><b class="eg">–</b></div></div>`;
+  $("#gens").appendChild(d);
+  genEls.push({ ring: d.querySelector(".ring"), kw: d.querySelector(".kw"), st: d.querySelector(".st"), vll: d.querySelector(".vll"), amp: d.querySelector(".amp"), hz: d.querySelector(".hz"), eg: d.querySelector(".eg") });
+});
+const BANKS = [["mainPort", "Start · port main"], ["mainStarboard", "Start · stbd main"], ["generators", "Start · gensets (shared)"]];
+const bankEls = {};
+BANKS.forEach(([k, name]) => {
+  const d = document.createElement("div"); d.className = "bank";
+  d.innerHTML = `<span class="nm"><span>${name}</span><span class="pill ok">OK</span></span><span class="v">–</span>
+    <div class="cells"><div class="cell"><i></i><span>–</span></div><div class="cell"><i></i><span>–</span></div></div>
+    <span class="tag">2×12 V series · SoC <span class="soc">–</span></span>`;
+  $("#banks").appendChild(d);
+  bankEls[k] = { pill: d.querySelector(".pill"), v: d.querySelector(".v"), cells: [...d.querySelectorAll(".cell")], soc: d.querySelector(".soc") };
+});
+
+/* ================= rudder + compass ================= */
+const rud = $("#rudder");
+for (let a = -35; a <= 35; a += 5) { const x = 150 + a * 3.8; el("line", { x1: x, x2: x, y1: a % 15 === 0 ? 8 : 12, y2: 20, stroke: a === 0 ? C.dim : C.faint }, rud); if (a % 15 === 0) { const t = el("text", { x, y: 36, "text-anchor": "middle", fill: C.faint, "font-size": 9, "font-family": "JetBrains Mono, monospace" }, rud); t.textContent = Math.abs(a) + (a < 0 ? "P" : a > 0 ? "S" : ""); } }
+el("line", { x1: 17, x2: 283, y1: 20, y2: 20, stroke: C.line }, rud);
+const rudMk = el("path", { d: "M-5 0 L5 0 L0 8 Z", fill: C.amber }, rud);
+const cmp = $("#compass");
+el("circle", { cx: 60, cy: 60, r: 52, fill: "rgba(9,10,13,.45)", stroke: C.line }, cmp);
+const rose = el("g", {}, cmp);
+for (let a = 0; a < 360; a += 10) { const r = a * Math.PI / 180, m = a % 90 === 0; el("line", { x1: 60 + Math.sin(r) * 50, y1: 60 - Math.cos(r) * 50, x2: 60 + Math.sin(r) * (m ? 41 : 46), y2: 60 - Math.cos(r) * (m ? 41 : 46), stroke: m ? C.dim : C.faint, "stroke-width": m ? 1.5 : 1 }, rose); }
+["N", "E", "S", "W"].forEach((l, i) => { const r = i * Math.PI / 2; const t = el("text", { x: 60 + Math.sin(r) * 33, y: 60 - Math.cos(r) * 33 + 4, "text-anchor": "middle", fill: l === "N" ? C.amber : C.dim, "font-size": 11, "font-weight": 600, "font-family": "Manrope, sans-serif" }, rose); t.textContent = l; });
+const shipMk = el("g", {}, cmp);
+el("path", { d: "M60 6 L65 16 L55 16 Z", fill: C.amber }, shipMk);
+el("path", { d: "M60 44 L64 70 L60 66 L56 70 Z", fill: C.ink, opacity: .9 }, shipMk);
+let viewDeg = 0; // screen angle of the bow in the 3D view, clockwise from up
+function setCompass() { shipMk.setAttribute("transform", `rotate(${viewDeg} 60 60)`); rose.setAttribute("transform", `rotate(${viewDeg - S.hdg} 60 60)`); }
+
+/* ================= charts ================= */
+const HIST = 300; const hist = { p: [], s: [], kn: [], e: [[], [], [], []] };
+for (let i = 0; i < HIST; i++) { const j = Math.sin(i / 23) * 25; hist.p.push(1650 + j + noise(14)); hist.s.push(1650 - j + noise(14)); hist.kn.push(9.6 + noise(.15)); hist.e[0].push(815 + noise(10)); hist.e[1].push(810 + noise(10)); hist.e[2].push(812 + noise(10)); hist.e[3].push(808 + noise(10)); }
+function fit(cv) { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); } const ctx = cv.getContext("2d"); ctx.setTransform(d, 0, 0, d, 0, 0); return [ctx, r.width, r.height]; }
+function line(ctx, arr, w, h, lo, hi, col, fill, padL = 34, padB = 18) {
+  const n = arr.length, X = i => padL + (w - padL - 6) * i / (HIST - 1), Y = v => 6 + (h - 6 - padB) * (1 - (v - lo) / (hi - lo));
+  ctx.beginPath(); arr.forEach((v, i) => i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)));
+  ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.stroke();
+  if (fill) { ctx.lineTo(X(n - 1), h - padB); ctx.lineTo(X(0), h - padB); ctx.closePath(); const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, col + "33"); g.addColorStop(1, col + "00"); ctx.fillStyle = g; ctx.fill(); }
+  const x = X(n - 1), y = Y(arr[n - 1]); ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fillStyle = col + "33"; ctx.fill();
+}
+function grid(ctx, w, h, lo, hi, ticks, fmt, padL = 34, padB = 18, right) {
+  ctx.font = "10px JetBrains Mono, monospace"; ctx.textBaseline = "middle";
+  ticks.forEach(v => { const y = 6 + (h - 6 - padB) * (1 - (v - lo) / (hi - lo)); ctx.strokeStyle = "rgba(241,237,228,.07)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - 6, y); ctx.stroke(); ctx.fillStyle = "rgba(241,237,228,.35)"; ctx.textAlign = "right"; ctx.fillText(fmt(v), padL - 6, y); });
+  ctx.textAlign = "left"; ctx.fillStyle = "rgba(241,237,228,.35)"; ctx.textBaseline = "alphabetic";
+  ctx.fillText("−10 min", padL, h - 4); ctx.textAlign = "right"; ctx.fillText("now", w - 6, h - 4);
+}
+function drawCharts() {
+  let [ctx, w, h] = fit($("#c-trend")); ctx.clearRect(0, 0, w, h);
+  grid(ctx, w, h, 0, 2800, [0, 700, 1400, 2100, 2800], v => v);
+  line(ctx, hist.kn.map(v => v * 200), w, h, 0, 2800, C.sea, true);
+  line(ctx, hist.p, w, h, 0, 2800, C.amber, false); line(ctx, hist.s, w, h, 0, 2800, C.sun, false);
+  ctx.fillStyle = C.sea; ctx.font = "10px JetBrains Mono, monospace"; ctx.textAlign = "right"; ctx.fillText("kn = value ÷ 200", w - 6, 14);
+  [ctx, w, h] = fit($("#c-egt")); ctx.clearRect(0, 0, w, h);
+  grid(ctx, w, h, 0, 1200, [0, 400, 800, 1100], v => v);
+  ctx.strokeStyle = C.crit + "88"; ctx.setLineDash([3, 4]); const yl = 6 + (h - 24) * (1 - 1100 / 1200); ctx.beginPath(); ctx.moveTo(34, yl); ctx.lineTo(w - 6, yl); ctx.stroke(); ctx.setLineDash([]);
+  line(ctx, hist.e[0], w, h, 0, 1200, C.amber); line(ctx, hist.e[1], w, h, 0, 1200, C.amber + "aa");
+  line(ctx, hist.e[2], w, h, 0, 1200, C.crit + "cc"); line(ctx, hist.e[3], w, h, 0, 1200, C.crit);
+}
+
+/* ================= event log ================= */
+const logEl = $("#log"); const seen = new Set();
+function log(sev, html, key) {
+  if (key) { if (seen.has(key)) return; seen.add(key); }
+  const li = document.createElement("li"); const t = new Date().toISOString().slice(11, 19);
+  if (key && key.startsWith("ev")) li.dataset.ev = key.slice(2);
+  li.innerHTML = `<time>${t}</time><span class="pill ${sev}">${sev === "crit" ? "ALARM" : sev === "warn" ? "WARN" : sev === "ok" ? "OK" : "INFO"}</span><span class="msg">${html}</span>`;
+  logEl.prepend(li); while (logEl.children.length > 40) logEl.lastChild.remove();
+}
+log("info", "<b>Twin online.</b> 64 channels mapped from points.yaml, 9 marked candidate.");
+log("ok", "<b>Genset 1</b> on line, 440 V Δ, 60.0 Hz. Shared start bank charging.");
+log("info", "<b>Fuel</b> transfer wing → day within limits. Polishing loop idle.");
+
+/* ================= render UI ================= */
+function setBar(b, f, cls) { b.style.width = (clamp(f, 0, 1) * 100).toFixed(1) + "%"; b.className = cls || ""; }
+function renderUI() {
+  const s = SC[sc];
+  ["port", "stbd"].forEach(side => {
+    const e = S.eng[side], k = kvEls[side];
+    $("#" + side + "-rpm").textContent = Math.round(disp[side]).toLocaleString();
+    $("#" + side + "-shaft").textContent = "shaft " + Math.round(e.rpm / 2).toLocaleString() + " rpm";
+    KV.forEach(([key, , , lo, hi, fmt, sev]) => {
+      const v = e[key]; k[key].val.textContent = fmt(v);
+      const num = Array.isArray(v) ? v[0] : v; setBar(k[key].bar, (num - lo) / (hi - lo), sev(v, e));
+    });
+    e.egt.forEach((v, i) => { setBar(k.egt[i], v / 1200, v > 1100 ? "crit" : v > 1000 ? "warn" : ""); k.egtv[i].textContent = Math.round(v) + "°F"; });
+    $("#p-" + side).classList.toggle("alarm", e.egt.some(v => v > 1100) || e.jw > 200);
+  });
+  $("#sog").textContent = S.kn.toFixed(1);
+  $("#hdg").textContent = String(Math.round(S.hdg) % 360).padStart(3, "0") + "°";
+  $("#burn").textContent = S.burn.toFixed(1);
+  setCompass();
+  rudMk.setAttribute("transform", `translate(${150 + S.rud * 3.8} 9)`); $("#rud-v").textContent = Math.abs(S.rud).toFixed(1) + "° " + (S.rud < 0 ? "port" : "stbd");
+  // tanks
+  let fuel = 0;
+  TANKS.forEach(t => { const v = S.tanks[t.id]; if (t.kind === "fuel") fuel += v * t.cap; tankEls[t.id].pc.textContent = Math.round(v * 100) + "%"; });
+  $("#r-fuel").textContent = Math.round(fuel).toLocaleString();
+  const end = fuel / Math.max(S.burn, .1); $("#r-end").textContent = Math.round(end).toLocaleString();
+  $("#r-nm").textContent = S.kn > .5 ? Math.round(end * S.kn * .9).toLocaleString() : "–";
+  $("#polish").classList.toggle("on", !!s.polish); const ps = $("#polish-st"); ps.textContent = s.polish ? "running" : "idle"; ps.className = "pill " + (s.polish ? "ok" : "off");
+  // gens
+  S.gen.forEach((g, i) => {
+    const E = genEls[i], kw = g.load * 20;
+    E.ring.style.strokeDashoffset = 201 * (1 - g.load); E.kw.textContent = kw.toFixed(1);
+    E.st.textContent = g.on ? "on line" : "standby"; E.st.className = "pill " + (g.on ? "ok" : "off");
+    if (g.on && g.vll && g.vll[0] != null) { E.vll.textContent = g.vll.map(v => Math.round(v)).join("/"); E.amp.textContent = g.amps.map(v => v == null ? "–" : v.toFixed(1)).join("/"); E.hz.textContent = g.hz == null ? "–" : g.hz.toFixed(2) + " Hz"; E.eg.textContent = g.egt.map(v => v == null ? "–" : Math.round(v)).join(" · ") + "°F"; }
+    else if (g.on) { const a = kw * 1000 / (Math.sqrt(3) * 440 * .9); E.vll.textContent = [0,1,2].map(() => Math.round(440 + noise(4))).join("/"); E.amp.textContent = [0,1,2].map(() => (a + noise(.6)).toFixed(1)).join("/"); E.hz.textContent = (60 + noise(.08)).toFixed(2) + " Hz"; E.eg.textContent = Math.round(520 + 300 * g.load + noise(8)) + " · " + Math.round(515 + 300 * g.load + noise(8)) + "°F"; }
+    else { E.vll.textContent = "–"; E.amp.textContent = "–"; E.hz.textContent = "–"; E.eg.textContent = "–"; }
+  });
+  // banks (software/bms rules)
+  BANKS.forEach(([k]) => {
+    const b = S.banks[k], E = bankEls[k], lo = b.mid, hi = b.v - b.mid, imb = Math.abs(b.mid - b.v / 2);
+    E.v.textContent = b.v.toFixed(2) + " V";
+    E.cells[0].querySelector("span").textContent = lo.toFixed(2); E.cells[1].querySelector("span").textContent = hi.toFixed(2);
+    E.cells[0].querySelector("i").style.width = clamp((lo - 11) / 3, 0, 1) * 100 + "%"; E.cells[1].querySelector("i").style.width = clamp((hi - 11) / 3, 0, 1) * 100 + "%";
+    E.cells[0].classList.toggle("bad", imb > IMBALANCE_V);
+    const charging = b.v > 25.6; E.soc.textContent = charging ? "charging" : (b.soc != null ? Math.round(b.soc) : Math.round(socFromOcv(b.v) * 100)) + "%";
+    let st = "ok", lbl = "OK";
+    if (imb > IMBALANCE_V) { st = "crit"; lbl = "IMBALANCE"; } else if (b.v < LOW_ALARM_V) { st = "crit"; lbl = "LOW_VOLTS"; } else if (b.v < LOW_WARN_V) { st = "warn"; lbl = "LOW"; }
+    E.pill.className = "pill " + st; E.pill.textContent = lbl;
+    if (st === "crit" && !LIVE.on) log("crit", `<b>${lbl}</b> on generator start bank: midpoint ${lo.toFixed(2)} V vs ${(b.v/2).toFixed(2)} V. One battery is failing inside a healthy-looking 24 V.`, "imb-" + k + sc);
+  });
+  $("#p-elec").classList.toggle("alarm", Object.values(S.banks).some(b => Math.abs(b.mid - b.v / 2) > IMBALANCE_V));
+  // hydro (trim_regime.py)
+  const fn = froude(S.kn); $("#fn").textContent = fn.toFixed(3); $("#slr").textContent = (S.kn / Math.sqrt(LWL_FT)).toFixed(2);
+  $("#nmg").textContent = S.kn > .5 ? (S.kn / S.burn).toFixed(2) : "–";
+  $("#fn-mk").style.left = clamp(fn, 0, 1) * 100 + "%";
+  const ri = fn < .3 ? 0 : fn < .4 ? 1 : fn < .7 ? 2 : 3; [...$("#band").children].forEach((d, i) => d.classList.toggle("cur", i === ri));
+  // engine events
+  if (!LIVE.on && S.eng.stbd.egt[1] > 1000) log("warn", "<b>Stbd main</b> right-bank EGT diverging from left by " + Math.round(S.eng.stbd.egt[1] - S.eng.stbd.egt[0]) + "°F. Check raw-water strainer and injectors.", "egtw" + sc);
+  if (!LIVE.on && S.eng.stbd.egt[1] > 1100) log("crit", "<b>Stbd main</b> EGT right bank above 1,100°F. Reduce load.", "egtc" + sc);
+  // spots
+  spotState();
+}
+
+/* ================= 3D twin ================= */
+let three = null;
+function initThree() {
+  if (!window.THREE) { $("#twin .sub").textContent += " · 3D unavailable offline"; return; }
+  const T = THREE, cv = $("#three"), host = $("#twin");
+  const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  const scene = new T.Scene(); scene.fog = new T.FogExp2(0x090a0d, 0.004);
+  const cam = new T.PerspectiveCamera(32, 1, .1, 1000);
+  scene.add(new T.HemisphereLight(0xffe2b8, 0x0b1a22, .55));
+  const sun = new T.DirectionalLight(0xffb565, 1.1); sun.position.set(-60, 40, 30); scene.add(sun);
+  const rim = new T.DirectionalLight(0x6cc4d8, .5); rim.position.set(50, 20, -60); scene.add(rim);
+
+  // ---- hull loft from half-breadths ----
+  const L = 82 * .98, D = 6, FB = 5.2, N = HB.length, M = 18;
+  const boat = new T.Group(); scene.add(boat);
+  const pos = [], idx = [];
+  const sheer = f => FB + 2.6 * Math.pow(1 - f, 2.2);          // deck rises toward bow
+  const keel = f => -D * (f < .12 ? .35 + .65 * (f / .12) : 1) * (f > .9 ? 1 - (f - .9) * 2.5 : 1);
+  for (let i = 0; i < N; i++) {
+    const f = i / (N - 1), x = L / 2 - f * L, b = Math.max(HB[i], .15), top = sheer(f), bot = keel(f);
+    const n = 1.4 + 1.6 * Math.sin(Math.PI * clamp(f * 1.1, 0, 1));   // V forward, round bilge aft
+    for (let j = 0; j <= M; j++) {
+      const t = j / M * 2 - 1, side = Math.sign(t) || 1, a = Math.abs(t);
+      const y = lerp(top, bot, a), w = b * Math.pow(Math.max(0, 1 - Math.pow(a, n)), 1 / n);
+      pos.push(x, y, side * w * (t === 0 ? 0 : 1));
+    }
+  }
+  for (let i = 0; i < N - 1; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b2 = a + M + 1; idx.push(a, b2, a + 1, a + 1, b2, b2 + 1); }
+  const hg = new T.BufferGeometry(); hg.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); hg.setIndex(idx); hg.computeVertexNormals();
+  const hullMat = new T.MeshStandardMaterial({ color: 0x1a1d24, metalness: .55, roughness: .38, side: T.DoubleSide, transparent: true, opacity: .62, depthWrite: false });
+  boat.add(new T.Mesh(hg, hullMat));
+  // station + waterline lines (amber drafting)
+  const lines = [];
+  for (let i = 0; i < N; i += 2) for (let j = 0; j < M; j++) { const a = (i * (M + 1) + j) * 3, b2 = a + 3; lines.push(pos[a], pos[a+1], pos[a+2], pos[b2], pos[b2+1], pos[b2+2]); }
+  for (const side of [0, M]) for (let i = 0; i < N - 1; i++) { const a = (i * (M + 1) + side) * 3, b2 = ((i + 1) * (M + 1) + side) * 3; lines.push(pos[a], pos[a+1], pos[a+2], pos[b2], pos[b2+1], pos[b2+2]); }
+  // waterline
+  for (const s of [-1, 1]) for (let i = 0; i < N - 1; i++) { const f0 = i / (N - 1), f1 = (i + 1) / (N - 1); const w0 = HB[i] * .93 * (i ? 1 : .2), w1 = HB[i+1] * .93 * (i + 1 < N - 1 ? 1 : .6); lines.push(L/2 - f0 * L, 0.02, s * w0, L/2 - f1 * L, 0.02, s * w1); }
+  const lg = new T.BufferGeometry(); lg.setAttribute("position", new T.Float32BufferAttribute(lines, 3));
+  boat.add(new T.LineSegments(lg, new T.LineBasicMaterial({ color: 0xff9a1f, transparent: true, opacity: .55 })));
+  // deck
+  const dk = []; const di = [];
+  for (let i = 0; i < N; i++) { const f = i / (N - 1); dk.push(L/2 - f * L, sheer(f), -HB[i], L/2 - f * L, sheer(f), HB[i]); }
+  for (let i = 0; i < N - 1; i++) { const a = i * 2; di.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  const dg = new T.BufferGeometry(); dg.setAttribute("position", new T.Float32BufferAttribute(dk, 3)); dg.setIndex(di); dg.computeVertexNormals();
+  boat.add(new T.Mesh(dg, new T.MeshStandardMaterial({ color: 0x2a2620, metalness: .2, roughness: .8, side: T.DoubleSide, transparent: true, opacity: .5, depthWrite: false })));
+  // superstructure: pilothouse + mast (approx from eris_profile_view)
+  const sup = new T.MeshStandardMaterial({ color: 0xe9e4da, metalness: .1, roughness: .5, transparent: true, opacity: .9 });
+  const ph = new T.Mesh(new T.BoxGeometry(20, 6.5, 12.5), sup); ph.position.set(10, sheer(.38) + 3.25, 0); boat.add(ph);
+  const ph2 = new T.Mesh(new T.BoxGeometry(9, 3.4, 10), sup); ph2.position.set(14, sheer(.38) + 8.2, 0); boat.add(ph2);
+  const win = new T.Mesh(new T.BoxGeometry(.3, 1.6, 9.6), new T.MeshBasicMaterial({ color: 0xffd38a })); win.position.set(18.6, sheer(.38) + 8.6, 0); boat.add(win);
+  const mast = new T.Mesh(new T.CylinderGeometry(.22, .3, 16, 8), sup); mast.position.set(12, sheer(.38) + 16, 0); boat.add(mast);
+  const yard = new T.Mesh(new T.BoxGeometry(.3, .3, 7), sup); yard.position.set(12, sheer(.38) + 20, 0); boat.add(yard);
+  const edges = new T.LineSegments(new T.EdgesGeometry(ph.geometry), new T.LineBasicMaterial({ color: 0xffd38a, transparent: true, opacity: .35 })); edges.position.copy(ph.position); boat.add(edges);
+  // plant inside the hull
+  const glow = c => new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .7, transparent: true, opacity: .9 });
+  const comp = {};
+  comp.port = new T.Mesh(new T.BoxGeometry(7, 3, 2.6), glow(0xff9a1f)); comp.port.position.set(-10, -2.4, -3.4);
+  comp.stbd = new T.Mesh(new T.BoxGeometry(7, 3, 2.6), glow(0xff9a1f)); comp.stbd.position.set(-10, -2.4, 3.4);
+  comp.gen1 = new T.Mesh(new T.BoxGeometry(3.4, 2.2, 1.8), glow(0x7fd6a0)); comp.gen1.position.set(-1.5, -2.2, -4.6);
+  comp.gen2 = new T.Mesh(new T.BoxGeometry(3.4, 2.2, 1.8), glow(0x7fd6a0)); comp.gen2.position.set(-1.5, -2.2, 4.6);
+  const tankMat = c => new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .35, transparent: true, opacity: .55, depthWrite: false });
+  comp.wingPort = new T.Mesh(new T.BoxGeometry(9, 3.6, 1.6), tankMat(0x6cc4d8)); comp.wingPort.position.set(3, -1.8, -6.7);
+  comp.wingStarboard = new T.Mesh(new T.BoxGeometry(9, 3.6, 1.6), tankMat(0x6cc4d8)); comp.wingStarboard.position.set(3, -1.8, 6.7);
+  comp.day = new T.Mesh(new T.BoxGeometry(2.4, 2.4, 2.4), tankMat(0x6cc4d8)); comp.day.position.set(-4.6, -1.8, 0);
+  comp.fresh = new T.Mesh(new T.BoxGeometry(7, 3, 6), tankMat(0x9fb7ff)); comp.fresh.position.set(22, -2, 0);
+  comp.hyd = new T.Mesh(new T.CylinderGeometry(1.1, 1.1, 2.4, 16), glow(0xffd38a)); comp.hyd.position.set(-33, -1.2, 0);
+  Object.values(comp).forEach(m => boat.add(m));
+  // shafts + props
+  const shaftMat = new T.MeshStandardMaterial({ color: 0x9aa0a8, metalness: .9, roughness: .25 });
+  const props = [];
+  [-3.4, 3.4].forEach(z => {
+    const sh = new T.Mesh(new T.CylinderGeometry(.18, .18, 30, 8), shaftMat); sh.rotation.z = Math.PI / 2 - .06; sh.position.set(-28, -4.6, z); boat.add(sh);
+    const pr = new T.Group(); pr.position.set(-43, -5.5, z);
+    for (let k = 0; k < 4; k++) { const bl = new T.Mesh(new T.BoxGeometry(.25, 2.6, .9), shaftMat); bl.position.y = 1.2; const h = new T.Group(); h.rotation.x = k * Math.PI / 2; bl.rotation.y = .5; h.add(bl); pr.add(h); }
+    boat.add(pr); props.push(pr);
+  });
+  const rudders = [-3.4, 3.4].map(z => { const r = new T.Mesh(new T.BoxGeometry(2.4, 3.6, .2), shaftMat); r.position.set(-44.6, -4.8, z); boat.add(r); return r; });
+
+  // ---- ocean as a point field ----
+  const OW = 150, OS = 1.6; const og = new T.BufferGeometry(); const op = new Float32Array(OW * OW * 3), oc = new Float32Array(OW * OW * 3);
+  for (let i = 0; i < OW; i++) for (let j = 0; j < OW; j++) { const k = (i * OW + j) * 3; op[k] = (i - OW / 2) * OS; op[k + 2] = (j - OW / 2) * OS; }
+  og.setAttribute("position", new T.BufferAttribute(op, 3)); og.setAttribute("color", new T.BufferAttribute(oc, 3));
+  const ocean = new T.Points(og, new T.PointsMaterial({ size: .75, vertexColors: true, transparent: true, opacity: .9, depthWrite: false }));
+  scene.add(ocean);
+  // wake particles
+  const WK = 600, wg = new T.BufferGeometry(), wp = new Float32Array(WK * 3), wl = new Float32Array(WK);
+  for (let i = 0; i < WK; i++) wl[i] = Math.random();
+  wg.setAttribute("position", new T.BufferAttribute(wp, 3));
+  const wake = new T.Points(wg, new T.PointsMaterial({ color: 0xffd38a, size: .45, transparent: true, opacity: .6, depthWrite: false })); scene.add(wake);
+
+  // ---- interaction ----
+  let az = -.75, el2 = .30, dist = 108, drag = null, last = performance.now(), idle = 0;
+  cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, az, el: el2 }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!drag) return; az = drag.az + (e.clientX - drag.x) * .006; el2 = clamp(drag.el + (e.clientY - drag.y) * .004, .08, 1.1); idle = 0; });
+  cv.addEventListener("pointerup", () => drag = null);
+  cv.addEventListener("wheel", e => { e.preventDefault(); dist = clamp(dist + e.deltaY * .08, 70, 220); }, { passive: false });
+
+  const SPOTS = [
+    { k: "port", label: "Port main · Cummins VT900M", panel: "#p-port" },
+    { k: "stbd", label: "Stbd main · Cummins VT900M", panel: "#p-stbd" },
+    { k: "gen1", label: "Genset 1 · Detroit 2-71", panel: "#p-elec" },
+    { k: "gen2", label: "Genset 2 · Detroit 2-71", panel: "#p-elec" },
+    { k: "wingPort", label: "Wing fuel, port · 920 gal", panel: "#p-tanks" },
+    { k: "wingStarboard", label: "Wing fuel, stbd · 920 gal", panel: "#p-tanks" },
+    { k: "fresh", label: "Fresh water · 1,500 gal", panel: "#p-tanks" },
+    { k: "hyd", label: "Hydraulic power unit · lazarette", panel: "#p-hydro" },
+  ];
+  const spotsBox = $("#spots");
+  SPOTS.forEach(s => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "hotspot"; b.innerHTML = `<span class="d"></span><span class="t">${s.label}</span>`;
+    b.addEventListener("click", () => { const p = $(s.panel); p.classList.add("hot"); p.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); setTimeout(() => p.classList.remove("hot"), 1800); });
+    b.addEventListener("mouseenter", () => $(s.panel).classList.add("hot")); b.addEventListener("mouseleave", () => $(s.panel).classList.remove("hot"));
+    spotsBox.appendChild(b); s.el = b;
+  });
+
+  const v3 = new T.Vector3(), cA = new T.Color(0x6cc4d8), cB = new T.Color(0xff9a1f), tmp = new T.Color();
+  function resize() { const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(host); resize();
+
+  function wave(x, z, t) { return Math.sin(x * .09 + t * 1.1) * .55 + Math.sin(z * .13 + t * .8) * .4 + Math.sin((x + z) * .05 + t * .6) * .6; }
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
+    idle += dt; if (!drag && idle > 2 && !reduced) az += dt * .05;
+    cam.position.set(Math.cos(az) * dist * Math.cos(el2), Math.sin(el2) * dist, Math.sin(az) * dist * Math.cos(el2)); cam.lookAt(0, -1, 0);
+    // ocean flows past the hull at speed
+    const flow = S.kn * KT / FT * t * .25;
+    for (let i = 0; i < OW; i++) for (let j = 0; j < OW; j++) {
+      const k = (i * OW + j) * 3, x = op[k], z = op[k + 2], h = wave(x + flow, z, t);
+      op[k + 1] = h - .3;
+      const d = Math.hypot(x, z) / (OW * OS * .5), f = clamp(1 - d, 0, 1);
+      tmp.copy(cA).lerp(cB, clamp((h + 1.2) / 3.2, 0, 1) * .55);
+      oc[k] = tmp.r * f; oc[k + 1] = tmp.g * f; oc[k + 2] = tmp.b * f;
+    }
+    og.attributes.position.needsUpdate = true; og.attributes.color.needsUpdate = true;
+    // boat motion
+    boat.position.y = wave(0, 0, t) * .35 + .1;
+    boat.rotation.z = (wave(10, 0, t) - wave(-10, 0, t)) * .02 + (S.kn > 12 ? .025 : S.kn > 8 ? .012 : 0);
+    boat.rotation.x = (wave(0, 6, t) - wave(0, -6, t)) * .03 + S.rud * -.002;
+    props.forEach((p, i) => p.rotation.x += (S.eng[i ? "stbd" : "port"].rpm / 2 / 60) * dt * Math.PI * 2 * .2);
+    rudders.forEach(r => r.rotation.y = -S.rud * Math.PI / 180);
+    // wake
+    for (let i = 0; i < WK; i++) {
+      wl[i] += dt * (.12 + S.kn * .02); if (wl[i] > 1) wl[i] = 0;
+      const a = wl[i], spread = 2 + a * (8 + S.kn * 1.2), side = i % 2 ? 1 : -1;
+      wp[i * 3] = -42 - a * (30 + S.kn * 4); wp[i * 3 + 1] = .2 + Math.sin(i) * .2; wp[i * 3 + 2] = side * spread * ((i % 7) / 7) + Math.sin(i * 1.3 + t) * .4;
+      if (S.kn < .3) wp[i * 3 + 1] = -50;
+    }
+    wg.attributes.position.needsUpdate = true;
+    // component glow follows state
+    comp.port.material.emissiveIntensity = .2 + S.eng.port.rpm / 2400 * .9 + Math.sin(t * 8) * .05 * (S.eng.port.rpm > 0);
+    comp.stbd.material.emissiveIntensity = .2 + S.eng.stbd.rpm / 2400 * .9;
+    comp.stbd.material.emissive.setHex(S.eng.stbd.egt[1] > 1000 ? 0xff5a4f : 0xff9a1f); comp.stbd.material.color.copy(comp.stbd.material.emissive);
+    comp.gen1.material.emissiveIntensity = S.gen[0].on ? .7 + Math.sin(t * 6) * .1 : .08;
+    comp.gen2.material.emissiveIntensity = S.gen[1].on ? .7 : .08;
+    ["wingPort", "wingStarboard", "day", "fresh"].forEach(k => { comp[k].scale.y = clamp(S.tanks[k], .05, 1); comp[k].position.y = (k === "fresh" ? -2 : -1.8) - (1 - S.tanks[k]) * 1.6; });
+    viewDeg = 180 - az * 180 / Math.PI; setCompass();
+    renderer.render(scene, cam);
+    // hotspots
+    const r = host.getBoundingClientRect();
+    SPOTS.forEach(s => {
+      comp[s.k].getWorldPosition(v3); v3.y += 1.2; v3.project(cam);
+      s.el.style.left = ((v3.x + 1) / 2 * r.width) + "px"; s.el.style.top = ((1 - v3.y) / 2 * r.height) + "px";
+      s.el.style.opacity = v3.z < 1 ? 1 : 0;
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  three = { SPOTS };
+}
+function spotState() { if (!three) return; three.SPOTS.forEach(s => s.el.classList.toggle("crit", (s.k === "stbd" && S.eng.stbd.egt[1] > 1000) || (s.k === "gen1" && Math.abs(S.banks.generators.mid - S.banks.generators.v / 2) > IMBALANCE_V))); }
+
+/* ================= background: drifting isobaths ================= */
+function initBg() {
+  const cv = $("#bg"); let ctx, w, h;
+  function rs() { const d = Math.min(2, devicePixelRatio || 1); w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; ctx = cv.getContext("2d"); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  addEventListener("resize", rs); rs();
+  function draw(now) {
+    const t = now / 1000;
+    ctx.clearRect(0, 0, w, h);
+    const g = ctx.createRadialGradient(w * .72, -h * .1, 0, w * .72, -h * .1, Math.max(w, h) * .9);
+    g.addColorStop(0, "rgba(255,154,31,.16)"); g.addColorStop(.35, "rgba(255,154,31,.04)"); g.addColorStop(1, "rgba(9,10,13,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    const g2 = ctx.createRadialGradient(w * .1, h * 1.1, 0, w * .1, h * 1.1, w * .7); g2.addColorStop(0, "rgba(108,196,216,.10)"); g2.addColorStop(1, "rgba(9,10,13,0)"); ctx.fillStyle = g2; ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 1;
+    for (let k = 0; k < 18; k++) {
+      ctx.beginPath(); const base = h * (k / 17);
+      for (let x = 0; x <= w; x += 16) { const y = base + Math.sin(x * .004 + k * .7 + t * .08) * 26 + Math.sin(x * .011 - t * .05 + k) * 10; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.strokeStyle = `rgba(241,237,228,${.025 + (k % 4 === 0 ? .02 : 0)})`; ctx.stroke();
+    }
+    if (!reduced) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
+/* ================= live mode: the twin API ================= */
+const LIVE = { on: false, base: "", ws: null, history: [] };
+const params = new URLSearchParams(location.search);
+const platformPath = document.querySelector('meta[name="eris-platform"]')?.content;
+const apiParam = params.get("api") || (platformPath ? new URL(platformPath, location.href).origin + platformPath : null);
+const SEV = { alarm: "crit", warn: "warn", advisory: "info", info: "info" };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const V = (vals, p, d) => (vals[p] && vals[p].v != null ? vals[p].v : d);
+function applySnapshot(vals) {
+  [["port", "propulsion.port"], ["stbd", "propulsion.starboard"]].forEach(([k, p]) => {
+    const e = S.eng[k];
+    e.rpm = V(vals, p + ".rpm", e.rpm); e.oil = V(vals, p + ".lubeOilPressure", e.oil); e.jw = V(vals, p + ".freshWaterTemp", e.jw);
+    e.boost = [V(vals, p + ".turboBoost.1", e.boost[0]), V(vals, p + ".turboBoost.2", e.boost[1])];
+    e.egt = [V(vals, p + ".egt.left", e.egt[0]), V(vals, p + ".egt.right", e.egt[1])];
+    e.gear = V(vals, p + ".transmissionOilPressure", e.gear); e.alt = [V(vals, p + ".alternatorVolts", e.alt[0]), V(vals, p + ".alternatorAmps", e.alt[1])];
+    e.hours = V(vals, p + ".hours", e.hours);
+  });
+  S.kn = V(vals, "navigation.speedOverGround", S.kn); S.hdg = V(vals, "navigation.headingTrue", S.hdg);
+  S.rud = V(vals, "hydraulics.consumers.steering.rudderAngle", S.rud); S.burn = V(vals, "performance.fuelBurn", S.burn);
+  S.tanks.wingPort = V(vals, "tanks.fuel.wingPort.level", S.tanks.wingPort * 100) / 100;
+  S.tanks.wingStarboard = V(vals, "tanks.fuel.wingStarboard.level", S.tanks.wingStarboard * 100) / 100;
+  S.tanks.day = V(vals, "tanks.fuel.day.level", S.tanks.day * 100) / 100;
+  S.tanks.fresh = V(vals, "tanks.freshWater.main.level", S.tanks.fresh * 100) / 100;
+  S.gen.forEach((g, i) => {
+    const b = "electrical.generators." + (i + 1);
+    g.on = V(vals, b + ".rpm", 0) > 300; g.load = g.on ? clamp(V(vals, b + ".apparentPower", 0) / 20, 0, 1) : 0;
+    g.vll = ["L1L2", "L2L3", "L3L1"].map(d => V(vals, b + ".acVoltsLineToLine." + d, null));
+    g.amps = ["L1", "L2", "L3"].map(d => V(vals, b + ".acAmpsPerLine." + d, null));
+    g.hz = V(vals, b + ".frequency", null); g.egt = [V(vals, b + ".egt.cyl1", null), V(vals, b + ".egt.cyl2", null)];
+  });
+  for (const k of ["mainPort", "mainStarboard", "generators"]) {
+    const b = "electrical.dc.startBanks." + k;
+    S.banks[k].v = V(vals, b + ".voltage", S.banks[k].v); S.banks[k].mid = V(vals, b + ".midpoint", S.banks[k].v / 2);
+    S.banks[k].soc = V(vals, b + ".soc", null);
+  }
+}
+function logEvent(ev) {
+  log(SEV[ev.severity] || "info", `<b>${esc(ev.code)}</b> ${esc(ev.message)}`, "ev" + ev.id);
+  if (ev.explanation) addWhy(ev.id, ev.explanation);
+}
+function addWhy(id, text) {
+  const li = [...logEl.children].find(x => x.dataset.ev == id); if (!li || li.querySelector(".why")) return;
+  const d = document.createElement("div"); d.className = "why"; d.textContent = text; li.appendChild(d);
+}
+async function api(path, opts) {
+  const r = await fetch(LIVE.base + path, opts);
+  if (!r.ok) { let m = r.statusText; try { m = (await r.json()).detail || m; } catch (e) {} throw new Error(m); }
+  return r.json();
+}
+async function refreshPipe() {
+  try {
+    const h = await api("/api/health");
+    $("#pp-rate").textContent = h.counts.readings_last_hour.toLocaleString(); $("#pp-live").textContent = h.counts.live_paths;
+    $("#pp-reg").textContent = h.counts.registry_paths; $("#pp-open").textContent = h.counts.open_alarms; $("#pp-q").textContent = h.counts.quarantined;
+    $("#pipe-db").textContent = (h.db.timescaledb ? "TimescaleDB" : "PostgreSQL") + (h.simulator ? " · simulator: " + h.simulator : h.signalk ? " · Signal K" : "");
+    $("#ask-mode").textContent = h.ai ? "Claude · reads the twin's database" : (h.ai_note || "AI off");
+  } catch (e) {}
+}
+async function refreshHistory() {
+  const paths = ["propulsion.port.rpm", "propulsion.starboard.rpm", "navigation.speedOverGround", "propulsion.port.egt.left", "propulsion.port.egt.right", "propulsion.starboard.egt.left", "propulsion.starboard.egt.right"];
+  try {
+    const h = await api("/api/history?hours=0.1667&bucket_s=2&paths=" + paths.join(","));
+    const pick = p => { const a = (h[p] && h[p].points || []).map(x => x.avg); return a.length ? Array(Math.max(0, HIST - a.length)).fill(a[0]).concat(a.slice(-HIST)) : null; };
+    const pr = pick(paths[0]), sr = pick(paths[1]), kn = pick(paths[2]);
+    if (pr) hist.p = pr; if (sr) hist.s = sr; if (kn) hist.kn = kn;
+    [3, 4, 5, 6].forEach((j, i) => { const a = pick(paths[j]); if (a) hist.e[i] = a; });
+  } catch (e) {}
+}
+function connectLive() {
+  const wsUrl = (LIVE.base || location.origin).replace(/^http/, "ws") + "/api/live/ws";
+  const ws = new WebSocket(wsUrl); LIVE.ws = ws;
+  ws.onmessage = m => {
+    const msg = JSON.parse(m.data);
+    if (msg.type === "snapshot") {
+      applySnapshot(msg.values || {});
+      if (msg.scenario && msg.scenario !== sc) { sc = msg.scenario; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.sc === sc ? "true" : "false")); }
+      if (msg.events) msg.events.slice().reverse().forEach(logEvent);
+    } else if (msg.type === "event") logEvent(msg.event);
+    else if (msg.type === "event.explained") addWhy(msg.id, msg.explanation);
+    else if (msg.type === "event.cleared") log("ok", `<b>${esc(msg.code)}</b> cleared on ${esc(msg.subject)}`);
+  };
+  ws.onclose = () => { $("#feed-t").textContent = "Twin API reconnecting…"; setTimeout(connectLive, 3000); };
+  ws.onopen = () => { $("#feed-t").textContent = "Live · twin API" + (apiParam ? " " + new URL(LIVE.base).host : ""); };
+}
+async function detectApi() {
+  const candidates = apiParam ? [apiParam.replace(/\/$/, "")] : (location.protocol.startsWith("http") ? [""] : []);
+  for (const base of candidates) {
+    try {
+      const r = await fetch(base + "/api/health", { signal: AbortSignal.timeout(2500) });
+      if (!r.ok) continue;
+      const health = await r.json();
+      if (typeof health.counts?.registry_paths !== "number" || !health.db) continue;
+      LIVE.on = true; LIVE.base = base; logEl.innerHTML = ""; seen.clear();
+      log("ok", "<b>Connected to the twin API.</b> Values, history and alarms now come from its database.");
+      $("#flow").classList.add("on"); connectLive(); refreshPipe(); refreshHistory();
+      setInterval(refreshPipe, 10000); setInterval(refreshHistory, 10000);
+      return;
+    } catch (e) {}
+  }
+  $("#ask-mode").textContent = "Needs the twin API"; $("#pipe-db").textContent = "offline demo";
+}
+$("#ask-f").addEventListener("submit", async e => {
+  e.preventDefault(); const q = $("#ask-q").value.trim(); if (!q) return;
+  const box = $("#answer");
+  const qd = document.createElement("div"); qd.className = "q"; qd.textContent = q; box.appendChild(qd);
+  const ad = document.createElement("div"); box.appendChild(ad);
+  if (!LIVE.on) { ad.textContent = "Ask the twin needs the backend. Run the API (backend/README.md) and open this page from it, or add ?api=https://your-api to the address."; return; }
+  ad.className = "thinking"; ad.textContent = "Querying the twin…"; $("#ask-b").disabled = true; $("#ask-q").value = "";
+  try {
+    const r = await api("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question: q, history: LIVE.history.slice(-8) }) });
+    ad.className = ""; ad.textContent = r.answer;
+    if (r.trace && r.trace.length) { const t = document.createElement("div"); t.className = "trace"; t.textContent = "looked up: " + r.trace.map(x => x.tool + "(" + Object.values(x.input).join(", ") + ")").join(" · "); box.appendChild(t); }
+    LIVE.history.push({ role: "user", content: q }, { role: "assistant", content: r.answer });
+  } catch (err) { ad.className = ""; ad.textContent = "Could not answer: " + err.message; }
+  $("#ask-b").disabled = false; box.scrollTop = box.scrollHeight;
+});
+document.querySelectorAll("#sugs button").forEach(b => b.addEventListener("click", () => { $("#ask-q").value = b.textContent; $("#ask-f").requestSubmit(); }));
+$("#rep-b").addEventListener("click", async () => {
+  const out = $("#report");
+  if (!LIVE.on) { out.textContent = "The watch report is written by the backend from the last 24 hours in its database."; return; }
+  $("#rep-b").disabled = true; out.textContent = "Writing the report…";
+  try { const r = await api("/api/reports/watch?hours=24", { method: "POST" }); out.textContent = r.body; } catch (err) { out.textContent = "Could not write the report: " + err.message; }
+  $("#rep-b").disabled = false;
+});
+
+/* ================= loop ================= */
+let acc = 0, lastT = performance.now(), tick = 0;
+function loop(now) {
+  const dt = Math.min(.1, (now - lastT) / 1000); lastT = now; acc += dt;
+  ["port", "stbd"].forEach(k => { disp[k] = lerp(disp[k], S.eng[k].rpm, 1 - Math.exp(-dt * 6)); gauges[k].set(disp[k]); });
+  TANKS.forEach((t, i) => { const E = tankEls[t.id]; E.disp = lerp(E.disp, S.tanks[t.id], .08); const amp = 1.5 + S.kn * .15; E.liq.setAttribute("d", wavePath(E.disp, now / 1000, i, amp)); E.liq2.setAttribute("d", wavePath(E.disp + .012, now / 1000 * 1.3, i + 2, amp * .8)); });
+  if (acc > .5) {
+    if (!LIVE.on) step(acc); acc = 0; tick++;
+    if (!LIVE.on && tick % 2 === 0) { hist.p.push(S.eng.port.rpm); hist.s.push(S.eng.stbd.rpm); hist.kn.push(S.kn); S.eng.port.egt.concat(S.eng.stbd.egt).forEach((v, i) => hist.e[i].push(v)); for (const k of ["p", "s", "kn"]) hist[k].shift(); hist.e.forEach(a => a.shift()); }
+    renderUI(); drawCharts();
+    $("#clock").textContent = new Date().toISOString().slice(11, 19) + " UTC";
+  }
+  requestAnimationFrame(loop);
+}
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  sc = b.dataset.sc; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  const msg = { anchor: "<b>At anchor.</b> Mains secured, genset 1 carrying house load, fuel polishing loop started.", cruise: "<b>Cruise.</b> Both mains to 1,650 rpm, owner-reported 9.6 kn at 14 gph combined.", full: "<b>Full ahead.</b> Mains to 2,350 rpm, genset 2 brought on line.", fault: "<b>Fault drill injected.</b> Stbd right-bank EGT rising and a weak battery in the shared genset start bank." }[sc];
+  if (LIVE.on) { api("/api/sim/scenario", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: sc }) }).catch(e => log("warn", "<b>Scenario</b> " + esc(e.message))); return; }
+  log("info", msg);
+}));
+step(.5); renderUI(); drawCharts(); initBg(); initThree(); detectApi();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

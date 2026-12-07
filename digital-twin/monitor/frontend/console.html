@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console · The Yacht Project</title>
+<style>
+/* No external fonts or scripts: the console has to work on a vessel with no internet.
+   Performance rules (Chrome allows 6 connections per host): one SSE stream, camera frames are polled one
+   request at a time per visible camera, refreshes are coalesced, and nothing re-renders if its data did not change. */
+:root{
+  --bg:#080c11;--bg2:#0d131a;--panel:#111922;--panel2:#16202b;--line:#1f2b38;--line2:#2a3a4c;
+  --ink:#e8eef5;--ink2:#b8c6d4;--mute:#7d91a6;
+  --ok:#34d399;--warn:#fbbf24;--bad:#f87171;--crit:#ef4444;--info:#60a5fa;--accent:#5eead4;
+  --r:12px;--r2:8px;--sb:220px;
+  font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+body.night{--bg:#070000;--bg2:#0d0202;--panel:#130404;--panel2:#1a0606;--line:#2e0c0c;--line2:#441313;
+  --ink:#ff9e8c;--ink2:#e07c6a;--mute:#a4554a;--ok:#8a4a3c;--warn:#e0805a;--bad:#ff3b2a;--crit:#ff3b2a;--info:#d8735e;--accent:#e0805a}
+body.night .cam canvas{filter:brightness(.55) sepia(1) hue-rotate(-30deg) saturate(2)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;display:grid;grid-template-columns:var(--sb) 1fr;grid-template-rows:auto auto auto 1fr}
+body>header,body>main,.ribbon,#banner{grid-column:2}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* sidebar */
+aside{grid-row:1/-1;background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:var(--ink);text-decoration:none}
+.brand svg{flex:none}.brand b{font-size:14px;letter-spacing:.01em}.brand small{display:block;color:var(--mute);font-size:11px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:9px 10px;border-radius:var(--r2);cursor:pointer;color:var(--ink2);text-align:left;transition:background .15s,color .15s}
+.nav button:hover{background:var(--panel)}
+.nav button[aria-selected=true]{background:var(--panel2);color:var(--ink);box-shadow:inset 2px 0 0 var(--accent)}
+.nav svg{width:16px;height:16px;flex:none;opacity:.85}
+.nav .count{margin-left:auto;font-size:11px;min-width:20px;text-align:center;padding:1px 6px;border-radius:999px;background:var(--bad);color:#1a0505;font-weight:700}
+.nav .count:empty{display:none}
+.side-foot{margin-top:auto;display:grid;gap:8px;padding:8px}
+.op{font-size:12px;color:var(--mute)}.op b{color:var(--ink2);font-weight:600}
+
+/* status bar */
+.status{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);position:sticky;top:0;z-index:5}
+.state{display:flex;align-items:center;gap:10px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent)}
+.state.alarm .dot{background:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 22%,transparent);animation:pulse 1.6s ease-in-out infinite}
+.state.warn .dot{background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 20%,transparent)}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--bad) 0%,transparent)}}
+.sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line2);color:var(--ink2);background:var(--panel)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.chip.ok i{background:var(--ok)}.chip.bad i{background:var(--bad)}.chip.warn i{background:var(--warn)}
+#clock{color:var(--mute);font-size:12px}
+
+main{padding:24px;min-width:0}
+section[hidden]{display:none}
+h1{font-size:20px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--mute);margin:0 0 20px;max-width:780px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card>h2{margin:0 0 12px;font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.muted{color:var(--mute)}
+.empty{color:var(--mute);padding:18px 4px;text-align:center}
+.stack{display:grid;gap:16px}
+
+/* watch */
+.watch{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.cams{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.cam{position:relative;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/9;cursor:zoom-in}
+.cam.alarm{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.cam canvas{width:100%;height:100%;object-fit:cover;display:block}
+.cam .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:10px;pointer-events:none;
+  background:linear-gradient(#000a,transparent 30%,transparent 70%,#000a)}
+.cam .row1,.cam .row2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cam .nm{font-weight:600;font-size:13px;text-shadow:0 1px 2px #000}
+.badge{font-size:11px;padding:2px 7px;border-radius:999px;background:#0009;border:1px solid #fff2;color:#e8eef5}
+.badge.live{color:var(--ok)}.badge.bad{color:#fff;background:var(--bad);border-color:transparent}.badge.real{color:var(--accent)}
+.cam .row2{justify-content:space-between;font-size:11px;color:#cbd5e1}
+.feed{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto}
+
+/* alerts */
+.alert{display:grid;grid-template-columns:4px 1fr auto;gap:12px;padding:12px;border-radius:var(--r2);background:var(--panel2);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;text-align:left;width:100%;transition:border-color .15s,transform .15s}
+.alert:hover{border-color:var(--line2)}
+.alert .bar{border-radius:4px;background:var(--mute)}
+.alert.critical .bar,.alert.high .bar{background:var(--bad)}.alert.medium .bar{background:var(--warn)}.alert.low .bar{background:var(--info)}
+.alert.resolved{opacity:.55}
+.alert .t{font-weight:600;color:var(--ink)}.alert .s{color:var(--mute);font-size:12px;margin-top:3px}
+.alert .when{color:var(--mute);font-size:12px;white-space:nowrap}
+.sev{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:1px;background:var(--line2);color:var(--ink2)}
+.sev.critical,.sev.high{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
+.sev.medium{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.sev.low{background:color-mix(in srgb,var(--info) 20%,transparent);color:var(--info)}
+.alert.new{animation:arrive .5s ease-out}
+@keyframes arrive{from{transform:translateY(-6px);opacity:0}}
+.filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.seg{background:var(--panel);border:1px solid var(--line);color:var(--ink2);padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg[aria-pressed=true]{background:var(--panel2);color:var(--ink);border-color:var(--line2)}
+
+/* telemetry */
+.tgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:6px}
+.tcard.alarm,.tcard.fault{border-color:color-mix(in srgb,var(--bad) 60%,var(--line))}.tcard.unusual{border-color:color-mix(in srgb,var(--warn) 60%,var(--line))}
+.tcard .h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.tcard .v{font-size:24px;font-weight:650;letter-spacing:-.01em}.tcard .v small{font-size:13px;color:var(--mute);font-weight:500;margin-left:4px}
+.tcard .x{font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
+.tcard svg{width:100%;height:36px;color:var(--info)}
+.tcard.alarm svg,.tcard.fault svg{color:var(--bad)}.tcard.unusual svg{color:var(--warn)}
+.st{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.st.ok{color:var(--ok)}.st.unusual{color:var(--warn)}.st.alarm,.st.fault{color:var(--bad)}
+
+/* governor */
+.gov{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.dec{font-size:13px;padding:10px 12px;border-radius:var(--r2);background:var(--bg2);margin:6px 0;border-left:3px solid var(--mute)}
+.dec.allow{border-left-color:var(--ok)}.dec.hold{border-left-color:var(--warn)}.dec.refuse{border-left-color:var(--bad)}
+.dec b{color:var(--ink)}.dec .r{color:var(--mute);font-size:12px;margin-top:2px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-bottom:14px}
+.flow span{padding:6px 10px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2)}
+.flow em{color:var(--mute);font-style:normal}
+
+/* controls */
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:8px 14px;border-radius:var(--r2);cursor:pointer;transition:filter .15s,background .15s}
+.btn:hover{filter:brightness(1.2)}
+.btn.p{background:var(--info);border-color:transparent;color:#03111f;font-weight:600}
+.btn.d{background:var(--bad);border-color:transparent;color:#1d0303;font-weight:600}
+.btn.sm{padding:5px 10px;font-size:12px}
+input,select{background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r2);padding:8px 10px}
+label.f{display:grid;gap:4px;font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;position:sticky;top:0;background:var(--panel)}
+tbody tr:hover{background:var(--panel2)}
+.scroll{max-height:62vh;overflow:auto}
+.scen{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.scen .card{display:flex;flex-direction:column;gap:8px}.scen .card b{text-transform:capitalize}.scen .card p{margin:0;flex:1;font-size:13px}
+.tag{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--ink2)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:13px}.kv dt{color:var(--mute)}.kv dd{margin:0}
+pre{white-space:pre-wrap;font-size:12px;color:var(--ink2);margin:0}
+
+/* drawer + dialogs */
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line2);padding:0}
+dialog::backdrop{background:#000b}
+dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(620px,100vw);border-radius:0;border-width:0 0 0 1px}
+dialog.drawer[open]{animation:slide .22s ease-out}
+@keyframes slide{from{transform:translateX(24px);opacity:0}}
+.dhead{display:flex;align-items:start;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.dhead h2{margin:0;font-size:17px}.dbody{padding:20px 22px;display:grid;gap:16px}
+.dbody h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.dbody img,.dbody video{width:100%;border-radius:var(--r2);display:block;background:#000}
+.x{margin-left:auto;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;line-height:1}
+dialog.modal{border-radius:var(--r);width:min(380px,92vw);padding:22px}
+dialog.cam-big{border-radius:var(--r);width:min(1100px,96vw);padding:0;background:#000}
+dialog.cam-big canvas{width:100%;display:block}
+#banner{display:none;grid-column:2;background:var(--bad);color:#1d0303;padding:8px 24px;font-weight:600}
+#toast{position:fixed;right:20px;bottom:20px;display:grid;gap:8px;z-index:20}
+#toast div{background:var(--panel2);border:1px solid var(--line2);padding:10px 14px;border-radius:var(--r2);max-width:380px;box-shadow:0 8px 24px #0008;animation:arrive .25s ease-out}
+#toast div.bad{border-color:var(--bad)}
+
+/* situation card: what the person on watch must do now (ISA-18.2: one clear action per alarm) */
+.ribbon{grid-column:2;background:repeating-linear-gradient(135deg,#1b2430 0 12px,#18202a 12px 24px);color:var(--ink2);font-size:12px;padding:5px 24px;border-bottom:1px solid var(--line)}
+.sit{border-radius:var(--r);padding:16px;margin-bottom:16px;border:1px solid var(--line);background:var(--panel)}
+.sit.alarm{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.sit.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel))}
+.sit .lvl{font-size:12px;font-weight:800;letter-spacing:.12em}.sit.alarm .lvl{color:var(--bad)}.sit.warn .lvl{color:var(--warn)}.sit.clear .lvl{color:var(--ok)}
+.sit h3{margin:4px 0 10px;font-size:18px;line-height:1.3}
+.sit .do{font-size:15px;color:var(--ink);margin:0 0 10px;padding:10px 12px;border-radius:var(--r2);background:var(--bg2)}
+.sit .do b{display:block;font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.sit .meta{font-size:12px;color:var(--mute);margin-bottom:12px}
+.sit .row .btn{min-height:44px}
+.state.alarm #statetxt{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+.cam .stale{position:absolute;inset:auto 10px 34px auto;font-size:11px;padding:2px 7px;border-radius:999px;background:var(--warn);color:#1a1200;font-weight:700}
+.eng-only{display:none!important}body.eng .eng-only{display:revert!important}
+.permit{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 10px;border-radius:var(--r2);background:var(--bg2);margin-bottom:6px}
+@media (max-width:1100px){.watch{grid-template-columns:1fr}.feed{position:static;max-height:none}}
+@media (max-width:760px){body{grid-template-columns:1fr}aside{position:static;height:auto;grid-row:auto;flex-direction:row;overflow-x:auto;padding:8px}
+  .brand small,.side-foot{display:none}.nav{flex-direction:row}.nav button span.l{display:none}main{padding:16px}body>header,body>main,#banner,#modelwarn,.ribbon{grid-column:1}.btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<aside>
+  <a class="brand" href="/" title="Back to the landing page">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--panel2)"/><path d="M6 20h20l-3 5H9z" fill="var(--accent)"/><path d="M15 6v13h-8z" fill="var(--ink2)"/><path d="M17 9v10h6z" fill="var(--mute)"/></svg>
+    <span><b>The Yacht Project</b><small>Engine-room console</small></span>
+  </a>
+  <nav class="nav" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="watch" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="l">Now</span><span class="count" id="n-watch"></span></button>
+    <button role="tab" data-tab="alarms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg><span class="l">Alarms</span></button>
+    <button role="tab" data-tab="telemetry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span class="l">Engine</span><span class="count" id="n-tele"></span></button>
+    <button role="tab" data-tab="governor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="l">Actions</span><span class="count" id="n-gov"></span></button>
+    <button role="tab" data-tab="footage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg><span class="l">Footage</span></button>
+    <button role="tab" data-tab="demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l14 8-14 8z"/></svg><span class="l">Demo</span></button>
+    <button role="tab" data-tab="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="l">System</span></button>
+  </nav>
+  <div class="side-foot">
+    <div class="op" id="opbox">Not signed in</div>
+    <div class="row"><button class="btn sm" id="night" title="Red night mode keeps your eyes dark-adapted" aria-pressed="false">Night</button><button class="btn sm" id="mode" aria-pressed="false" title="Engineer view shows detector scores, frame rates and technical records">Engineer view</button><button class="btn sm" id="signout" hidden>Sign out</button></div>
+  </div>
+</aside>
+
+<header class="status">
+  <div class="state" id="state"><span class="dot"></span><span id="statetxt">All clear</span></div>
+  <span class="sp"></span>
+  <button class="btn sm" id="sound" aria-pressed="false" title="Alarm sound. Browsers need one click before a page may play sound.">🔇 Turn sound on</button>
+  <button class="btn sm p" id="signin">On watch: sign in</button>
+  <span class="chip" id="c-tele"><i></i><span>Telemetry</span></span>
+  <span class="chip" id="c-cams"><i></i><span>Cameras</span></span>
+  <span class="chip" id="c-link"><i></i><span>Link</span></span>
+  <span id="clock" class="num"></span>
+</header>
+<div class="ribbon">DEMO VESSEL · engine model and actuators are simulated · camera feeds are real recorded CCTV or a synthetic scene, labelled on each tile</div>
+<div id="modelwarn" role="alert" hidden style="grid-column:2;background:var(--warn);color:#1a1200;padding:8px 24px;font-weight:600">The trained fire and smoke model is not loaded. Cameras are using simple colour rules only: expect more false alarms and missed smoke. Check System.</div>
+<div id="banner" role="alert">Connection to the monitoring system lost. Alerts are still raised and saved on board; this page catches up when it reconnects.</div>
+
+<main>
+  <section id="watch" aria-label="Watch">
+    <div class="watch">
+      <div><div class="cams" id="cams"></div></div>
+      <div class="feed">
+        <div class="sit clear" id="sit" aria-live="assertive"></div>
+        <div class="card" style="margin-bottom:16px"><h2>Other active alarms <span class="tag num" id="activeN">0</span></h2><div id="active"></div></div>
+        <div class="card"><h2>Hot-work permits</h2>
+          <p class="muted" style="margin:0 0 8px;font-size:12px">While a permit is open, a flame next to a person in that space is treated as welding, not fire. Smoke and leaks still alarm.</p>
+          <div id="permits"></div>
+          <div class="row" style="margin-top:8px"><select id="pspace" aria-label="Space"></select><select id="pmin" aria-label="Duration"><option value="30">30 min</option><option value="60" selected>1 h</option><option value="120">2 h</option><option value="240">4 h</option></select><button class="btn sm" id="pstart">Open permit</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="alarms" hidden aria-label="Alarms">
+    <h1>Alarm log</h1><p class="lede">Every alert is saved on board before it is shown. Open one for its explanation, evidence and the governor's decisions.</p>
+    <div class="filters" id="afilt">
+      <button class="seg" aria-pressed="true" data-f="">All</button><button class="seg" aria-pressed="false" data-f="active">Active</button>
+      <button class="seg" aria-pressed="false" data-f="camera">Cameras</button><button class="seg" aria-pressed="false" data-f="telemetry">Telemetry</button>
+      <button class="seg" aria-pressed="false" data-f="resolved">Resolved</button>
+    </div>
+    <div id="all"></div>
+  </section>
+
+  <section id="telemetry" hidden aria-label="Telemetry">
+    <h1>Engine room readings</h1><p class="lede">Simulated engine model. "Expected" is what the detector predicts for the current engine load; the state comes from the z-score, CUSUM and joint detectors.</p>
+    <div class="tgrid" id="tgrid"></div>
+  </section>
+
+  <section id="governor" hidden aria-label="Governor">
+    <h1>Actions</h1><p class="lede">Before the system closes a fuel valve or starts suppression it checks that enough independent sensors agree, recently. Some actions always need a person to approve. Every decision is signed and kept.</p>
+    <div class="flow"><span>Signed statements</span><em>→</em><span>Witness rules</span><em>→</em><span>Authority level</span><em>→</em><span>Signed decision</span><em>→</em><span>Simulated actuator</span></div>
+    <div class="gov">
+      <div class="card"><h2>Awaiting approval</h2><div id="pending"></div></div>
+      <div class="card"><h2>Ask for an action</h2>
+        <div class="row"><label class="f">Action <select id="pa"></select></label>
+          <label class="f">Hazard <select id="ph"><option>smoke</option><option>fire</option><option>leak</option><option>overheating</option><option>abnormal_motion</option><option>low_oil_pressure</option></select></label>
+          <button class="btn p" id="propose" style="align-self:end">Ask the governor</button></div></div>
+      <div class="card"><h2>Recent decisions</h2><div id="decs"></div></div>
+      <div class="card"><h2>Simulated actuator log</h2><div id="actlog"></div></div>
+    </div>
+  </section>
+
+  <section id="footage" hidden aria-label="Footage">
+    <h1>Recorded footage</h1><p class="lede">Fixed security-camera recordings (NTSB marine dockets: an engine-room fire aboard the President Eisenhower and a yacht fire at Sunny Isles marina) plus research sets. Untick "Fixed CCTV only" to see handheld and research clips. A clip played on a camera goes through the same detectors, alarm logic and action checks as a live feed.</p>
+    <div class="card">
+      <div class="row" style="margin-bottom:12px"><label class="f">Play on <select id="fcam"></select></label>
+        <label class="f">Label <select id="flab"><option value="">all</option><option>engine_room</option><option>shipboard_fire</option><option>fire</option><option>smoke</option><option>negative</option><option>shipboard_other</option></select></label>
+        <label class="f">Search <input id="fq" placeholder="title or source" size="22"></label>
+        <label class="f" style="flex-direction:row;display:flex;gap:6px;align-items:center;align-self:end"><input type="checkbox" id="fcctv" checked> Fixed CCTV only</label>
+        <span class="sp"></span><button class="btn" style="align-self:end" id="fsyn">Back to synthetic scene</button></div>
+      <div class="scroll"><table><thead><tr><th>Clip</th><th>Label</th><th>Source</th><th></th></tr></thead><tbody id="ft"></tbody></table></div>
+      <p class="muted" id="fn" style="margin:10px 0 0"></p>
+    </div>
+  </section>
+
+  <section id="demo" hidden aria-label="Scenarios">
+    <h1>Scenarios</h1><p class="lede">Each scenario drives the cameras and the engine model. Nothing on board is switched; actuators are simulated.</p>
+    <div class="scen" id="scen"></div>
+  </section>
+
+  <section id="system" hidden aria-label="System">
+    <h1>System</h1><p class="lede">Services, models and the bus, as reported by the runtime.</p>
+    <div class="card"><pre id="sys"></pre></div>
+  </section>
+</main>
+
+<dialog id="dlg" class="drawer" aria-labelledby="dtitle"><div id="dcontent"></div></dialog>
+<dialog id="login" class="modal" aria-labelledby="ltitle">
+  <form method="dialog" id="lform" class="stack" style="gap:12px">
+    <h2 id="ltitle" style="margin:0;font-size:16px">Operator sign-in</h2>
+    <p class="muted" style="margin:0;font-size:13px">Acknowledging, approving and closing alarms are recorded against your name. Demo crew: captain, engineer, second.</p>
+    <label class="f">Operator <input id="lop" autocomplete="username" required></label>
+    <label class="f">PIN <input id="lpin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+    <div class="row" style="justify-content:flex-end"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancel</button><button class="btn p" value="ok">Sign in</button></div>
+  </form>
+</dialog>
+<dialog id="big" class="cam-big"><canvas id="bigimg" role="img"></canvas></dialog>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const api = (p, o) => fetch('/api' + p, o).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.detail || r.status); return j; });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const time = ts => ts ? new Date(ts * 1000).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', second: '2-digit'}) : '';
+const ago = ts => { const s = Math.max(0, Date.now() / 1000 - ts); return s < 60 ? `${s | 0}s ago` : s < 3600 ? `${s / 60 | 0} min ago` : time(ts); };
+const visible = id => !document.getElementById(id).hidden && !document.hidden;
+/* write only when the markup changed: no layout or image reload for identical data */
+const put = (el, html) => { if (el._h !== html) { el._h = html; el.innerHTML = html; } };
+
+let tok = JSON.parse(sessionStorage.getItem('tok') || 'null');   /* {token, operator}; the PIN is never kept */
+/* toasts with a key replace each other (escalations), and at most 4 show at once */
+function toast(msg, cls = '', key = '') {
+  let d = key && $(`#toast [data-k="${key}"]`);
+  if (!d) { d = document.createElement('div'); if (key) d.dataset.k = key; $('#toast').append(d); }
+  d.className = cls; d.textContent = msg; clearTimeout(d._t); d._t = setTimeout(() => d.remove(), 6000);
+  const all = $$('#toast div'); all.slice(0, Math.max(0, all.length - 4)).forEach(x => x.remove());
+}
+function showOp() { $('#opbox').innerHTML = tok ? `On watch: <b>${esc(tok.operator)}</b>` : 'Nobody signed in'; $('#signout').hidden = !tok;
+  $('#signin').textContent = tok ? `On watch: ${tok.operator}` : 'On watch: sign in'; $('#signin').classList.toggle('p', !tok); }
+function signIn() {
+  return new Promise((ok, no) => { const d = $('#login'); $('#lop').value = ''; $('#lpin').value = ''; d.showModal();
+    d.onclose = () => d.returnValue === 'ok' ? ok({operator: $('#lop').value.trim(), pin: $('#lpin').value}) : no(new Error('Sign-in cancelled')); });
+}
+async function login() {
+  const c = await signIn();
+  try { const r = await api('/session', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(c)});
+    tok = {token: r.token, operator: r.operator}; sessionStorage.setItem('tok', JSON.stringify(tok)); showOp(); return tok; }
+  catch (e) { toast(e.message, 'bad'); throw e; }
+}
+async function send(method, path, body = {}) {
+  if (!tok) await login();
+  try { return await api(path, {method, headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + tok.token}, body: JSON.stringify({...body, token: tok.token})}); }
+  catch (e) { if (/session|PIN|operator|401/i.test(e.message)) { tok = null; sessionStorage.removeItem('tok'); showOp(); toast('Please sign in again.', 'bad'); } else toast(e.message, 'bad'); throw e; }
+}
+const post = (path, body) => send('POST', path, body);
+$('#signin').onclick = () => tok ? null : login().catch(() => {});
+$('#signout').onclick = () => { if (tok) fetch('/api/session', {method: 'DELETE', headers: {Authorization: 'Bearer ' + tok.token}}).catch(() => {}); tok = null; sessionStorage.removeItem('tok'); showOp(); };
+showOp();
+
+/* night mode, remembered */
+function setNight(on) { document.body.classList.toggle('night', on); $('#night').setAttribute('aria-pressed', on); localStorage.setItem('night', on ? '1' : ''); }
+$('#night').onclick = () => setNight(!document.body.classList.contains('night'));
+setNight(!!localStorage.getItem('night'));
+function setEng(on) { document.body.classList.toggle('eng', on); $('#mode').setAttribute('aria-pressed', on); $('#mode').textContent = on ? 'Owner view' : 'Engineer view'; localStorage.setItem('eng', on ? '1' : ''); }
+$('#mode').onclick = () => setEng(!document.body.classList.contains('eng'));
+setEng(!!localStorage.getItem('eng'));
+
+/* ---------- alarm sound (WebAudio, no files) ----------
+   Unacknowledged ALARM: two-tone pulse every second, louder after 2 min. WARNING: one chime a minute.
+   Silence mutes for 2 minutes without acknowledging; acknowledging stops it for that alarm. */
+let ac = null, soundOn = localStorage.getItem('sound') === '1', silencedUntil = 0, lastChime = 0, soundTimer = null, alarmLevel = null;
+function beep(f, ms, vol) { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f;
+  g.gain.setValueAtTime(vol, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + ms / 1000); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + ms / 1000); }
+function setSound(on) { soundOn = on; localStorage.setItem('sound', on ? '1' : ''); if (on && !ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac && on) ac.resume();
+  $('#sound').textContent = on ? '🔔 Sound on' : '🔇 Turn sound on'; $('#sound').setAttribute('aria-pressed', on); }
+$('#sound').onclick = () => setSound(!soundOn);
+if (soundOn) { $('#sound').textContent = '🔔 Click to re-arm sound'; soundOn = false; }   /* browsers need a click after reload */
+function soundTick() {
+  if (!soundOn || !alarmLevel || Date.now() < silencedUntil) return;
+  if (alarmLevel.kind === 'alarm' && !alarmLevel.acked) { const loud = alarmLevel.age > 120 ? 0.35 : 0.15; beep(880, 180, loud); setTimeout(() => beep(660, 180, loud), 220);
+    if (navigator.vibrate) navigator.vibrate(200); }
+  else if (alarmLevel.kind === 'warn' && Date.now() - lastChime > 60000) { lastChime = Date.now(); beep(523, 300, 0.1); }
+}
+setInterval(soundTick, 1000);
+function silence() { silencedUntil = Date.now() + 120000; toast('Sound silenced for 2 minutes. The alarm is still active.'); }
+function notify(title, body) { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(title, {body}); }
+$('#sound').addEventListener('click', () => { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); });
+
+/* tabs, with the section in the URL hash */
+function go(tab) {
+  if (!document.getElementById(tab)) tab = 'watch';
+  $$('.nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  $$('main > section').forEach(s => s.hidden = s.id !== tab);
+  history.replaceState(null, '', '#' + tab); schedule(0); pumpCams();
+}
+$$('.nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tabs = $$('.nav button'), i = +e.key - 1; if (i >= 0 && i < tabs.length) tabs[i].click();
+  if (e.key === 's' || e.key === 'S') silence();
+  if ((e.key === 'a' || e.key === 'A') && $('#sit .btn.p')) $('#sit .btn.p').click();
+});
+
+/* ---------- cameras: polled stills, not MJPEG ----------
+   Three MJPEG streams plus SSE hold 4 of Chrome's 6 connections to the host forever and every API call queues
+   behind them. Here each visible camera fetches one JPEG at a time (about 4 per second) and stops when it is
+   off screen, the tab is hidden, or another section is open. */
+const CAM_FPS = 4, cams = new Map();
+function camLoop(id) {
+  const c = cams.get(id); if (!c || c.busy) return;
+  if (!visible('watch') && !c.big) return;
+  c.busy = true; const t0 = performance.now();
+  fetch(`/api/cameras/${id}/frame.jpg?t=${Date.now()}`, {cache: 'no-store'}).then(r => r.ok ? r.blob() : null).then(b => {
+    if (!b) return null; c.last = Date.now(); return createImageBitmap(b).then(bmp => {   /* decoded off the main thread, no URL lifetimes */
+      for (const cv of c.big ? [c.img, $('#bigimg')] : [c.img]) { if (cv.width !== bmp.width) { cv.width = bmp.width; cv.height = bmp.height; } cv.getContext('2d').drawImage(bmp, 0, 0); }
+      bmp.close(); });
+  }).catch(() => {}).finally(() => { c.busy = false; setTimeout(() => camLoop(id), Math.max(0, 1000 / CAM_FPS - (performance.now() - t0))); });
+}
+function pumpCams() { for (const id of cams.keys()) camLoop(id); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { pumpCams(); schedule(0); } });
+function drawCams(list, active) {
+  const box = $('#cams'), hot = new Set(active.filter(a => a.camera).map(a => a.camera));
+  for (const c of list) {
+    let k = cams.get(c.camera);
+    if (!k) {
+      const el = document.createElement('div'); el.className = 'cam'; el.tabIndex = 0; el.setAttribute('role', 'button');
+      el.innerHTML = `<canvas role="img" aria-label="${esc(c.name)}"></canvas><div class="ov"><div class="row1"><span class="nm"></span><span class="sp"></span><span class="b1"></span></div><div class="row2"></div></div>`;
+      box.append(el); k = {el, img: el.querySelector('canvas'), busy: false, big: false}; cams.set(c.camera, k);
+      const open = () => { k.big = true; $('#bigimg').setAttribute('aria-label', c.name); $('#big').showModal(); $('#big').onclose = () => { k.big = false; }; };
+      el.onclick = open; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+      camLoop(c.camera);
+    }
+    const alarm = c.state !== 'ok' || hot.has(c.camera);
+    k.el.classList.toggle('alarm', alarm);
+    put(k.el.querySelector('.nm'), esc(c.name));
+    put(k.el.querySelector('.b1'), `${hot.has(c.camera) ? '<span class="badge bad">ALERT</span> ' : ''}<span class="badge ${c.footage ? 'real' : ''}">${c.footage ? 'recorded CCTV' : c.kind === 'thermal' ? 'thermal · synthetic' : 'synthetic'}</span> <span class="badge ${c.state === 'ok' ? 'live' : 'bad'}">${c.state === 'ok' ? '● live' : esc(c.state)}</span>`);
+    put(k.el.querySelector('.row2'), `<span class="num eng-only">${c.fps_processed} fps · ${c.inference_ms} ms</span><span>${c.person_present ? 'person in view' : ''}</span>`);
+    const age = k.last ? (Date.now() - k.last) / 1000 : 0;
+    let st = k.el.querySelector('.stale'); if (!st) { st = document.createElement('span'); st.className = 'stale'; k.el.append(st); }
+    st.hidden = age < 3; st.textContent = age > 30 ? 'PICTURE LOST' : `picture ${age | 0}s old`;
+  }
+  const bad = list.filter(c => c.state !== 'ok').length;
+  $('#c-cams').className = 'chip ' + (bad ? 'bad' : 'ok'); $('#c-cams span').textContent = bad ? `${bad} camera fault` : `${list.length} cameras`;
+}
+
+/* ---------- alerts ---------- */
+const seen = new Set(); let first = true;
+function alertHTML(a) {
+  const fresh = !first && !seen.has(a.id); seen.add(a.id);
+  return `<button class="alert ${a.severity} ${a.status}${fresh ? ' new' : ''}" onclick="openAlert('${esc(a.id)}')"><span class="bar"></span>
+    <span><div class="t"><span class="sev ${a.severity}">${LEVEL[a.severity] || esc(a.severity)}</span>${esc(a.title)}</div>
+    <div class="s">${esc(a.origin)} · ${esc(a.camera || a.sensor_id || a.space || '')}${a.status !== 'active' ? ' · ' + esc(a.status) : ''}${a.recurrences ? ` · ×${a.recurrences + 1}` : ''} · <span class="eng-only">confidence ${(+a.peak_confidence).toFixed(2)}</span></div></span>
+    <span class="when num" title="${time(a.start_ts)}">${ago(a.start_ts)}</span></button>`;
+}
+let alertFilter = '';
+$$('#afilt .seg').forEach(b => b.onclick = () => { $$('#afilt .seg').forEach(x => x.setAttribute('aria-pressed', x === b)); alertFilter = b.dataset.f; schedule(0); });
+const passes = a => !alertFilter || (alertFilter === 'active' ? a.status !== 'resolved' : alertFilter === 'resolved' ? a.status === 'resolved' : a.origin === alertFilter);
+const rank = {critical: 0, high: 1, medium: 2, low: 3};
+const LEVEL = {critical: 'ALARM', high: 'ALARM', medium: 'WARNING', low: 'CAUTION'};
+const where = a => (a.space || '').replace(/_/g, ' ');
+
+async function openAlert(id) {
+  const a = await api('/alerts/' + id), ev = a.evidence || {};
+  const decs = (a.actions || []).map(x => `<div class="dec ${['allowed', 'executed'].includes(x.state) ? 'allow' : x.state === 'refused' ? 'refuse' : 'hold'}"><b>${esc(x.action)}</b> · ${esc(x.state)}<div class="r">${esc(x.reason || '')}</div></div>`).join('');
+  $('#dcontent').innerHTML = `<div class="dhead"><div><div><span class="sev ${a.severity}">${esc(a.severity)}</span><span class="tag">${esc(a.status)}</span></div>
+      <h2 id="dtitle" style="margin-top:8px">${esc(a.title)}</h2><div class="muted" style="font-size:12px;margin-top:4px">${time(a.start_ts)} · ${esc(a.origin)} · ${esc(a.camera || a.sensor_id || '')}</div></div>
+      <button class="x" aria-label="Close" onclick="dlg.close()">×</button></div>
+    <div class="dbody">
+      ${a.status !== 'resolved' ? `<div class="row">${a.status === 'active' ? `<button class="btn p" onclick="act('${esc(id)}','ack')">Acknowledge</button>` : ''}
+        <button class="btn" onclick="silence()">Silence 2 min</button><button class="btn" onclick="act('${esc(id)}','resolve','confirmed')">Close · it was real</button><button class="btn" onclick="act('${esc(id)}','resolve','false_alarm')">Close · false alarm</button></div>` : ''}
+      ${(a.recommended_actions || []).length ? `<div class="sit ${rank[a.severity] <= 1 ? 'alarm' : 'warn'}" style="margin:0"><p class="do" style="margin:0"><b>Do this now</b>${esc(a.recommended_actions[0])}</p></div>` : ''}
+      <div><h3>What happened <span class="tag">${a.explanation_source === 'template' ? 'standard text' : 'AI suggestion · may be wrong'}</span></h3><p style="margin:0">${esc(a.explanation)}</p>
+        ${a.citations?.length ? `<p class="muted" style="font-size:12px">Sources: ${a.citations.map(c => esc(c.title || c.id)).join('; ')}</p>` : ''}</div>
+      ${(a.recommended_actions || []).length ? `<div><h3>Recommended</h3><ol style="margin:0;padding-left:18px">${a.recommended_actions.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
+      ${ev.clip ? `<div><h3>Evidence clip</h3><video src="/api/evidence/${esc(ev.clip.file)}" controls preload="metadata"></video></div>` : ''}
+      ${ev.snapshot ? `<div><h3>Snapshot</h3><img src="/api/evidence/${esc(ev.snapshot.file)}" alt="Snapshot at the alert"><p class="muted num" style="font-size:12px">SHA-256 ${esc(ev.snapshot.sha256.slice(0, 24))}…</p></div>` : ''}
+      <div><h3>Governor decisions</h3>${decs || '<p class="muted" style="margin:0">No actions yet.</p>'}</div>
+      <p class="muted eng-only" style="font-size:12px;margin:0">Technical record: ${a.provenance?.nodes?.length || 0} linked records (signed statements, samples, decisions).</p>
+    </div>`;
+  if (!dlg.open) dlg.showModal();
+}
+async function act(id, verb, disposition) { await post(`/alerts/${id}/${verb}`, {disposition}); dlg.close(); schedule(0); }
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+$('#big').addEventListener('click', () => $('#big').close());
+
+function drawSit(top, active) {
+  const el = $('#sit');
+  if (!top) { el.className = 'sit clear'; put(el, `<div class="lvl">ALL CLEAR</div><h3>Nothing needs you right now.</h3><div class="meta">Cameras and engine readings are being watched. You will hear an alarm if sound is on.</div>`); return; }
+  const kind = rank[top.severity] <= 1 ? 'alarm' : 'warn', acked = top.status === 'acknowledged';
+  el.className = 'sit ' + kind;
+  put(el, `<div class="lvl">${LEVEL[top.severity]}${acked ? ' · ACKNOWLEDGED' : ''}</div><h3>${esc(top.title)}</h3>
+    <p class="do"><b>Do this now</b>${esc((top.recommended_actions || [])[0] || 'Check the space on camera and go and look if it is safe.')}</p>
+    <div class="meta">${esc(where(top))} · started ${ago(top.start_ts)} · seen by ${esc(top.camera ? 'camera ' + top.camera : 'sensor ' + (top.sensor_id || ''))}${top.recurrences ? ` · repeated ×${top.recurrences + 1}` : ''}</div>
+    <div class="row">${acked ? '' : `<button class="btn p" onclick="act('${esc(top.id)}','ack')">Acknowledge</button>`}<button class="btn" onclick="silence()">Silence 2 min</button><button class="btn" onclick="openAlert('${esc(top.id)}')">Details &amp; evidence</button></div>`);
+}
+let permitsAt = 0;
+async function drawPermits(force) {
+  if (!force && Date.now() - permitsAt < 5000) return; permitsAt = Date.now();
+  const ps = await api('/hot-work').catch(() => []);
+  put($('#permits'), ps.length ? ps.map(p => `<div class="permit"><span>🔥 <b>${esc(p.space.replace(/_/g, ' '))}</b> until ${time(p.until)} · by ${esc(p.by)}</span><span class="sp"></span><button class="btn sm" data-end="${esc(p.space)}">End</button></div>`).join('') : '<div class="muted" style="font-size:13px">No permits open.</div>');
+}
+$('#permits').onclick = async e => { const b = e.target.closest('[data-end]'); if (!b) return; await send('DELETE', '/hot-work/' + b.dataset.end); drawPermits(true); };
+$('#pstart').onclick = async () => { await post('/hot-work', {space: $('#pspace').value, minutes: +$('#pmin').value}); toast('Hot-work permit opened.'); drawPermits(true); };
+api('/vessel').then(v => { const sp = v.spaces || []; $('#pspace').innerHTML = (Array.isArray(sp) ? sp : Object.values(sp)).map(x => `<option value="${esc(x.id)}">${esc(x.name || x.id)}</option>`).join(''); }).catch(() => {});
+
+/* ---------- telemetry ---------- */
+function spark(points, lo2, hi2) {
+  if (points.length < 2) return '<svg></svg>';
+  const v = points.map(p => p[1]); let lo = Math.min(...v), hi = Math.max(...v);
+  if (lo2 != null) lo = Math.min(lo, lo2); if (hi2 != null) hi = Math.max(hi, hi2); const span = hi - lo || 1;
+  const d = v.map((y, i) => `${(i / (v.length - 1) * 200).toFixed(1)},${(34 - (y - lo) / span * 32).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" points="${d}"/></svg>`;
+}
+let lastSeries = 0, seriesCache = {};
+async function drawTelemetry(tele) {
+  if (Date.now() - lastSeries > 5000) {   /* series change slowly: fetch them at most every 5 s */
+    lastSeries = Date.now();
+    const rows = await Promise.all(tele.sensors.map(s => api(`/telemetry/${s.id}/series?seconds=600`).then(r => [s.id, r.points]).catch(() => [s.id, []])));
+    seriesCache = Object.fromEntries(rows);
+  }
+  put($('#tgrid'), tele.sensors.map(s => {
+    const st = s.state || 'ok', trend = s.eta_s ? `limit in ${Math.max(1, Math.round(s.eta_s / 60))} min` : s.slope_per_min ? `${s.slope_per_min > 0 ? '+' : ''}${s.slope_per_min}/min` : 'steady';
+    return `<div class="tcard ${esc(st)}"><div class="h"><span>${esc(s.name)}</span><span class="st ${esc(st)}">${esc(st)}</span></div>
+      <div class="v num">${s.value ?? '–'}<small>${esc(s.unit || '')}</small></div>${spark(seriesCache[s.id] || [])}
+      <div class="x num"><span>normal ≈ ${s.expected ?? '–'}${esc(s.unit || '')}</span><span class="eng-only">${s.z != null ? 'z ' + s.z : ''}</span><span>${st === 'ok' ? '' : esc(trend)}</span></div></div>`;
+  }).join(''));
+}
+
+/* ---------- governor ---------- */
+async function drawGovernor() {
+  const g = await api('/governor/actions');
+  if (!$('#pa').options.length) $('#pa').innerHTML = Object.entries(g.catalogue).map(([k, v]) => `<option value="${esc(k)}">${esc(v.label)} (${esc(v.impact)})</option>`).join('');
+  put($('#pending'), g.pending.length ? g.pending.map(p => `<div class="dec hold"><b>${esc(p.action)}</b> for ${esc(p.hazard)}<div class="r">${esc(p.reason)}</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm p" onclick="approve('${esc(p.id)}','approve')">Approve</button><button class="btn sm" onclick="approve('${esc(p.id)}','confirm')">Confirm</button><button class="btn sm d" onclick="approve('${esc(p.id)}','reject')">Reject</button></div></div>`).join('') : '<div class="empty">Nothing awaiting approval.</div>');
+  put($('#decs'), g.recent.slice(0, 15).map(x => `<div class="dec ${x.state === 'refused' ? 'refuse' : x.state === 'pending_approval' ? 'hold' : 'allow'}"><b>${esc(x.action)}</b> · ${esc(x.state)} <span class="muted">by ${esc(x.proposer)}</span><div class="r">${esc(x.reason || '')}</div></div>`).join('') || '<div class="empty">No decisions yet.</div>');
+  put($('#actlog'), g.actuators.map(x => `<div class="dec allow"><span class="num muted">${time(x.ts)}</span> · ${esc(x.command?.label || x.action)} · ${esc(x.space)}</div>`).join('') || '<div class="empty">No commands.</div>');
+  $('#n-gov').textContent = g.pending.length || '';
+}
+async function approve(id, kind) { const d = await post(`/governor/actions/${id}/${kind}`); toast(`${d.outcome}: ${d.reason}`); schedule(0); }
+$('#propose').onclick = async () => { const d = await post('/governor/actions', {action: $('#pa').value, hazard: $('#ph').value, space: 'engine_room'}); toast(`${d.outcome}: ${d.reason}`, d.outcome === 'refused' ? 'bad' : ''); schedule(0); };
+
+/* ---------- refresh: one in flight, coalesced ---------- */
+let timer = null, running = false, again = false;
+function schedule(ms = 400) { clearTimeout(timer); timer = setTimeout(refresh, ms); }
+async function refresh() {
+  if (running) { again = true; return; }
+  if (document.hidden) { schedule(3000); return; }
+  running = true;
+  try {
+    const [al, cl, tele] = await Promise.all([api('/alerts?limit=80'), api('/cameras'), api('/telemetry')]);
+    setLink(true); checkModels();
+    const active = al.filter(a => a.status !== 'resolved').sort((x, y) => (rank[x.severity] ?? 9) - (rank[y.severity] ?? 9) || y.start_ts - x.start_ts);
+    const top = active[0];
+    $('#state').className = 'state ' + (!top ? '' : rank[top.severity] <= 1 ? 'alarm' : 'warn');
+    $('#statetxt').textContent = !top ? 'ALL CLEAR' : `${LEVEL[top.severity]} · ${top.title}${active.length > 1 ? ` (+${active.length - 1} more)` : ''}`;
+    document.title = (active.length ? `(${active.length}) ` : '') + 'Console · The Yacht Project';
+    $('#n-watch').textContent = active.length || '';
+    $('#activeN').textContent = active.length;
+    $('#c-tele').className = 'chip ' + (tele.ok ? 'ok' : 'bad'); $('#c-tele span').textContent = tele.ok ? 'Telemetry ok' : 'Telemetry down';
+    const abn = tele.sensors.filter(s => s.state && s.state !== 'ok').length; $('#n-tele').textContent = abn || '';
+    alarmLevel = top ? {kind: rank[top.severity] <= 1 ? 'alarm' : 'warn', acked: top.status === 'acknowledged', age: Date.now() / 1000 - top.start_ts} : null;
+    if (visible('watch')) { drawCams(cl.cameras, active); drawSit(top, active);
+      put($('#active'), active.length > 1 ? active.slice(1).map(alertHTML).join('') : '<div class="empty">None.</div>'); drawPermits(); }
+    else if (!cams.size) drawCams(cl.cameras, active);
+    if (visible('alarms')) put($('#all'), al.filter(passes).map(alertHTML).join('') || '<div class="empty">No alerts match.</div>');
+    if (visible('telemetry')) await drawTelemetry(tele);
+    if (visible('governor')) await drawGovernor();
+    if (visible('system')) $('#sys').textContent = JSON.stringify(await api('/system'), null, 2);
+    al.forEach(a => seen.add(a.id)); first = false;
+  } catch (e) { setLink(false); }
+  finally { running = false; if (again) { again = false; schedule(150); } else schedule(3000); }
+}
+let sysAt = 0;
+async function checkModels() { if (Date.now() - sysAt < 30000) return; sysAt = Date.now();
+  const sy = await api('/system').catch(() => null); if (sy) $('#modelwarn').hidden = !!(sy.models && sy.models.detector); }
+function setLink(ok) { $('#banner').style.display = ok ? 'none' : 'block'; $('#c-link').className = 'chip ' + (ok ? 'ok' : 'bad'); $('#c-link span').textContent = ok ? 'Live' : 'Offline'; }
+
+/* ---------- footage + scenarios (loaded once) ---------- */
+let lib = [];
+function drawLib() {
+  const f = $('#flab').value, q = $('#fq').value.toLowerCase();
+  const cc = $('#fcctv').checked;
+  const rows = lib.filter(c => (!cc || c.cctv) && (!f || c.label === f) && (!q || (c.title + ' ' + c.source).toLowerCase().includes(q)));
+  $('#ft').innerHTML = rows.map(c => `<tr><td>${esc(c.title)}${c.url ? ` <a href="${esc(c.url)}" target="_blank" rel="noopener" class="muted">source</a>` : ''}</td><td><span class="tag">${esc(c.label)}</span></td><td class="muted">${esc(c.source)}</td><td><button class="btn sm p" data-path="${esc(c.path)}">Play</button></td></tr>`).join('');
+  $('#fn').textContent = `${rows.length} of ${lib.length} clips`;
+}
+$('#ft').onclick = e => { const b = e.target.closest('button[data-path]'); if (b) play(b.dataset.path); };
+$('#flab').onchange = drawLib; $('#fq').oninput = drawLib; $('#fcctv').onchange = drawLib; $('#fsyn').onclick = () => play('synthetic');
+async function play(path) { await post(`/cameras/${$('#fcam').value}/footage`, {path}); toast(`Playing on ${$('#fcam').selectedOptions[0].textContent}`); }
+async function demo(k) { if (!confirm(`Run the "${k.replace(/_/g, ' ')}" demo scenario? It changes what the cameras and engine model show.`)) return; await post('/demo/' + k); toast('Scenario started: ' + k.replace(/_/g, ' ')); go('watch'); }
+api('/footage').then(c => { lib = c; drawLib(); });
+api('/cameras').then(c => $('#fcam').innerHTML = c.cameras.filter(x => x.kind !== 'thermal').map(x => `<option value="${esc(x.camera)}">${esc(x.name)}</option>`).join(''));
+api('/demo').then(s => $('#scen').innerHTML = Object.entries(s).map(([k, v]) => `<div class="card"><b>${esc(k.replace(/_/g, ' '))}</b><p class="muted">${esc(v)}</p><div><button class="btn p sm" onclick="demo('${esc(k)}')">Run scenario</button></div></div>`).join(''));
+
+/* ---------- live updates ---------- */
+const es = new EventSource('/api/stream');
+es.onerror = () => setLink(false);
+es.onopen = () => { setLink(true); schedule(0); };
+es.addEventListener('alerts', e => { const m = JSON.parse(e.data);
+  if (m.topic === 'alerts/new') { toast('ALARM: ' + m.data.title, 'bad'); notify('ALARM', m.data.title); silencedUntil = 0; }
+  if (m.topic === 'alerts/escalated') { const t = m.data.count ? m.data.title : `Not acknowledged for ${Math.round(m.data.unacknowledged_s / 60)} min: ${m.data.title}.`;
+    toast(t, 'bad', 'escalation'); notify('Unacknowledged alarm', m.data.title); silencedUntil = 0; }
+  schedule(); });
+['governor', 'actuators', 'evidence', 'explanations'].forEach(t => es.addEventListener(t, () => schedule()));
+setInterval(() => { $('#clock').textContent = new Date().toLocaleTimeString(); }, 1000);
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+go(location.hash.slice(1) || 'watch');
+</script>
+</body>
+</html>

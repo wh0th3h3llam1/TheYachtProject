@@ -1,0 +1,95 @@
+{
+  "id": "bilge-high-water",
+  "title": "High bilge water or taking on water: first actions",
+  "hazard_types": [
+    "flooding",
+    "leak"
+  ],
+  "text": "Treat a high-water alarm, or a bilge pump that runs often or will not stop, as a real leak until you have looked.\n1. Check the bilge now. Investigate a high-level alarm immediately; do not finish other jobs first.\n2. Find where the water is coming from. A pump does not fix a leak. It can hide one until it clogs or its battery goes flat, so the question to answer is where the water came from.\n3. Look in the engine room first, because many through-hulls and the raw-water cooling system are there. Check hoses and hose clamps, through-hull fittings, the shaft stuffing box, sea strainers and transducers for splits, looseness or corrosion.\n4. Stop or slow the leak in whatever way you can.\n5. Make sure the bilge pump is running and is actually sending water overboard, and that leaves, hair or other debris are not clogging it.\n6. Have everyone put on a life jacket. If you think the boat may sink, or anyone is in danger, radio the Coast Guard on VHF Channel 16.\nAfterward:\n7. Connect the high-water alarm to the boat's horn so that other people hear it when no one is aboard, and fit a separate alarm, with its own light and label, for each bilge area.\n8. Check float switches at least once a year. Jammed switches and corroded wiring connections are what stop them working. Test the alarm and the pump routinely.\n9. Keep the bilge clean so that nothing can foul the pump.",
+  "do_not": [
+    "Do not assume a running pump means the boat is safe.",
+    "Do not put off checking a high-water alarm while you finish something else."
+  ],
+  "sources": [
+    {
+      "title": "Three Alarms That Can Save Your Boat (December 2018), High-Bilge-Water Alarms section",
+      "publisher": "BoatUS Magazine",
+      "url": "https://www.boatus.com/app/views/201812/three-alarms-that-can-save-your-boat.asp",
+      "accessed": "2026-12-05",
+      "supports": "Connect the high-water sensor to the horn because most boats sink at the dock; a separate alarm with indicator light and label for each bilge area; corroded wire connections and jammed switches affect these alarms and float switches need checking at least annually; many through-hulls and the raw-water cooling system are in the engine room, so look there first."
+    },
+    {
+      "title": "Preventative Maintenance (Boating Safety Study Guide, The Boat chapter): Why Boats Sink",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "accessed": "2026-12-05",
+      "supports": "A bilge pump can hide a problem until it clogs or the battery goes dead, and the right question is where the water came from; leaks are mostly at underwater fittings such as stuffing boxes, hoses and hose clamps, sea strainers and transducers; hoses slip off or split and loose or corroded fittings let go; keep the bilge clean because leaves, debris and hair foul the pump."
+    },
+    {
+      "title": "Emergency Preparation (Boating Safety Study Guide): If You Run Aground",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "accessed": "2026-12-05",
+      "supports": "After a hard grounding put on life jackets and do what you can to stop leaks; if the boat is in danger of sinking or lives are at risk, call the Coast Guard on Channel 16."
+    },
+    {
+      "title": "MGN 165 Amendment 2 (F) fishing vessels: risk of flooding",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "accessed": "2026-12-05",
+      "supports": "Written for UK fishing vessels: immediately investigate the cause of high-level bilge alarms, deal with flooding before recovering gear, and check regularly that bilge pumps are discharging so water is really being removed."
+    },
+    {
+      "title": "Ship Safety Bulletin 09/2002, Bilge Pumping Systems: Early Detection Saves Lives",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/marine-safety/ship-safety-bulletins/bulletin-no-09-2002",
+      "accessed": "2026-12-05",
+      "supports": "Bilge pumps that run frequently or continuously in normal operation may mean leakage that should be addressed immediately; operators should routinely test bilge pumping and bilge alarm systems."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.boatus.com/app/views/201812/three-alarms-that-can-save-your-boat.asp",
+      "anchors": [
+        "connect the sensor to the boat's horn",
+        "a separate bilge alarm for each area",
+        "float switches need to be checked at least annually",
+        "corroded wire connections and jammed switches",
+        "Look there first"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/the-boat/preventative-maintenance/",
+      "anchors": [
+        "Water, not bilge pumps, sinks boats",
+        "Where did the water come from",
+        "failed hoses or hose clamps",
+        "importance of keeping a clean bilge"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "anchors": [
+        "Do what you can to stop leaks",
+        "call the Coast Guard on Channel 16"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "anchors": [
+        "immediately investigate the cause of high level bilge alarms",
+        "Do not recover gear before dealing with flooding",
+        "check bilge pumps are discharging on a regular basis"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/marine-safety/ship-safety-bulletins/bulletin-no-09-2002",
+      "anchors": [
+        "there may be leakage or ingress of water",
+        "routinely test bilge pumping and bilge alarm systems"
+      ]
+    }
+  ],
+  "_notes": "Converted from the October procedure 'bilge-high-water'. All three original sources were re-opened today; the BoatUS Foundation maintenance URL (boatus.org/study-guide/boat/maintenance) now redirects to the URL cited. Every original immediate action and follow-up is still supported and was folded into the text; the original do_not item is kept. 'The pump only buys time' is reworded to what the Foundation page says (a pump can hide a problem until it clogs or the battery dies). Added MCA MGN 165 (investigate alarms immediately, check pumps are discharging; written for fishing vessels) and Transport Canada SSB 09/2002 (a pump that runs often signals a leak; routine tests)."
+}

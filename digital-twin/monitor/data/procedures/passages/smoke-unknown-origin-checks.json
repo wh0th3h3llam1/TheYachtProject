@@ -1,0 +1,120 @@
+{
+  "id": "smoke-unknown-origin-checks",
+  "title": "Smoke of unknown origin: finding the source without opening the machinery space",
+  "hazard_types": [
+    "smoke"
+  ],
+  "text": "The aim is to learn where smoke is coming from, and whether there is a fire, without feeding it air or sending anyone into it.\n1. Raise the alarm and call for help before you investigate. Any sign of fire is reason enough, and nobody should tackle a fire alone.\n2. Use what can be seen from outside the space first: the engine-room camera, the fire or heat alarm, smoke at the engine-room vents, and engine alarms or readings that have suddenly gone wrong. In investigated fires, crews confirmed an engine-room fire on the camera monitor, then shut down and sealed the space. A lens can be obscured by the fire, so a blank picture does not show that the fire is out.\n3. Note the clues. A burning smell, a loss of engine power or smoke trailing astern point to the engine space. Common causes of boat fires are electrical faults, fuel leaks, faulty exhaust installations and items left against hot surfaces.\n4. Check the outside of the space, the deck above and the bulkheads, for heat instead of opening it.\n5. If the signs point to the engine room, treat it as an engine-room fire: stop engines and fans, keep it closed and shut off the fuel.\n6. If a hatch really must be opened, expect flame as air rushes in. Stand on the hinged side, protect your hands, stay low and keep your way out clear. If you cannot put the fire out, get out and close the hatch again.\n7. Only when it is confirmed that there is no fire: make sure nobody is in the engine room, then deal with the smoke by removing its source.",
+  "do_not": [
+    "Do not open the engine-room hatch or door just to look.",
+    "Do not fight a fire alone or before the alarm has been raised.",
+    "Do not treat a blank or dark camera picture as proof that there is no fire.",
+    "Do not pass a fire to reach an extinguisher."
+  ],
+  "sources": [
+    {
+      "title": "Boat Crew Handbook - Boat Operations (BCH 16114.1, December 2017), Chapter 5: Rescue, Assistance, and Fire Fighting",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Sections H.1 and H.5: sound an alarm and summon help on discovering a fire or any indication of one, never fight a fire alone and always call for help first, never pass a fire to reach an extinguisher, keep an escape path open and stay low, and get out and close the door or hatch if the extinguisher fails. I.6.a: air entering an opened hatch feeds the fire; stand at the hinged side and protect your hands. H.6: shut off engines, generators and ventilation for an engine compartment fire."
+    },
+    {
+      "title": "MAIB Safety Digest 2/2022: 'Leave it be' (river ferry engine fire), pp. 14-15, and Safety Bulletin SB1/2022 (Finnmaster CO2 system), pp. 55-59",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://assets.publishing.service.gov.uk/media/633a9ec08fa8f5064789737e/2022-SD2-SafetyDigest.pdf",
+      "accessed": "2026-12-05",
+      "supports": "'Leave it be': after a fire alarm the master watched the engine compartment on CCTV and saw smoke and then flames; the crew shut down the engine, sealed the compartment and released the fixed system, then monitored bulkhead and deckhead temperatures around the compartment."
+    },
+    {
+      "title": "Engine Room Fire aboard Tank Vessel Endo Breeze (Marine Investigation Report MIR-23-25)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2325.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The chief engineer saw the fire on the closed-circuit video monitor and stopped the engines, and ventilation and fuel were then secured; after the gas release the crew could not tell whether the fire was out because the camera lens near the fire was obscured."
+    },
+    {
+      "title": "Safer Seas Digest 2023: Lessons Learned from Marine Investigations (SPC-24-05), Spirit of Norfolk pp. 48-51 and Endo Breeze pp. 54-55",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Spirit of Norfolk: the first signs were an engine rpm readout dropping to zero, a control-system alarm and smoke from the engine-room exhaust ventilation opening; the likely cause was combustible material stored near a generator exhaust pipe; having no fire detection system delayed discovery."
+    },
+    {
+      "title": "Dealing with Fires (Boating Safety Study Guide, Boating Equipment chapter)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "Accounts of engine fires typically began with a warning such as a burning smell, a loss of engine power or smoke trailing after the boat, and opening the hatch to look fed the fire with fresh oxygen."
+    },
+    {
+      "title": "Small Commercial Vessel Safety Guide (TP 14070), 'Fire Safety', 'Fire prevention tips' and 'Controlling a Fire'",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "'Fire prevention tips': most boat fires result from electrical problems, fuel leaks or vapours, unwatched heaters, improper engine exhaust installation and poor housekeeping, and combustible material must not touch the exhaust or hot surfaces. 'Fire Safety': a heat detector in the engine space with an alarm at the operating position. 'Controlling a Fire': stop the engine, shut off the fuel source and close the ventilation."
+    },
+    {
+      "title": "Domestic Commercial Vessel Emergency Procedures Idea Generator (AMSA 581): Fire, Smoke - No Fire and Abandon Ship cards",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/sites/default/files/amsa581-emergency-procedures-flipchart.pdf",
+      "accessed": "2026-12-05",
+      "supports": "'Smoke - No Fire' card: investigate to confirm no fire; once that is confirmed, make sure the engine room is clear of personnel and manage the smoke to eliminate its source."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "anchors": [
+        "Never try to fight a fire alone",
+        "stand to the hinged side of the hatch",
+        "Never pass a fire to get to an extinguisher"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/633a9ec08fa8f5064789737e/2022-SD2-SafetyDigest.pdf",
+      "anchors": [
+        "saw smoke and then flames",
+        "the compartment was sealed off",
+        "monitored the bulkhead and deckhead temperatures around the compartment"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2325.pdf",
+      "anchors": [
+        "saw the fire on the closed-circuit video monitor",
+        "closed-circuit camera lens near the fire was obscured"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "anchors": [
+        "seeing smoke from the portside engine room exhaust ventilation opening",
+        "materials stored near the exhaust pipe of the operating"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "a burning smell, a loss of engine power",
+        "smoke trailing after the boat"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "Most boat fires are the result of electrical problems",
+        "Do not leave any combustible material in contact with"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/sites/default/files/amsa581-emergency-procedures-flipchart.pdf",
+      "anchors": [
+        "Investigate to confirm no fire",
+        "Manage smoke situation to eliminate source"
+      ]
+    }
+  ],
+  "_notes": "No source read gives a step-by-step method for tracing smoke on a yacht; the passage assembles what the cited sources say about warning signs, cameras, boundary heat and opening hatches. The two camera examples (MAIB river ferry, NTSB tanker) are commercial vessels, and both sources describe boundary-temperature monitoring after the space was sealed, not as a first check. The camera-obscured point is relevant to the project's own monitoring cameras."
+}

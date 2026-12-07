@@ -1,0 +1,103 @@
+{
+  "id": "pre-departure-engine-room-checks",
+  "title": "Engine room checks before leaving the dock",
+  "hazard_types": ["general"],
+  "text": "A few minutes of checks at the dock can prevent a breakdown at sea. Engine makers ask for the same core checks, but each manual has its own list and intervals, so use the lists in your own engine and generator manuals.\n1. Look over the engine and engine room before starting. Look for fuel, oil, or coolant leaks, loose or worn drive belts, loose connections, and damaged hoses or cables.\n2. If you find a leak, find and fix the cause before starting the engine. Wipe up spilled fuel and oil.\n3. Check the engine oil level and the coolant level. Open the coolant filler cap only when the engine is cold.\n4. Check that there is enough fuel for the trip.\n5. Open the seawater intake valve (seacock) for engine cooling and open the fuel valve.\n6. Check battery charge and cable connections.\n7. Check that the bilge is clean and that the bilge pump is free of debris and works.\n8. Look over each fire extinguisher: seal and tamper indicator intact, gauge in the operable range, no damage or corrosion, nozzle clear.\n9. Make sure all guards are in place and no tools are left on the engine.\n10. After starting, check that the gauges and warning lights show normal values, and test the engine alarm if the panel has a test button.\n11. After the engine is stopped at the end of the trip, look for leaks again.",
+  "do_not": [
+    "Do not start the engine with an unexplained fuel, oil, or coolant leak.",
+    "Do not start the engine with the cooling water seacock closed.",
+    "Do not open the coolant filler cap on a hot engine."
+  ],
+  "sources": [
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40 (Daily checklist, Starting the engine, Stopping the engine, Maintenance schedule, General inspection)",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "Visual check of engine and engine compartment before starting and after stopping to detect fuel, coolant and oil leaks; look for worn or slack drive belts, loose connections, damaged hoses and cables; a detected leak must be investigated and fixed before starting; daily oil and coolant level checks; open the cooling water sea cock and fuel valve; check sufficient fuel; check instruments after starting and test the acoustic alarm."
+    },
+    {
+      "title": "Operator's manual, DI13 XPI Marine engine (OPM 270, Issue 2.0), Starting and running",
+      "publisher": "Scania",
+      "url": "https://til.scania.com/d/OPM/OPM%20270%202.0",
+      "accessed": "2026-12-05",
+      "supports": "Visual inspection of engine and engine compartment before starting or after switching off to detect fuel, oil or coolant leaks; checks of oil level, coolant, fuel level, battery fluid and charge, drive belt condition, and that the seawater inlet valve is open; guards in place and no tools left on the engine before starting; never open the coolant filler cap when hot."
+    },
+    {
+      "title": "Operators Manual, D-NET Diesel Generators, EDE and EDEA models (Publication 053042), Prestart Inspection and The Daily Routine",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/25.5-33.0%20ede-edea%20operator%20manual%2053042%20rev%205.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Daily check list before starting the generator: visual inspection for fuel, oil or water leaks, oil level, coolant level, fuel supply, with batteries and drive belts weekly; problems must be corrected before start up; cooling water thru-hull open; battery cable connections inspected; wipe up spilled fuel and oil."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), Sample Pre-Departure Safety Checklist",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "A few minutes of checks at the dock are better than hours stranded offshore; checklist items for a bilge pump free of debris and working, battery charge and fluid, oil and water leaks, and fuel, lube oil and coolant levels, hoses and belts."
+    },
+    {
+      "title": "A Boater's Guide to the Federal Requirements for Recreational Boats (revised November 2023), Fire Extinguisher Maintenance and Boater's Pre-Departure Checklist",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Inspect fire extinguishers each time you get underway (seals and tamper indicators, gauge in operable range, no damage, corrosion or clogged nozzle); the boat should be free of fire hazards with clean bilges; before departure be sure the vessel is in good working order."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Make a habit of checking the engine and engine",
+        "Look especially carefully for oil, fuel and coolant",
+        "fault rectified before the engine is started",
+        "Daily before starting for first time",
+        "Open the cooling water intake sea cock",
+        "Check that there is sufficient fuel",
+        "Check that the acoustic alarm is operating by",
+        "Inspect the engine and engine compartment for"
+      ]
+    },
+    {
+      "url": "https://til.scania.com/d/OPM/OPM%20270%202.0",
+      "anchors": [
+        "This inspection should be done to detect fuel, oil",
+        "Checks before first start",
+        "Condition of the drive belt",
+        "The bottom valve on the seawater inlet is",
+        "Ensure that all guards are in place before starting"
+      ]
+    },
+    {
+      "url": "https://westerbeke.com/operator's%20manual/25.5-33.0%20ede-edea%20operator%20manual%2053042%20rev%205.pdf",
+      "anchors": [
+        "Follow this check list each day before starting your generator",
+        "Visually inspect the engine for fuel, oil, or water leaks",
+        "Check the coolant level in the coolant recovery tank",
+        "Make certain the cooling water thru-hull petcock is open",
+        "Any deficiency or problems in the following items must"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "Sample Pre-Departure Safety Checklist",
+        "Is your bilge pump free of debris and working?",
+        "Did you check for oil and water leaks?",
+        "Did you check fuel, lube oil and coolant levels, hoses,"
+      ]
+    },
+    {
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "anchors": [
+        "Inspect your fire extinguisher each time you get underway",
+        "Seals and tamper indicators are not broken or missing",
+        "fire hazards, and have clean bilges",
+        "Before departure, always be sure your vessel is in good"
+      ]
+    }
+  ],
+  "_notes": "The list is the overlap of three makers' daily or pre-start checks plus the Transport Canada sample checklist and the USCG extinguisher inspection; no single source contains every item. Intervals differ by maker and are deliberately not stated as one schedule: Volvo Penta puts oil level, coolant level and general inspection under daily and drive belt and battery under every 14 days; Westerbeke puts batteries and drive belts under weekly. The passage tells the reader to use their own manuals. The Scania maintenance-interval table is flattened by the PDF text extraction, so no interval is taken from it. The USCG pre-departure checklist web page returned HTTP 404 and is not cited; the USCG Boater's Guide PDF is cited instead."
+}

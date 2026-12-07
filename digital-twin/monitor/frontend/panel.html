@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Yacht Project</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/vendor/fonts/InstrumentSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/vendor/fonts/InstrumentSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/panel/app.css">
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.min.js" } }</script>
+</head>
+<body data-state="normal">
+<canvas id="gl" aria-label="Illustration of the yacht with the monitored compartments"></canvas>
+<div id="labels" aria-label="Compartments"></div>
+<div id="nogl" class="nogl" hidden>3D view unavailable on this screen. Alarms and instructions still show here.</div>
+
+<header class="bar">
+  <div class="state">
+    <span class="lamp" aria-hidden="true"></span>
+    <div>
+      <div class="vessel" id="vessel">The Yacht Project</div>
+      <div class="word"><span id="word">Connecting</span><span class="sub" id="sub"></span></div>
+    </div>
+  </div>
+  <div class="tools">
+    <div class="clock"><span id="clock">--:--</span><span id="date"></span></div>
+    <button type="button" id="btnSound" class="tool" aria-pressed="false">Sound off</button>
+    <button type="button" id="btnLook" class="tool">Night</button>
+    <button type="button" id="btnAsk" class="tool" aria-haspopup="dialog">Ask</button>
+    <button type="button" id="btnUser" class="tool">Sign in</button>
+    <button type="button" id="btnDemo" class="tool demo">Demo</button>
+  </div>
+</header>
+
+<aside class="panel readings" aria-labelledby="hReadings">
+  <h2 id="hReadings">Engine room</h2>
+  <p class="engine" id="engine"></p>
+  <ul id="readings"></ul>
+  <p class="none" id="otherSpaces"></p>
+</aside>
+
+<aside class="panel cams" aria-labelledby="hCams">
+  <h2 id="hCams">Cameras</h2>
+  <div id="cams" class="camgrid"></div>
+</aside>
+
+<section id="incident" class="incident" hidden aria-live="assertive">
+  <div class="ihead"><span id="iLevel"></span><span id="iWhere"></span><span id="iCount" class="icount"></span></div>
+  <div class="ibody">
+    <div class="imain">
+      <h1 id="iHeadline"></h1>
+      <p class="itime" id="iTime"></p>
+      <h3>Do this now</h3>
+      <ol id="iSteps"></ol>
+      <h3>What the boat sees</h3>
+      <ul id="iSignals" class="signals"></ul>
+      <h3>Actions <span class="who" id="iWho"></span></h3>
+      <ul id="iActs" class="acts" aria-live="polite"></ul>
+    </div>
+    <figure class="ipic"><img id="iPic" alt=""><canvas id="iLive" role="img" hidden></canvas><figcaption id="iPicCap"></figcaption></figure>
+  </div>
+  <div class="iact">
+    <button type="button" id="btnAck" class="ack">Acknowledge</button>
+    <span id="iAckLine" class="ackline"></span>
+    <button type="button" id="btnNext" class="tool" hidden>Next incident</button>
+  </div>
+</section>
+
+
+
+<nav class="spaces" id="spaces" aria-label="Compartments"></nav>
+
+<dialog id="dlgSign" class="dlg">
+  <form method="dialog" id="formSign">
+    <h2>Sign in</h2>
+    <p class="hint">Needed to acknowledge alarms, act on them and run the demo. Anyone signed in can ask for an action; a different person approves it. Stopping ventilation or closing the fuel valve: an engineer, the chief engineer or the captain. Shutting down an engine or releasing the fire system: the chief engineer or the captain, who approves and then confirms.</p>
+    <div class="ops" id="ops" role="radiogroup" aria-label="Who are you"></div>
+    <label class="pin">PIN <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required></label>
+    <p class="err" id="signErr" role="alert"></p>
+    <div class="row"><button type="button" class="tool" id="signCancel">Cancel</button><button type="submit" class="ack">Sign in</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgDemo" class="dlg wide">
+  <h2>Demo</h2>
+  <p class="hint">Start one scenario at a time. End the demo to return everything to normal.</p>
+  <ol id="demoSteps" class="demosteps"></ol>
+  <p class="err" id="demoErr" role="alert"></p>
+  <div class="row"><button type="button" class="tool" id="demoClose">Close</button><button type="button" class="ack" id="demoReset">End demo, back to normal</button></div>
+</dialog>
+
+<dialog id="dlgAsk" class="dlg wide" aria-labelledby="hAsk">
+  <form id="formAsk">
+    <h2 id="hAsk">Ask</h2>
+    <p class="hint">Answers use the boat's procedures and what the cameras and sensors report now, and name their sources. Asking changes nothing on board.</p>
+    <div class="askrow"><input id="askQ" type="text" maxlength="500" autocomplete="off" spellcheck="false" placeholder="Type a question" aria-label="Question" required><button type="submit" class="ack" id="askGo">Ask</button></div>
+    <div class="suggest" id="askSuggest" role="group" aria-label="Suggested questions"></div>
+    <div id="askOut" class="askout" aria-live="polite" hidden>
+      <p id="askAnswer" class="answer"></p>
+      <p id="askMode" class="askmode"></p>
+      <h3>Sources</h3>
+      <ol id="askCites" class="cites"></ol>
+    </div>
+    <p class="err" id="askErr" role="alert"></p>
+    <div class="row"><button type="button" class="tool" id="askClose">Close</button></div>
+  </form>
+</dialog>
+
+<script type="module" src="/panel/app.js"></script>
+</body>
+</html>

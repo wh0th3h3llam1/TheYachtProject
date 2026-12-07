@@ -1,0 +1,24 @@
+# Render blueprint: the twin API (which also serves the homepage and dashboard) plus Postgres.
+services:
+  - type: web
+    name: theyachtproject
+    runtime: docker
+    dockerfilePath: ./digital-twin/Dockerfile
+    dockerContext: ./digital-twin
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: theyachtproject-db, property: connectionString }
+      - key: SIMULATE
+        value: "1"
+      - key: SIM_SCENARIO
+        value: cruise
+      - key: INGEST_TOKEN
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
+
+databases:
+  - name: theyachtproject-db
+    databaseName: eris
+    user: eris

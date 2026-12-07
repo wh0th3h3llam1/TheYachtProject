@@ -1,0 +1,110 @@
+{
+  "id": "exhaust-leak-in-machinery-space",
+  "title": "Exhaust leak from the engine or generator in the machinery space",
+  "hazard_types": [
+    "co",
+    "leak"
+  ],
+  "text": "An exhaust leak lets carbon monoxide (CO) into the boat. UK investigators traced one death to failed rubber bellows in an inboard engine's wet exhaust; the engine had not been serviced regularly. A generator maker's manual says that CO in the boat points to an exhaust leak from the engine, generator, exhaust elbow or hose, or to fumes from a nearby boat.\nSigns to act on: a change in the exhaust sound, which can mean an exhaust part has failed; the smell of exhaust; a CO alarm or people feeling unwell; rust or black streaks, water leaks, or corroded or cracked fittings on exhaust parts; rubber exhaust hose that is burned, cracked, stiff or kinked; loose or missing clamps.\n1. Shut down the engine or generator.\n2. Get people into fresh air and ventilate the space with clean air. Take care going back in: the U.S. Coast Guard warns that the area may hold a high concentration of CO.\n3. Do not touch exhaust or engine parts while they are hot.\n4. Do not restart it until it has been inspected and repaired. The U.S. Coast Guard checklist gives hose replacement and inspection of the metal exhaust parts to a qualified marine technician.\n5. When the engine runs again, confirm that water flows from the exhaust outlet and look and listen for leaks.\nRoutine checks: clamps and hoses once a month, a technician's inspection once a year, and the CO alarm's test button before each trip. One engine maker has the operator check for exhaust gas leaks when starting after launching. A diesel generator maker warns against copper tubing in a diesel exhaust, because exhaust sulfur quickly destroys it.",
+  "do_not": [
+    "Do not keep running an engine or generator with a known or suspected exhaust leak.",
+    "Do not ignore the smell of exhaust fumes in an enclosed space.",
+    "Do not touch exhaust or engine parts while they are hot.",
+    "Do not use copper tubing in a diesel exhaust system."
+  ],
+  "sources": [
+    {
+      "title": "Carbon Monoxide: Helpful Checklists (Boating Safety Division)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-checklist.php",
+      "accessed": "2026-12-05",
+      "supports": "Each trip: confirm water flows from the exhaust outlet at start-up, listen for a change in exhaust sound that could mean a component failure, test each CO alarm with its test button. Monthly: clamps in place and secure, look for exhaust leaks (rust or black streaking, water leaks, corroded or cracked fittings), hoses not burned, cracked or deteriorated, pliable and free of kinks. Yearly: a qualified marine technician replaces damaged hoses and inspects all metallic exhaust components."
+    },
+    {
+      "title": "Carbon monoxide poisoning on motor cruiser Vasquez with loss of 1 life (Accident Investigation Report 18/2017, summary page)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/maib-reports/carbon-monoxide-poisoning-on-motor-cruiser-vasquez-with-loss-of-1-life",
+      "accessed": "2026-12-05",
+      "supports": "The owner was overcome by CO emitted from failed rubber bellows in the inboard engine's wet-exhaust system; the engine had not been regularly serviced and the exhaust had been modified; lessons: seek professional advice and service the engine regularly to the manufacturer's guidelines."
+    },
+    {
+      "title": "Safety flyer to the recreational craft industry and pleasure craft users: carbon monoxide poisoning on the sports cruiser Emma Louise (published 27 April 2023)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/government/publications/safety-lessons-be-alert-to-carbon-monoxide-accumulating-on-your-boat/safety-flyer-to-the-recreational-craft-industry-and-pleasure-craft-users",
+      "accessed": "2026-12-05",
+      "supports": "Never ignore the smell of exhaust fumes in any enclosed space; if CO poisoning is suspected stop the source immediately and move to the open air."
+    },
+    {
+      "title": "Operators Manual: D-NET Diesel Generators 22.0/17.0 EDE (Publication No. 053852)",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The presence of CO indicates an exhaust leak from the engine, generator, exhaust elbow or hose, or fumes from a nearby vessel; ventilate with clean air and correct the problem; with symptoms get into fresh air, shut down the unit and do not restart until inspected and repaired; do not touch hot engine parts or exhaust components; do not use copper tubing in diesel exhaust systems because exhaust sulfur rapidly deteriorates it."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "After launching, start the engine and check that there are no fuel, coolant or exhaust gas leaks; beware of hot surfaces such as the exhaust pipe."
+    },
+    {
+      "title": "Carbon Monoxide: The Dangers of Carbon Monoxide (Boating Safety Division)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-dangers.php",
+      "accessed": "2026-12-05",
+      "supports": "Proceed with caution because the area may have a high CO concentration; evacuate to fresh air and ventilate; shut off potential sources of CO and repair exhaust problems."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-checklist.php",
+      "anchors": [
+        "Listen for any change in exhaust sound",
+        "Confirm that water flows from the exhaust outlet",
+        "Make sure all exhaust clamps are in place and secure",
+        "rust and/or black streaking, water leaks",
+        "Have a qualified marine technician"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/maib-reports/carbon-monoxide-poisoning-on-motor-cruiser-vasquez-with-loss-of-1-life",
+      "anchors": [
+        "failed rubber bellows that formed part of",
+        "had not been regularly serviced"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/safety-lessons-be-alert-to-carbon-monoxide-accumulating-on-your-boat/safety-flyer-to-the-recreational-craft-industry-and-pleasure-craft-users",
+      "anchors": [
+        "Never ignore the smell of exhaust fumes",
+        "stop the source immediately, move to the open air"
+      ]
+    },
+    {
+      "url": "https://westerbeke.com/operator's%20manual/17.0%20-%2022.0%20ede%20operator%20manual%2053852%20rev4.pdf",
+      "anchors": [
+        "The presence of carbon monoxide indicated an exhaust leak",
+        "until it has been inspected and repaired",
+        "Do not use copper tubing in diesel exhaust systems",
+        "Do not touch hot engine parts or exhaust system components"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "engine coolant or exhaust gas leaks",
+        "Beware of hot surfaces"
+      ]
+    },
+    {
+      "url": "https://uscgboating.org/recreational-boaters/carbon-monoxide-dangers.php",
+      "anchors": [
+        "an area of high CO concentration",
+        "repair exhaust problems as appropriate"
+      ]
+    }
+  ],
+  "_notes": "New passage. No source read today says that an exhaust leak is a fire risk, so that claim is left out; the sources give the CO hazard, the burn hazard from hot parts and burned or charred hose as a sign of trouble. The MAIB Vasquez page does not say whether the engine was gasoline or diesel. Westerbeke's shut-down instruction is written for its generator set and is applied here to engine or generator. The Volvo Penta check for exhaust gas leaks comes from its launching checklist, which is how the passage words it. The USCG checklist says to confirm that water flows from the exhaust outlet; it does not say what a dry outlet means, so the passage does not either."
+}
