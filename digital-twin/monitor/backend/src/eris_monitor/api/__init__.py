@@ -1,3 +1,16 @@
+"""HTTP API and the screens.
+
+Pages: ``/`` is the control-room screen (``frontend/panel.html``, with its own files under ``/panel/`` and the
+vendored three.js and fonts under ``/vendor/``) and ``/console`` the earlier console. The presentation page
+about the project loads its fonts and scripts from the internet, so this server does not serve it.
+
+Every data route is served under ``/api``. Reads are open on the local network; anything that
+changes state (acknowledge, resolve, approve, demo controls) needs an operator id and PIN,
+checked against the salted PBKDF2 hashes in the operator table. ``/api/stream`` is a
+server-sent-event feed of alerts, decisions, actuator commands and camera health, so the
+screens update without polling. ``/api/incidents`` is what the control-room screen shows: the open
+alerts grouped by space. The shapes are written down in ``docs/api/API_PANEL.md``.
+"""
 from __future__ import annotations
 
 import asyncio
@@ -30,6 +43,24 @@ for _ext, _type in ((".js", "text/javascript"), (".mjs", "text/javascript"), (".
                     (".woff2", "font/woff2"), (".json", "application/json"), (".svg", "image/svg+xml")):
     mimetypes.add_type(_type, _ext)
 
+
+class Static(StaticFiles):
+    """Files of one folder and nothing outside it, each sent with the given Cache-Control."""
+
+    def __init__(self, directory: Path, cache_control: str, *, html: bool = False) -> None:
+        super().__init__(directory=str(directory), check_dir=False, html=html)
+        self.cache_control = cache_control
+
+    def lookup_path(self, path: str):
+        try:
+            return super().lookup_path(path)
+        except ValueError:          # another drive letter on Windows: not ours
+            return "", None
+
+    def file_response(self, *args: Any, **kwargs: Any) -> Response:
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = self.cache_control
+        return response
 
 
 STREAM_TOPICS = ("alerts/#", "governor/#", "actuators/#", "events/#", "evidence/#", "explanations/#", "health/camera/#")
@@ -163,6 +194,11 @@ DEMO_SCRIPT = [
 ]
 
 
+class AskBody(BaseModel):
+    """``POST /api/ask``: one question, 1 to 500 characters. A longer one is refused with 422."""
+    question: str = Field(min_length=1, max_length=500)
+
+
 def create_app(rt, *, project: bool = False, platform: FastAPI | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
@@ -177,7 +213,407 @@ def create_app(rt, *, project: bool = False, platform: FastAPI | None = None) ->
     if platform is not None:
         app.mount("/eris", platform, name="eris-platform")
 
+    web = rt.settings.root / "frontend"
+    catalogue = FootageCatalogue(rt.settings.root)
 
+    # ---- operators: PIN once for a session token; lockout after repeated failures --------------
+    sessions: dict[str, dict[str, Any]] = {}      # token -> {"op", "last"}
+    failures: dict[str, list[float]] = {}         # operator or client address -> recent failure times
+    # Per operator: 5 wrong PINs lock that operator. Per console address the limit is higher (20), so one crew
+    # member mistyping on the shared bridge tablet cannot lock the captain out during an alarm.
+    IDLE_S, MAX_FAIL, MAX_FAIL_IP, WINDOW_S, LOCK_S = 15 * 60, 5, 20, 300, 300
+    lock = threading.Lock()
+
+    def _audit(actor: str, verb: str, detail: dict) -> None:
+        try:
+            with rt.db.write() as s:
+                s.add(Audit(ts=time.time(), actor=actor, verb=verb, target="console", detail=detail))
+        except Exception:  # noqa: BLE001 - auditing must never block an operator
+            pass
+
+    def _locked(keys: list[str]) -> float:
+        t = time.time()
+        with lock:
+            for k in keys:
+                recent = [x for x in failures.get(k, []) if t - x < WINDOW_S]
+                failures[k] = recent
+                if len(recent) >= (MAX_FAIL_IP if k.startswith("ip:") else MAX_FAIL):
+                    return max(0.0, recent[-1] + LOCK_S - t)
+        return 0.0
+
+    def check_operator(op: str, pin: str, client: str) -> str:
+        keys = [f"op:{op}", f"ip:{client}"]
+        wait = _locked(keys)
+        if wait:
+            raise HTTPException(429, f"Too many wrong PINs. Try again in {int(wait // 60) + 1} min.")
+        if not rt.registry.check_pin(op, pin):
+            with lock:
+                for k in keys:
+                    failures.setdefault(k, []).append(time.time())
+            _audit(op or "?", "login_failed", {"client": client})
+            raise HTTPException(401, "operator id or PIN not accepted")
+        with lock:
+            for k in keys:
+                failures.pop(k, None)
+        return op
+
+    def operator(body: dict[str, Any], request: Request | None = None) -> str:
+        token = str(body.get("token") or "")
+        if request is not None and not token:
+            h = request.headers.get("authorization", "")
+            token = h[7:] if h.lower().startswith("bearer ") else ""
+        if token:
+            with lock:
+                s = sessions.get(token)
+                if s and time.time() - s["last"] < IDLE_S:
+                    s["last"] = time.time()
+                    return s["op"]
+                sessions.pop(token, None)
+            raise HTTPException(401, "session expired: sign in again")
+        op, pin = str(body.get("operator") or ""), str(body.get("pin") or "")
+        if not rt.settings.auth_required:
+            return op or "console"
+        client = request.client.host if request is not None and request.client else "?"
+        return check_operator(op, pin, client)
+
+    @app.post("/api/session")
+    def new_session(request: Request, body: dict = Body(...)):
+        """Exchange operator id + PIN for a session token (idle expiry 15 min). The console never stores the PIN."""
+        op = check_operator(str(body.get("operator") or ""), str(body.get("pin") or ""),
+                            request.client.host if request.client else "?")
+        token = secrets.token_urlsafe(24)
+        with lock:
+            sessions[token] = {"op": op, "last": time.time()}
+        _audit(op, "login", {})
+        return {"token": token, "operator": op, "idle_expiry_s": IDLE_S}
+
+    @app.delete("/api/session")
+    def end_session(request: Request):
+        h = request.headers.get("authorization", "")
+        with lock:
+            s = sessions.pop(h[7:], None) if h.lower().startswith("bearer ") else None
+        if s:
+            _audit(s["op"], "logout", {})
+        return {"ok": True}
+
+    # ---- pages ------------------------------------------------------------------------------
+    NO_CACHE = {"Cache-Control": "no-cache"}   # always revalidate: a console must never run a stale build
+
+    def page(name: str) -> Response:
+        path = web / name
+        if not path.is_file():
+            return PlainTextResponse(f"frontend/{name} is not installed on this server.", status_code=503, headers=NO_CACHE)
+        return FileResponse(path, media_type="text/html", headers=NO_CACHE)
+
+    @app.get("/", include_in_schema=False)
+    def panel():
+        """The control-room screen."""
+        if project:
+            home = (rt.settings.root.parent / "index.html").read_text(encoding="utf-8")
+            links = '<a class="l" href="/app/">Cameras</a><a class="l" href="/control-room/">Control room</a>'
+            return HTMLResponse(home.replace("<!-- project-navigation -->", links, 1),
+                                headers=NO_CACHE)
+        return page("panel.html")
+
+    @app.get("/control-room/", include_in_schema=False)
+    def control_room():
+        return page("panel.html")
+
+    if project:
+        twin = rt.settings.root.parent
+        if platform is not None:
+            @app.get("/twin/", include_in_schema=False)
+            def live_bridge():
+                html = (twin / "twin/index.html").read_text(encoding="utf-8")
+                return HTMLResponse(html.replace('name="eris-platform" content=""',
+                                                 'name="eris-platform" content="/eris"', 1), headers=NO_CACHE)
+
+        app.mount("/twin", Static(twin / "twin", "no-cache", html=True), name="bridge")
+        app.mount("/media", Static(twin / "media", "no-cache"), name="camera-media")
+
+        @app.get("/app/", include_in_schema=False)
+        def camera_watch():
+            html = (twin / "web/dist/index.html").read_text(encoding="utf-8")
+            html = html.replace('name="eris-control-room" content=""', 'name="eris-control-room" content="/control-room/"', 1)
+            if platform is not None:
+                html = html.replace('name="eris-platform" content=""', 'name="eris-platform" content="/eris"', 1)
+            return HTMLResponse(html, headers=NO_CACHE)
+
+        app.mount("/app", Static(twin / "web/dist", "no-cache"), name="camera-watch")
+
+
+    @app.get("/console", include_in_schema=False)
+    def console():
+        return page("console.html")
+
+    @app.get("/about", include_in_schema=False)
+    def about():
+        """The original 3D landing page, kept for reference. It loads its libraries from a CDN, so it needs the
+        internet; the control screen at / does not."""
+        home = rt.settings.root.parent / "index.html"
+        return FileResponse(home, headers=NO_CACHE) if home.is_file() else page("about.html")
+
+    # The screen's own scripts and styles are revalidated on every load (no stale module during development);
+    # the vendored three.js and fonts only change with a new version, so they may be cached.
+    app.mount("/panel", Static(web / "panel", "no-cache"), name="panel")
+    app.mount("/vendor", Static(web / "vendor", "public, max-age=86400"), name="vendor")
+
+    # ---- system -------------------------------------------------------------------------------
+    @app.get("/api/health")
+    def health():
+        out = {"status": "ok", "ts": iso(time.time()), "telemetry_ok": rt.telemetry.telemetry_ok(), "database": rt.db.ping()}
+        if getattr(rt, "drift", None) is not None:
+            out["drift"] = rt.drift.summary()
+        return out
+
+    @app.get("/api/sync")
+    def sync_status():
+        """Shore copy: enabled (a shore URL is set), rows queued and sent, last success and last error."""
+        st = rt.sync.status()
+        st["last_success_ts"] = iso(st["last_success_ts"]) if st["last_success_ts"] else None
+        st["next_try_ts"] = iso(st["next_try_ts"]) if st["next_try_ts"] else None
+        return st
+
+    @app.get("/api/drift")
+    def drift():
+        """PSI and KS of detector confidences per camera and telemetry residuals against the start-up reference."""
+        return rt.drift.report()
+
+    @app.get("/api/system")
+    def system():
+        return rt.system()
+
+    @app.get("/api/vessel")
+    def vessel():
+        return {"name": rt.vessel.name, "spaces": rt.vessel.spaces,
+                "cameras": [{k: v for k, v in c.items() if k != "source"} for c in rt.vessel.cameras],
+                "sensors": rt.vessel.sensors, "operators": rt.registry.operator_list()}
+
+    # ---- alerts -----------------------------------------------------------------------------
+    @app.get("/api/control-room/summary")
+    def camera_watch_summary():
+        """The same saved alerts the operator sees, without copying incidents or evidence files."""
+        fields = ("id", "title", "hazard", "camera", "space", "status", "created_ts", "ack_ts", "resolved_ts")
+        incidents = rt.alerts.incidents()
+        state = "fault" if incidents["state"] == "normal" and incidents["faults"] else incidents["state"]
+        return {"state": state,
+                "alerts": [{key: row[key] for key in fields} for row in rt.alerts.list(limit=60)]}
+
+    @app.get("/api/alerts")
+    def alerts(status: str | None = None, hazard: str | None = None, limit: int = 100):
+        return rt.alerts.list(status=status, hazard=hazard, limit=max(1, min(limit, 500)))
+
+    @app.get("/api/alerts/{alert_id}")
+    def alert(alert_id: str):
+        a = rt.alerts.get(alert_id)
+        if a is None:
+            raise HTTPException(404, "alert not found")
+        return {**a, "actions": rt.governor.actions(alert_id=alert_id), "provenance": rt.graph.subgraph(alert_id, max_depth=3)}
+
+    # ---- incidents: what the control-room screen shows -------------------------------------------
+    @app.get("/api/incidents")
+    def incidents():
+        """Open alerts grouped by space, the faults apart, and the overall state (normal/caution/warning/alarm)."""
+        out = rt.alerts.incidents()
+        scenario = getattr(rt, "active_scenario", None)
+        if scenario and scenario["name"] in SCENARIO_CLIPS and rt.perception is not None:
+            # A recording plays once and the camera then goes back to its own picture: it is not running any more.
+            cam = rt.perception.cameras.get(SCENARIO_CLIPS[scenario["name"]][0])
+            is_default = getattr(rt.perception, "is_default", None)
+            if cam is not None and is_default is not None and is_default(cam):
+                scenario = rt.active_scenario = None
+        out["demo"] = {"mode": bool(rt.settings.demo_mode), "scenario": scenario["name"] if scenario else None,
+                       "scenario_title": scenario["title"] if scenario else None,
+                       "started_ts": scenario["started_ts"] if scenario else None}
+        return out
+
+    @app.post("/api/incidents/{space}/acknowledge")
+    def incident_acknowledge(request: Request, space: str, body: dict = Body(default={})):
+        """Acknowledge every alert of the incident in a space. Same sign-in as acknowledging one alert."""
+        op = operator(body, request)
+        try:
+            return rt.alerts.acknowledge_incident(space, op, body.get("note"))
+        except AlertError as exc:
+            raise HTTPException(exc.status, str(exc)) from exc
+
+    @app.post("/api/alerts/{alert_id}/{verb}")
+    def alert_verb(request: Request, alert_id: str, verb: str, body: dict = Body(default={})):
+        op = operator(body, request)
+        try:
+            if verb in ("ack", "acknowledge"):
+                return rt.alerts.acknowledge(alert_id, op, body.get("note"))
+            if verb == "resolve":
+                return rt.alerts.resolve(alert_id, op, body.get("disposition"), body.get("note"))
+        except AlertError as exc:
+            raise HTTPException(exc.status, str(exc)) from exc
+        raise HTTPException(404, "unknown verb")
+
+    # ---- questions: read-only answers with citations (llm/qa.py) ---------------------------------------------
+    @app.post("/api/ask")
+    def ask(request: Request, body: AskBody):
+        """Answer a question about the boat from the procedure passages and the live state, with citations.
+        Open like the other reads; it changes nothing and never asks the governor for an action."""
+        question = body.question.strip()
+        if not question:
+            raise HTTPException(422, "Type a question.")
+        if not rt.qa.limit.allow(request.client.host if request.client else "?"):
+            raise HTTPException(429, "Too many questions. Wait a minute and ask again.")
+        try:
+            return rt.qa.ask(question)
+        except Exception:  # noqa: BLE001 - the reason goes to the log, not to the screen
+            log.exception("question could not be answered")
+            raise HTTPException(500, "The question could not be answered just now.") from None
+
+    # ---- governor -----------------------------------------------------------------------------
+    @app.get("/api/governor/actions")
+    def actions(limit: int = 100):
+        return {"pending": rt.governor.pending(), "recent": rt.governor.actions(limit=max(1, min(limit, 500))),
+                "actuators": rt.actuators.history(30), "catalogue": rt.policy["actions"],
+                "approver_roles": rt.policy.get("approver_roles") or {}}
+
+    @app.post("/api/governor/actions")
+    def propose(request: Request, body: dict = Body(...)):
+        """Ask for an action. The proposer field is recorded; it never changes what is allowed."""
+        op = operator(body, request)
+        action = {"id": new_id("act"), "type": "action.proposed", "source": f"operator:{op}", "ts": r3(rt.clock.now()),
+                  "schema_version": "1.0", "action": body.get("action"), "hazard": body.get("hazard"),
+                  "space": body.get("space", "engine_room"), "alert_id": body.get("alert_id"), "event_id": body.get("event_id"),
+                  "proposer": f"operator:{op}", "claimed_impact": body.get("claimed_impact"),
+                  "cited_evidence": body.get("cited_evidence") or [], "rationale": body.get("rationale", ""),
+                  "explanation_id": None}
+        try:
+            return rt.governor.submit(action)
+        except GovernorError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post("/api/governor/actions/{action_id}/{kind}")
+    def approve(request: Request, action_id: str, kind: str, body: dict = Body(default={})):
+        """Approve, confirm or reject a pending action. Returns the signed decision plus ``approval``: whether
+        this person's answer counted (it does not when their role may not approve an action of that level)."""
+        op = operator(body, request)
+        try:
+            decision, receipt = rt.governor.answer(action_id, op, kind)
+        except GovernorError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return {**decision, "approval": receipt}
+
+    @app.get("/api/governor/actions/{action_id}")
+    def action(action_id: str):
+        a = rt.governor.action(action_id)
+        if a is None:
+            raise HTTPException(404, "action not found")
+        return {**a, "decisions": rt.governor.decisions_for(action_id)}
+
+    # ---- cameras ---------------------------------------------------------------------------
+    @app.get("/api/cameras")
+    def cameras():
+        return rt.perception.status() if rt.perception else {"cameras": []}
+
+    @app.get("/api/cameras/{camera_id}/frame.jpg")
+    def frame(camera_id: str):
+        f = rt.buffer.latest(camera_id)
+        if f is None:
+            raise HTTPException(404, "no frame yet")
+        return Response(f[1], media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+    @app.get("/api/cameras/{camera_id}/stream")
+    async def mjpeg(camera_id: str, request: Request):
+        async def gen():
+            last = None
+            while not await request.is_disconnected():
+                f = rt.buffer.latest(camera_id)
+                if f is not None and f[0] != last:
+                    last = f[0]
+                    yield b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + f[1] + b"\r\n"
+                await asyncio.sleep(0.1)
+        return StreamingResponse(gen(), media_type="multipart/x-mixed-replace; boundary=frame")
+
+    @app.post("/api/cameras/{camera_id}/control")
+    def camera_control(request: Request, camera_id: str, body: dict = Body(...)):
+        operator(body, request)
+        try:
+            rt.perception.control(camera_id, {k: v for k, v in body.items() if k not in ("operator", "pin")})
+        except (KeyError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        return {"ok": True}
+
+    @app.get("/api/footage")
+    def footage():
+        """The real video library (data/video/catalog.json)."""
+        return catalogue.clips()
+
+    @app.post("/api/cameras/{camera_id}/footage")
+    def play_footage(request: Request, camera_id: str, body: dict = Body(...)):
+        operator(body, request)
+        path = str(body.get("path") or "")
+        if path == "default":       # put the camera's own (vessel.yaml) picture back
+            spec, msg = None, {"cmd": "default"}
+        elif path == "synthetic":
+            spec = {"type": "synthetic", "seed": 7, "fps": 10}
+            msg = {"cmd": "source", "source": spec}
+        else:   # only clips listed in the catalogue can be played: no arbitrary files from disk
+            if path not in catalogue.paths():
+                raise HTTPException(422, "not a clip in the footage catalogue")
+            # Played once: when the clip ends the camera returns to its default source.
+            spec = {"type": "file", "path": path, "loop": False}
+            msg = {"cmd": "source", "source": spec}
+        try:
+            rt.perception.control(camera_id, msg)
+        except (KeyError, ValueError, OSError, AttributeError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        return {"ok": True, "camera": camera_id, "source": spec or rt.perception.cameras[camera_id].source_spec}
+
+    # ---- telemetry ---------------------------------------------------------------------------
+    @app.get("/api/telemetry")
+    def telemetry():
+        return rt.telemetry.status()
+
+    @app.get("/api/telemetry/{sensor_id}/series")
+    def series(sensor_id: str, seconds: float = 600):
+        return {"sensor_id": sensor_id, "points": rt.telemetry.series(sensor_id, seconds)}
+
+    @app.post("/api/telemetry/fault")
+    def telemetry_fault(request: Request, body: dict = Body(...)):
+        operator(body, request)
+        try:
+            return rt.sim.inject(body["kind"], body.get("target"), body.get("magnitude"), body.get("ramp_s"), body.get("duration_s"))
+        except (KeyError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    # ---- hot-work permits ------------------------------------------------------------------------
+    @app.get("/api/hot-work")
+    def hot_work_list():
+        now = rt.clock.now()
+        return [p for p in rt.events.permits.values() if p["until"] >= now]
+
+    @app.post("/api/hot-work")
+    def hot_work_declare(request: Request, body: dict = Body(...)):
+        """Declare hot work (welding, cutting) in a space for up to 4 hours. Only then is a small flame next to a person set aside."""
+        op = operator(body, request)
+        sp = str(body.get("space") or "")
+        if sp not in {s["id"] for s in rt.vessel.spaces}:
+            raise HTTPException(422, "unknown space")
+        minutes = max(5.0, min(float(body.get("minutes") or 60), 240.0))
+        p = rt.events.declare_hot_work(sp, rt.clock.now() + minutes * 60, op)
+        _audit(op, "hot_work_permit", {"space": sp, "minutes": minutes})
+        return p
+
+    @app.delete("/api/hot-work/{space_id}")
+    def hot_work_end(request: Request, space_id: str):
+        op = operator({}, request)
+        rt.events.end_hot_work(space_id)
+        _audit(op, "hot_work_end", {"space": space_id})
+        return {"ok": True}
+
+    # ---- evidence ------------------------------------------------------------------------------
+    @app.get("/api/evidence/{name}")
+    def evidence(name: str):
+        path = (rt.settings.evidence_dir / name).resolve()
+        if path.parent != rt.settings.evidence_dir.resolve() or not path.exists():
+            raise HTTPException(404, "no such file")
+        return FileResponse(path)
+
+    # ---- demo scenarios and failure injection ------------------------------------------------------
     def available(name: str) -> bool:
         recording = SCENARIO_CLIPS.get(name) or SCENARIO_LOOPS.get(name)
         return not recording or (rt.settings.root / recording[1]).is_file()
@@ -192,7 +628,20 @@ def create_app(rt, *, project: bool = False, platform: FastAPI | None = None) ->
         steps = [step for step in DEMO_SCRIPT if not step["scenario"] or available(step["scenario"])]
         return [{"step": i, **step} for i, step in enumerate(steps, 1)]
 
+    @app.post("/api/demo/{name}")
+    def demo(request: Request, name: str, body: dict = Body(default={})):
+        operator(body, request)
+        if name not in SCENARIOS:
+            raise HTTPException(404, "unknown scenario")
+        if not available(name):
+            raise HTTPException(422, "The recording for this scenario is unavailable on this machine")
+        try:
+            run_scenario(rt, name)
+        except (KeyError, ValueError, OSError) as exc:      # a clip that is not on this machine, a camera not fitted
+            raise HTTPException(422, f"could not start '{name}': {exc}") from exc
+        return {"ok": True, "scenario": name, "title": SCENARIO_TITLES.get(name, name), "description": SCENARIOS[name]}
 
+    # ---- live feed ---------------------------------------------------------------------------
     @app.get("/api/stream")
     async def stream(request: Request):
         loop = asyncio.get_running_loop()
@@ -219,8 +668,13 @@ def create_app(rt, *, project: bool = False, platform: FastAPI | None = None) ->
                 rt.bus.unsubscribe(sub)
         return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
 
+    @app.exception_handler(Exception)
+    async def errors(request: Request, exc: Exception):
+        log.exception("unhandled error on %s", request.url.path)   # details stay in the log, not in the response
+        return JSONResponse({"detail": "internal error (see the server log)"}, status_code=500)
 
     return app
+
 
 def clip_title(name: str) -> str:
     """The plain title of a recording scenario without its "Recording: " prefix (the screen adds that word)."""

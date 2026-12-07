@@ -129,6 +129,17 @@ class Analyst:
         tiers.append(("local model", self.s.llm_local_base_url, self.s.llm_local_model, None))
         return tiers
 
+    def complete(self, messages: list[dict], max_tokens: int = 300, timeout: float | None = None) -> tuple[str, str, str] | None:
+        """One chat completion from the first tier that answers: ``(text, source, model)``, or None when none does
+        or the language model is switched off. Used by the question-and-answer panel (llm/qa.py)."""
+        if not self.s.llm_enabled:
+            return None
+        for source, base, model, key in self._tiers():
+            try:
+                return self._ask(base, model, key, messages, max_tokens=max_tokens, timeout=timeout), source, model
+            except Exception as exc:
+                self.last_error = f"{source}: {type(exc).__name__}"
+        return None
 
     def explain(self, alert: dict[str, Any]) -> dict[str, Any] | None:
         given = pick_passages(self.passages, alert["hazard"])

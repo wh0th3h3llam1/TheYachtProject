@@ -158,6 +158,23 @@ class Operator(Base):
     active: Mapped[int] = mapped_column(Integer, default=1)
 
 
+class Outbox(Base):
+    """Store-and-forward queue for the optional shore copy (see ``eris_monitor.sync``).
+
+    One row per record to send. ``id`` is the idempotency key the shore side de-duplicates on: the record's own
+    id (decision, approval, new alert), or ``<alert id>:<status>`` for an alert being acknowledged or resolved,
+    since one alert produces several records. ``sent_ts`` is NULL until the shore answered 2xx.
+    """
+
+    __tablename__ = "outbox"
+    __table_args__ = (Index("ix_outbox_sent_created", "sent_ts", "created_ts"),)
+    id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    topic: Mapped[str] = mapped_column(String(64))
+    payload: Mapped[dict] = mapped_column(JsonCol)
+    created_ts: Mapped[float] = mapped_column(Float)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    next_try_ts: Mapped[float] = mapped_column(Float)
+    sent_ts: Mapped[float | None] = mapped_column(Float, nullable=True)
 
 
 class ActuatorLog(Base):

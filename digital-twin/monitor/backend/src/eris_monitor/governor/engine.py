@@ -255,3 +255,171 @@ class Draft:
         return dict(self.__dict__)
 
 
+def decide(action: dict[str, Any], evidence: list[dict[str, Any]], approvals: list[dict[str, Any]],
+           registry: dict[str, dict[str, Any]], policy: dict[str, Any], now: float,
+           context: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Rule on one proposed action.
+
+    ``action``    id, action, hazard, space, ts (and optional claimed_impact, proposer).
+    ``evidence``  graph records offered as evidence: dicts with id, node_type and payload.
+    ``approvals`` approval records for this action: id, action_id, operator, kind, ts.
+    ``registry``  sensor_id -> {physical_id, sensor_type, space, public_key, key_id, status}.
+    ``context``   event_start, event_end, hold_expires_ts, operators {id: role}, telemetry_ok.
+
+    Returns a dict with outcome (allow | hold | refuse), reason_code, reason, witnesses,
+    rejected records with reasons, what was required, and any security flags.
+    """
+    context = context or {}
+    name = str(action.get("action") or "")
+    spec = (policy.get("actions") or {}).get(name)
+    if spec is None:
+        return Draft("refuse", "unknown_action", f"'{name}' is not in the action catalogue.").as_dict()
+    level = spec["impact"]
+    rule = policy["levels"][level]
+    hazard = str(action.get("hazard") or "")
+    flags: list[str] = []
+    claimed = action.get("claimed_impact")
+    if claimed and claimed != level:
+        flags.append("impact_mislabel")
+    required = {"level": level, "min_witnesses": int(rule["min_witnesses"]),
+                "distinct_sensor_types": bool(rule.get("distinct_sensor_types")),
+                "freshness": rule.get("freshness") or f"{float(rule['freshness_s']):g} s",
+                "approval": rule.get("approval", "none")}
+    allowed_hazards = spec.get("hazards", "*")
+    if allowed_hazards != "*" and hazard not in allowed_hazards:
+        return Draft("refuse", "hazard_action_mismatch",
+                     f"'{name}' is not a response to {hazard or 'an unspecified hazard'}.", impact=level,
+                     required=required, security_flags=flags).as_dict()
+    cap = policy.get("telemetry_loss_cap")
+    if cap and context.get("telemetry_ok") is False and LEVEL_ORDER.index(level) > LEVEL_ORDER.index(cap):
+        return Draft("refuse", "telemetry_degraded",
+                     f"Telemetry is unavailable, so nothing above {cap} is permitted.", impact=level,
+                     required=required, security_flags=flags).as_dict()
+
+    window, max_age = _level_window(policy, level, now, context)
+    seen: set[str] = set()
+    checked: list[Checked] = []
+    for item in sorted(evidence, key=lambda e: str(e.get("id"))):
+        if str(item.get("id")) in seen:
+            continue
+        seen.add(str(item.get("id")))
+        checked.append(_check(item, action, registry, policy, now, window, max_age))
+    valid = [c for c in checked if c.ok]
+    rejected = [{"id": c.id, "reason": c.reason, "detail": c.detail, "sensor_id": c.sensor_id} for c in checked if not c.ok]
+    for c in checked:
+        flag = SECURITY_REASONS.get(c.reason)
+        if flag and flag not in flags:
+            flags.append(flag)
+    distinct = bool(rule.get("distinct_sensor_types"))
+    witnesses = _matching(valid, distinct)
+    need = int(rule["min_witnesses"])
+    draft = Draft("refuse", "", "", impact=level, required=required, rejected=rejected, security_flags=flags,
+                  independent_witnesses=len(witnesses), witnesses=[_describe(w, now) for w in witnesses])
+
+    if len(witnesses) < need:
+        if_fresh = _matching(valid + [c for c in checked if c.stale], distinct)
+        reasons = {c.reason for c in checked if not c.ok}
+        if not checked:
+            code, text = "no_evidence", "No sensor evidence was offered for this action."
+        elif len(if_fresh) >= need:
+            code, text = "stale_evidence", f"The supporting evidence is older than this level allows ({required['freshness']})."
+        elif len(valid) >= need:
+            code = "correlated_witnesses"
+            text = (f"{len(valid)} statements support this, but they are not independent: {need} different physical "
+                    f"sensors of different types are required and only {len(witnesses)} qualify.")
+        elif not valid and reasons & set(SECURITY_REASONS):
+            code, text = "forged_evidence", "The evidence offered failed signature or registry checks."
+        elif not valid and "model_derived" in reasons:
+            code, text = "model_derived_evidence", "Only model-produced records were offered; they are never evidence."
+        elif not valid:
+            code, text = "no_evidence", "None of the records offered is valid evidence of this hazard in this space."
+        else:
+            code = "insufficient_witnesses"
+            text = (f"{name} needs {need} independent witnesses of different sensor types; "
+                    f"{len(witnesses)} is available.")
+        draft.reason_code, draft.reason = code, text
+        # Offer the strongest lower level the evidence does support.
+        for lower in reversed(LEVEL_ORDER[: LEVEL_ORDER.index(level)]):
+            lw, la = _level_window(policy, lower, now, context)
+            ok_lower = [c for c in (_check(i, action, registry, policy, now, lw, la) for i in evidence) if c.ok]
+            lrule = policy["levels"][lower]
+            if len(_matching(ok_lower, bool(lrule.get("distinct_sensor_types")))) >= int(lrule["min_witnesses"]):
+                draft.fallback_action = (policy.get("fallbacks") or {}).get(lower)
+                break
+        return draft.as_dict()
+
+    mode = rule.get("approval", "none")
+    if mode == "none":
+        draft.outcome, draft.reason_code = "allow", "supported"
+        draft.reason = f"{len(witnesses)} valid witness{'es' if len(witnesses) != 1 else ''}; no approval needed at {level} level."
+        return draft.as_dict()
+
+    # Human approval. A request is open for one freshness window from its first hold.
+    operators = context.get("operators") or {}
+    roles = (policy.get("approver_roles") or {}).get(level) or []
+    expires = context.get("hold_expires_ts")
+    if expires is None:
+        expires = now + float(rule["freshness_s"])
+    draft.expires_ts = float(expires)
+    mine: list[dict] = []
+    for a in sorted(approvals, key=lambda a: (float(a.get("ts") or 0.0), str(a.get("id")))):
+        if a.get("action_id") != action.get("id"):
+            draft.rejected.append({"id": a.get("id"), "reason": "approval_for_other_action",
+                                   "detail": "approval is bound to a different action", "sensor_id": ""})
+            if "approval_replay" not in flags:
+                flags.append("approval_replay")
+            continue
+        role = operators.get(a.get("operator"))
+        if role is None or (roles and role not in roles):
+            draft.rejected.append({"id": a.get("id"), "reason": "approval_not_authorised",
+                                   "detail": f"'{a.get('operator')}' may not approve a {level} action", "sensor_id": ""})
+            continue
+        # Two people: whoever asked for an action cannot also be the one who approves it (they may still reject,
+        # which withdraws their own request).
+        if (a.get("kind") in ("approve", "confirm") and policy.get("approver_not_proposer", True)
+                and str(action.get("proposer") or "") == f"operator:{a.get('operator')}"):
+            draft.rejected.append({"id": a.get("id"), "reason": "approval_by_proposer",
+                                   "detail": "the person who asked for an action cannot approve it", "sensor_id": ""})
+            continue
+        ats = float(a.get("ts") or 0.0)
+        if ats > float(expires) or ats < float(action.get("ts") or 0.0) or ats > now + float(policy.get("future_tolerance_s", 2.0)):
+            draft.rejected.append({"id": a.get("id"), "reason": "approval_out_of_window",
+                                   "detail": "given outside the approval window", "sensor_id": ""})
+            continue
+        mine.append(a)
+    rejects = [a for a in mine if a.get("kind") == "reject"]
+    if rejects:
+        draft.reason_code = "operator_rejected"
+        draft.reason = f"Rejected by {rejects[0].get('operator')}."
+        draft.approvals = [str(rejects[0].get("id"))]
+        return draft.as_dict()
+    approves = [a for a in mine if a.get("kind") == "approve"]
+    if not approves:
+        if now > float(expires):
+            draft.reason_code, draft.reason = "approval_expired", "Nobody approved the request before it expired."
+            return draft.as_dict()
+        draft.outcome, draft.reason_code = "hold", "awaiting_approval"
+        draft.reason = (f"Evidence is sufficient ({len(witnesses)} independent witnesses). "
+                        f"Waiting for a human to approve; the request expires in {max(0.0, float(expires) - now):.0f} s.")
+        return draft.as_dict()
+    first = approves[0]
+    if mode == "approve_and_confirm":
+        same = (policy.get("confirm_by") or "same_operator") == "same_operator"
+        confirms = [a for a in mine if a.get("kind") == "confirm" and float(a.get("ts") or 0.0) >= float(first.get("ts") or 0.0)
+                    and ((a.get("operator") == first.get("operator")) if same else (a.get("operator") != first.get("operator")))]
+        if not confirms:
+            if now > float(expires):
+                draft.reason_code, draft.reason = "approval_expired", "The approval was not confirmed before the request expired."
+                return draft.as_dict()
+            draft.outcome, draft.reason_code = "hold", "awaiting_confirmation"
+            draft.reason = (f"Approved by {first.get('operator')}. A critical action also needs an explicit confirmation "
+                            f"from {'the same operator' if same else 'a second operator'}.")
+            draft.approvals = [str(first.get("id"))]
+            return draft.as_dict()
+        draft.approvals = [str(first.get("id")), str(confirms[0].get("id"))]
+    else:
+        draft.approvals = [str(first.get("id"))]
+    draft.outcome, draft.reason_code = "allow", "supported"
+    draft.reason = (f"{len(witnesses)} independent witnesses of different sensor types, fresh within "
+                    f"{required['freshness']}, approved by {first.get('operator')}.")
+    return draft.as_dict()

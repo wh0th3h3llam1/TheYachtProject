@@ -83,9 +83,48 @@ class Database:
             for stmt in append_only_ddl(self.dialect):
                 conn.execute(text(stmt))
 
+    def _alembic(self, fn: str, revision: str) -> None:
+        from alembic import command
+        from alembic.config import Config
 
+        cfg = Config()
+        cfg.set_main_option("script_location", str(MIGRATIONS))
+        cfg.set_main_option("sqlalchemy.url", self.url.replace("%", "%%"))
+        with self.engine.begin() as conn:
+            cfg.attributes["connection"] = conn
+            getattr(command, fn)(cfg, revision)
 
+    def migrate(self) -> None:
+        """Bring the schema to the latest Alembic revision."""
+        self._alembic("upgrade", "head")
 
+    def stamp(self, revision: str) -> None:
+        """Record ``revision`` as applied without running it."""
+        self._alembic("stamp", revision)
+
+    def ensure_schema(self) -> str:
+        """Create or migrate the schema at start-up. Returns what was done.
+
+        * empty database: ``create_all`` (fast, and identical to the migrations; a test checks that), then
+          stamp it at head -> ``"created"``
+        * database already under Alembic: upgrade to head -> ``"upgraded"``
+        * database made by ``create_all`` before migrations existed: it matches revision 0001, so stamp 0001 and
+          upgrade from there -> ``"baselined"``. Nothing is recreated and no rows are lost.
+        """
+        from sqlalchemy import inspect
+
+        tables = set(inspect(self.engine).get_table_names())
+        if "alembic_version" in tables:
+            self.migrate()
+            return "upgraded"
+        if not tables & set(Base.metadata.tables):
+            self.create_all()
+            self.stamp("head")
+            return "created"
+        self.stamp(BASELINE_REVISION)
+        self.migrate()
+        log.info("database had no migration history; stamped %s and upgraded to head", BASELINE_REVISION)
+        return "baselined"
 
     @contextmanager
     def read(self) -> Iterator[Session]:

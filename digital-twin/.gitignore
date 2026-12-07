@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+models/*.pt
+models/*.onnx
+web/node_modules/
+web/dist/
+training/datasets/
+training/runs/
+training/*.pt

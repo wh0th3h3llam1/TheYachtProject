@@ -135,7 +135,24 @@ class EventProcessor:
                 continue
             if cls not in best or st["confidence"] > best[cls]["confidence"]:
                 best[cls] = st
-
+        need_permit = bool(self.hot_work.get("require_permit", True))
+        if self.hot_work.get("enabled") and persons and "fire" in best and (not need_permit or self.permit_active(space, ts)):
+            flame = best["fire"]
+            reach = float(self.hot_work.get("reach", 0.6))
+            area = _area(flame.get("bbox"))
+            beside = [p for p in persons if _near(flame.get("bbox"), p.get("bbox"), reach)]
+            near = bool(beside)
+            # torch size: small in the frame, or small next to the person holding it (never above the ceiling)
+            ratio = self.hot_work.get("max_flame_to_person")
+            small = area <= float(self.hot_work.get("max_flame_area", 0.03)) or (
+                ratio is not None and area <= float(self.hot_work.get("max_flame_area_ceiling", 0.03))
+                and any(area <= float(ratio) * _area(p.get("bbox")) for p in beside))
+            track = self.tracks.get((camera, "fire"))
+            if small and near and not (track and track.state == "active"):
+                best.pop("fire")
+                self.suppressed_hot_work += 1
+                t = self.tracks.setdefault((camera, "fire"), Track())
+                t.suppressed_frames += 1
         for hazard in self.hazards:
             key = (camera, hazard)
             st = best.get(hazard)

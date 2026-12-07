@@ -149,7 +149,341 @@ class AlertService:
         return alert_dict(row, self._legacy_source)
 
     # ---- the alarm path ------------------------------------------------------------
+    def _on_event(self, topic: str, ev: dict[str, Any]) -> None:
+        now = self.clock.now()
+        event_row = dict(id=ev["id"], hazard=ev["hazard"], space=ev["space"], camera=ev.get("camera"),
+                         sensor_id=ev["sensor_id"], origin=ev.get("origin", "vision"), start_ts=ev["start_ts"],
+                         end_ts=ev.get("end_ts"), peak_confidence=ev["peak_confidence"],
+                         state="closed" if ev.get("end_ts") else "open", mode=ev.get("mode", "hysteresis"),
+                         meta={"detectors": ev.get("detectors") or [], "statement_ids": ev.get("statement_ids") or [],
+                               "within_cooldown_of": ev.get("within_cooldown_of"), "confirmed_ts": ev["ts"],
+                               "security": ev.get("security")})
+        prior = ev.get("within_cooldown_of")
+        with self._lock:
+            prior_alert = self.by_event.get(prior) if prior else None
+        if prior and prior_alert is None:
+            with self.db.read() as s:
+                prior_alert = s.scalar(select(AlertRow.id).where(AlertRow.event_id == prior))
+        if prior_alert is None:
+            # Alarm flood control (ISA-18.2 "chattering"): while an alert for the same hazard from the same camera or
+            # sensor in the same space is still open, a new event re-arms it as a recurrence instead of opening another.
+            try:
+                with self.db.read() as s:
+                    prior_alert = s.scalar(select(AlertRow.id).where(
+                        AlertRow.hazard == ev["hazard"], AlertRow.space == ev["space"],
+                        AlertRow.camera == ev.get("camera"), AlertRow.sensor_id == ev["sensor_id"],
+                        AlertRow.status != "resolved").order_by(AlertRow.created_ts.desc()).limit(1))
+            except StorageError:
+                prior_alert = None
+        if prior_alert:
+            # Never fold a new event into an alert that is already closed: a real fire just after a "false alarm"
+            # must raise a new, visible alert (found in the audit).
+            try:
+                with self.db.read() as s:
+                    st = s.scalar(select(AlertRow.status).where(AlertRow.id == prior_alert))
+            except StorageError:
+                st = None
+            if st == "resolved":
+                prior_alert = None
+        if prior_alert:
+            self.by_event[ev["id"]] = prior_alert
 
+            def write_recurrence() -> None:
+                with self.db.write() as s:
+                    if s.get(EventRow, ev["id"]) is None:
+                        s.add(EventRow(**event_row))
+                    row = s.get(AlertRow, prior_alert)
+                    if row is not None:
+                        row.recurrences += 1
+                        row.peak_confidence = max(row.peak_confidence, ev["peak_confidence"])
+                        row.updated_ts = now
+
+            self.retry.run(f"recurrence of {prior_alert}", write_recurrence)
+            self._publish_update(prior_alert, {"recurrence_event": ev["id"]})
+            return
+
+        space_name, sensor_name = self._names(ev["space"], ev.get("camera") or ev.get("sensor_id"))
+        # A telemetry event has its own wording and severity ("coolant above its limit" is not "hot spot in view").
+        key = ev["hazard"]
+        if ev.get("origin") == "telemetry" and f"telemetry:{key}" in (self.policy.get("templates") or {}):
+            key = f"telemetry:{key}"
+        severity = severity_for(key, ev["peak_confidence"], self.policy)
+        text = render_template(key, self.policy, space_name=space_name, sensor_name=sensor_name,
+                               start_ts=ev["start_ts"], confidence=ev["peak_confidence"],
+                               confirm_s=f"{max(0.0, ev['ts'] - ev['start_ts']):.1f}", detail=ev.get("note") or "")
+        alert = Alert(id=new_id("alr"), source="alerts", ts=r3(now), event_id=ev["id"], hazard=ev["hazard"],
+                      severity=severity, space=ev["space"], camera=ev.get("camera"), sensor_id=ev.get("sensor_id"),
+                      origin=ev.get("origin", "vision"), title=text["title"], explanation=text["explanation"],
+                      explanation_source="template", recommended_actions=text["actions"],
+                      peak_confidence=ev["peak_confidence"], start_ts=ev["start_ts"]).model_dump()
+        # What the camera or sensor was showing when this was raised: live, a recording, or a simulation. Stored
+        # with the alert, so a replayed ship fire can never later be read as this boat.
+        source = self._source(ev.get("camera"), ev.get("sensor_id"))
+        meta = {"confirmed_ts": ev["ts"], "first_frame_ts": ev.get("first_frame_ts"), "detectors": ev.get("detectors") or [],
+                "mode": ev.get("mode"), "peak_statement_id": ev.get("peak_statement_id"), "security": ev.get("security"),
+                "source": source}
+        alert.update(created_ts=r3(now), updated_ts=r3(now), ack_ts=None, ack_by=None, resolved_ts=None, resolved_by=None,
+                     disposition=None, note=None, evidence={}, citations=[], explanation_model=None, meta=meta,
+                     source=dict(source))
+
+        def write() -> None:
+            with self.db.write() as s:
+                if s.get(EventRow, ev["id"]) is None:
+                    s.add(EventRow(**event_row))
+                if s.scalar(select(AlertRow.id).where(AlertRow.event_id == ev["id"])) is None:
+                    s.add(AlertRow(
+                        id=alert["id"], event_id=ev["id"], hazard=alert["hazard"], severity=alert["severity"],
+                        status=alert["status"], space=alert["space"], camera=alert["camera"], sensor_id=alert["sensor_id"],
+                        origin=alert["origin"], title=alert["title"], explanation=alert["explanation"],
+                        explanation_source="template", recommended_actions=alert["recommended_actions"], citations=[],
+                        peak_confidence=alert["peak_confidence"], start_ts=alert["start_ts"], created_ts=now,
+                        updated_ts=now, evidence={}, recurrences=0, meta=meta))
+            with self._lock:
+                self.unsaved.pop(alert["id"], None)
+
+        with self._lock:
+            self.by_event[ev["id"]] = alert["id"]
+            self.unsaved[alert["id"]] = alert
+        alert["storage_ok"] = self.retry.run(f"alert {alert['id']}", write)
+        self.raised += 1
+        alert["meta"]["raised_ts"] = r3(self.clock.now())
+        self.bus.publish(T_ALERT_NEW, alert)
+        log.info("ALERT %s %s in %s (%s, conf %.2f)%s", alert["severity"].upper(), alert["hazard"], alert["space"],
+                 alert["id"], alert["peak_confidence"], "" if alert["storage_ok"] else " [not yet stored]")
+
+    def _on_sustained(self, topic: str, msg: dict[str, Any]) -> None:
+        alert_id = self.by_event.get(msg["event_id"])
+        peak = float(msg.get("peak_confidence") or 0.0)
+        if not alert_id or peak <= self._peak_written.get(alert_id, 0.0) + 0.01:
+            return
+        self._peak_written[alert_id] = peak
+        changed: dict[str, Any] = {}
+
+        def write() -> None:
+            with self.db.write() as s:
+                ev = s.get(EventRow, msg["event_id"])
+                if ev is not None and peak > ev.peak_confidence:
+                    ev.peak_confidence = peak
+                row = s.get(AlertRow, alert_id)
+                if row is not None and peak > row.peak_confidence:
+                    row.peak_confidence = peak
+                    sev = severity_for(row.hazard, peak, self.policy)
+                    if ORDER.index(sev) > ORDER.index(row.severity):
+                        row.severity = sev
+                        changed["severity"] = sev
+                    row.updated_ts = self.clock.now()
+
+        self.retry.run(f"peak of {alert_id}", write)
+        if changed:
+            self._publish_update(alert_id, changed)
+
+    def _on_closed(self, topic: str, msg: dict[str, Any]) -> None:
+        def write() -> None:
+            with self.db.write() as s:
+                ev = s.get(EventRow, msg["event_id"])
+                if ev is not None:
+                    ev.end_ts, ev.state = msg["end_ts"], "closed"
+                    ev.peak_confidence = max(ev.peak_confidence, float(msg.get("peak_confidence") or 0.0))
+
+        self.retry.run(f"close of {msg['event_id']}", write)
+        alert_id = self.by_event.get(msg["event_id"])
+        if alert_id:
+            self._publish_update(alert_id, {"event_end_ts": msg["end_ts"]})
+            self._close_cleared_fault(alert_id, msg.get("note"))
+
+    def _close_cleared_fault(self, alert_id: str, note: str | None) -> None:
+        """A camera or sensor fault that has cleared and that somebody has acknowledged needs nobody any more:
+        close it. One that nobody has acknowledged stays on the list, in the past tense, until a person closes
+        it, so that a camera that was blind for a while is not forgotten without anyone having seen it."""
+        try:
+            current = self.get(alert_id)
+            if current is None or current["hazard"] not in FAULT_HAZARDS or current["status"] != "acknowledged":
+                return
+            self._event_ends([current])
+            if current["event_end_ts"] is None:
+                return
+            self._transition(alert_id, "resolved", "system:cleared", disposition="confirmed", note=note)
+        except AlertError:
+            pass        # closed by a person a moment ago, or storage is away: it stays listed as cleared
+        except Exception:  # noqa: BLE001 - tidying up must never break the alarm path
+            log.exception("could not close the cleared fault %s", alert_id)
+
+    def _on_explanation(self, topic: str, msg: dict[str, Any]) -> None:
+        alert_id = msg["alert_id"]
+        applied: dict[str, Any] = {}
+
+        def write() -> None:
+            with self.db.write() as s:
+                row = s.get(AlertRow, alert_id)
+                if row is None or SOURCE_RANK.get(msg["explanation_source"], 0) < SOURCE_RANK.get(row.explanation_source, 0):
+                    return
+                row.explanation, row.explanation_source = msg["text"], msg["explanation_source"]
+                row.explanation_model = msg.get("model")
+                if msg.get("recommended_actions"):
+                    row.recommended_actions = msg["recommended_actions"]
+                row.citations = msg.get("citations") or []
+                row.updated_ts = self.clock.now()
+                applied["ok"] = True
+
+        self.retry.run(f"explanation of {alert_id}", write)
+        if applied:
+            self._publish_update(alert_id, {"explanation_source": msg["explanation_source"]})
+
+    def _on_evidence(self, topic: str, msg: dict[str, Any]) -> None:
+        alert_id = msg.get("alert_id") or self.by_event.get(msg.get("event_id", ""))
+        if not alert_id:
+            return
+
+        def write() -> None:
+            with self.db.write() as s:
+                row = s.get(AlertRow, alert_id)
+                if row is not None:
+                    row.evidence = {**(row.evidence or {}), **msg["evidence"]}
+                    row.updated_ts = self.clock.now()
+
+        self.retry.run(f"evidence of {alert_id}", write)
+        self._publish_update(alert_id, {"evidence": list(msg["evidence"])})
+
+    def _publish_update(self, alert_id: str, change: dict[str, Any]) -> None:
+        current = self.get(alert_id)
+        if current is not None:
+            self.bus.publish(T_ALERT_UPDATED, {**current, "change": change})
+
+    def tick(self) -> int:
+        self._escalate()
+        return self.retry.flush()
+
+    def _escalate(self) -> None:
+        """Re-announce ALARM-priority alerts nobody has acknowledged: after `escalate_after_s`, then every
+        `escalate_every_s`. Each escalation is published (the console re-alarms) and pushed off-console if configured."""
+        now = self.clock.now()
+        if now - self._last_escalation_check < 5:
+            return
+        if self._startup_close_pending:
+            return      # alerts left over from an earlier run are still being closed: do not announce them
+        self._last_escalation_check = now
+        esc = self.policy.get("escalation") or {}
+        first, every = float(esc.get("after_s", 120)), float(esc.get("every_s", 300))
+        try:
+            with self.db.read() as s:
+                rows = list(s.execute(select(AlertRow.id, AlertRow.title, AlertRow.space, AlertRow.severity, AlertRow.created_ts)
+                                      .where(AlertRow.status == "active", AlertRow.severity.in_(("critical", "high")))))
+        except StorageError:
+            return
+        due_now = []
+        for aid, title, space, sev, created in rows:
+            age = now - created
+            if age < first:
+                continue
+            target = 1 + int((age - first) // every)       # the level this alert should be at now
+            if target > self._escalated.get(aid, 0):
+                self._escalated[aid] = target            # jump straight there: one announcement, never a catch-up burst
+                due_now.append((aid, title, space, sev, age, target))
+        if not due_now:
+            return
+        if not self._escalation_started:
+            # First pass after a (re)start: one combined reminder instead of one per old alarm. In demo mode nothing
+            # is left to remind about (close_open ran at start-up); with live sources the alarms that were kept are.
+            self._escalation_started = True
+            if len(due_now) > 1:
+                titles = sorted({t for _, t, *_ in due_now})
+                msg = {"alert_id": None, "level": 0, "count": len(due_now), "unacknowledged_s": round(max(x[4] for x in due_now)),
+                       "title": f"{len(due_now)} alarms still unacknowledged after restart: " + "; ".join(titles[:3]), "space": None}
+                self.bus.publish("alerts/escalated", msg)
+                self.notifier.send("ALARMS not acknowledged", msg["title"], "high")
+                log.warning("ESCALATION after restart: %d unacknowledged alarms", len(due_now))
+                return
+        self._escalation_started = True
+        for aid, title, space, sev, age, level in due_now:
+            msg = {"alert_id": aid, "level": level, "unacknowledged_s": round(age), "title": title, "space": space}
+            self.bus.publish("alerts/escalated", msg)
+            space_name = self.vessel.space_name(space) if self.vessel else space
+            self.notifier.send(f"ALARM not acknowledged: {title}", f"{space_name}. Unacknowledged for {int(age // 60)} min.",
+                               "urgent" if sev == "critical" else "high")
+            log.warning("ESCALATION %d: %s unacknowledged for %.0f s", level, aid, age)
+
+    # ---- lifecycle -----------------------------------------------------------------
+    def _transition(self, alert_id: str, to: str, operator: str, disposition: str | None = None,
+                    note: str | None = None) -> dict[str, Any]:
+        now = self.clock.now()
+        try:
+            with self.db.write() as s:
+                row = s.get(AlertRow, alert_id)
+                if row is None:
+                    raise AlertError("Alert not found", 404)
+                if (row.status, to) not in TRANSITIONS:
+                    raise AlertError(f"An alert that is {row.status} cannot be {to}.", 409)
+                row.status, row.updated_ts = to, now
+                if to == "acknowledged":
+                    row.ack_ts, row.ack_by = now, operator
+                else:
+                    row.resolved_ts, row.resolved_by = now, operator
+                    row.disposition = disposition or "confirmed"
+                if note:
+                    row.note = note
+                s.add(Audit(ts=now, actor=operator, verb=to, target=alert_id, detail={"disposition": disposition, "note": note}))
+                out = self._dict(row)
+        except StorageError as exc:
+            raise AlertError(f"Storage is not available: {exc}", 503) from exc
+        self.bus.publish(T_ALERT_UPDATED, {**out, "change": {"status": to}})
+        return out
+
+    def acknowledge(self, alert_id: str, operator: str, note: str | None = None) -> dict[str, Any]:
+        return self._transition(alert_id, "acknowledged", operator, note=note)
+
+    def resolve(self, alert_id: str, operator: str, disposition: str | None = None, note: str | None = None) -> dict[str, Any]:
+        """Close an alert. While the camera or sensor still reports the hazard this needs a reason (``note``):
+        an event that is still running raises nothing new, so closing it would leave the screen NORMAL with
+        the hazard still there."""
+        if disposition not in (None, "confirmed", "false_alarm", "test"):
+            raise AlertError("disposition must be confirmed, false_alarm or test", 422)
+        note = (note or "").strip() or None
+        if note is None:
+            current = self.get(alert_id)
+            if current is not None and current["status"] != "resolved" and current["hazard"] not in ONE_OFF_HAZARDS:
+                self._event_ends([current])
+                if current["event_end_ts"] is None:
+                    raise AlertError(STILL_DETECTED, 409)
+        return self._transition(alert_id, "resolved", operator, disposition=disposition, note=note)
+
+    def close_open(self, actor: str, note: str, keep_live: bool = False) -> list[str]:
+        """Close every open alert as a test: ``resolved``, disposition ``test``, by ``actor``.
+
+        Used at start-up (``system:restart``: alarms left open by an earlier run, so the screen starts NORMAL) and
+        by the demo "reset" scenario (``system:reset``). With ``keep_live`` an alert whose source was a live
+        camera or sensor is left alone: only what came from a recording, a drawn scene or the engine model is
+        closed. This vessel is entirely demo, so the runtime passes ``keep_live=False`` while ``demo_mode`` is on.
+        A fire that is really still burning is detected again within seconds and raises a new alert.
+        Returns the ids closed now (none if storage failed: the close is then retried with the other writes)."""
+        now = self.clock.now()
+        closed: list[dict[str, Any]] = []
+
+        def write() -> None:
+            closed.clear()
+            with self.db.write() as s:
+                rows = s.scalars(select(AlertRow).where(AlertRow.status != "resolved", AlertRow.created_ts <= now))
+                for row in rows:
+                    source = (row.meta or {}).get("source") or self._legacy_source(row.camera, row.sensor_id)
+                    if keep_live and source.get("kind") == "live":
+                        continue
+                    row.status, row.updated_ts = "resolved", now
+                    row.resolved_ts, row.resolved_by, row.disposition = now, actor, "test"
+                    row.note = note if not row.note else f"{row.note} | {note}"
+                    s.add(Audit(ts=now, actor=actor, verb="resolved", target=row.id, detail={"disposition": "test", "note": note}))
+                    closed.append(self._dict(row))
+            if actor == "system:restart":
+                self._startup_close_pending = False
+            for out in closed:
+                self.bus.publish(T_ALERT_UPDATED, {**out, "change": {"status": "resolved"}})
+            if closed:
+                log.info("%d open alert(s) closed as test by %s", len(closed), actor)
+
+        if actor == "system:restart":
+            self._startup_close_pending = True
+        self.retry.run(f"closing open alerts ({actor})", write)
+        return [a["id"] for a in closed]
+
+    # ---- incidents: open alerts grouped by space -------------------------------------------
     def open_alerts(self) -> list[dict[str, Any]]:
         """Every alert that is not resolved, oldest first, including those raised but not yet saved."""
         try:
@@ -290,7 +624,6 @@ class AlertService:
                              "clip_url": f"/api/evidence/{clip}" if clip else None,
                              "alert_id": with_picture[0]["id"] if with_picture else None}}
 
-
     def _fault(self, a: dict[str, Any]) -> dict[str, Any]:
         did, dname, kind = self._device(a)
         space_name = self.vessel.space_name(a["space"]) if self.vessel else a["space"].replace("_", " ")
@@ -332,3 +665,62 @@ class AlertService:
     def incident(self, space: str) -> dict[str, Any] | None:
         return next((i for i in self.incidents()["incidents"] if i["space"] == space), None)
 
+    def acknowledge_incident(self, space: str, operator: str, note: str | None = None) -> dict[str, Any]:
+        """Acknowledge every member of the incident in a space, each through :meth:`acknowledge` (the same
+        transition, audit row and console update as a single alert). Members already acknowledged are left as
+        they are, so pressing twice is harmless. Returns the incident as it is afterwards."""
+        current = self.incident(space)
+        if current is None:
+            raise AlertError("No open incident in that space.", 404)
+        done, errors = 0, []
+        for alert_id in current["alert_ids"]:
+            a = self.get(alert_id)
+            if a is None or a["status"] != "active":
+                continue
+            try:
+                self.acknowledge(alert_id, operator, note)
+                done += 1
+            except AlertError as exc:
+                if exc.status != 409:        # 409: someone else acknowledged it a moment ago
+                    errors.append(exc)
+        if errors and not done:
+            raise errors[0]
+        return self.incident(space) or {**current, "acknowledged": True}
+
+    # ---- reads ---------------------------------------------------------------------
+    def get(self, alert_id: str) -> dict[str, Any] | None:
+        with self.db.read() as s:
+            row = s.get(AlertRow, alert_id)
+            if row is not None:
+                out = self._dict(row)
+                ev = s.get(EventRow, row.event_id)
+                out["event_end_ts"] = ev.end_ts if ev else None
+                return out
+        with self._lock:
+            pending = self.unsaved.get(alert_id)
+        return dict(pending, storage_ok=False) if pending else None
+
+    def list(self, status: str | None = None, hazard: str | None = None, limit: int = 100, offset: int = 0,
+             since: float | None = None) -> list[dict[str, Any]]:
+        with self.db.read() as s:
+            q = select(AlertRow)
+            if status:
+                q = q.where(AlertRow.status == status)
+            if hazard:
+                q = q.where(AlertRow.hazard == hazard)
+            if since is not None:
+                q = q.where(AlertRow.updated_ts >= since)
+            rows = [self._dict(r) for r in s.scalars(q.order_by(AlertRow.created_ts.desc()).limit(limit).offset(offset))]
+        with self._lock:
+            pending = [dict(a, storage_ok=False) for a in self.unsaved.values()
+                       if (not status or a["status"] == status) and (not hazard or a["hazard"] == hazard)]
+        have = {r["id"] for r in rows}
+        return sorted([p for p in pending if p["id"] not in have] + rows, key=lambda a: -a["created_ts"])[:limit]
+
+    def counts(self) -> dict[str, int]:
+        with self.db.read() as s:
+            rows = s.execute(select(AlertRow.status, func.count()).group_by(AlertRow.status)).all()
+        out = {"active": 0, "acknowledged": 0, "resolved": 0}
+        out.update({k: int(v) for k, v in rows})
+        out["unsaved"] = len(self.unsaved)
+        return out

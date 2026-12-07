@@ -1,0 +1,12 @@
+# Engine-room incident classes for the Eris camera watch.
+# Ids are fixed: priority classes first, secondary after. A dataset may cover only some of them.
+path: datasets/dfire
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: fire
+  1: smoke
+  2: alarm_beacon
+  3: sparks
+  4: water

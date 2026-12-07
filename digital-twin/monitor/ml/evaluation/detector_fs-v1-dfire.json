@@ -1,0 +1,93 @@
+{
+  "model": "fs-v1-dfire",
+  "evaluated_at": "2026-12-06T04:25:04+00:00",
+  "split": "test",
+  "sets": {
+    "dfire": {
+      "images": 4306,
+      "mAP50": 0.7657,
+      "mAP50_95": 0.4382,
+      "precision": 0.7626,
+      "recall": 0.6961,
+      "per_class": {
+        "fire": {
+          "mAP50": 0.7031,
+          "mAP50_95": 0.3676
+        },
+        "smoke": {
+          "mAP50": 0.8284,
+          "mAP50_95": 0.5088
+        }
+      }
+    },
+    "home_fire": {
+      "images": 6500,
+      "mAP50": 0.4348,
+      "mAP50_95": 0.2182,
+      "precision": 0.5936,
+      "recall": 0.4145,
+      "per_class": {
+        "fire": {
+          "mAP50": 0.5045,
+          "mAP50_95": 0.258
+        },
+        "smoke": {
+          "mAP50": 0.3651,
+          "mAP50_95": 0.1783
+        }
+      }
+    },
+    "isfire": {
+      "images": 703,
+      "mAP50": 0.3083,
+      "mAP50_95": 0.1309,
+      "precision": 0.5149,
+      "recall": 0.3501,
+      "per_class": {
+        "fire": {
+          "mAP50": 0.2249,
+          "mAP50_95": 0.0989
+        },
+        "smoke": {
+          "mAP50": 0.3916,
+          "mAP50_95": 0.1629
+        }
+      }
+    },
+    "indoor_fire_smoke": {
+      "images": 750,
+      "mAP50": 0.2804,
+      "mAP50_95": 0.1335,
+      "precision": 0.4115,
+      "recall": 0.3028,
+      "per_class": {
+        "fire": {
+          "mAP50": 0.4778,
+          "mAP50_95": 0.2304
+        },
+        "smoke": {
+          "mAP50": 0.083,
+          "mAP50_95": 0.0365
+        }
+      }
+    },
+    "ifiresmoke": {
+      "images": 501,
+      "mAP50": 0.5684,
+      "mAP50_95": 0.3005,
+      "precision": 0.6514,
+      "recall": 0.4931,
+      "per_class": {
+        "fire": {
+          "mAP50": 0.507,
+          "mAP50_95": 0.2308
+        },
+        "smoke": {
+          "mAP50": 0.6298,
+          "mAP50_95": 0.3701
+        }
+      }
+    }
+  },
+  "negatives": {}
+}
