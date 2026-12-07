@@ -1,0 +1,105 @@
+{
+  "id": "engine-room-fire-fuel-and-power-shutoff",
+  "title": "Engine-room fire: stop machinery, shut off fuel, isolate power",
+  "hazard_types": [
+    "fire",
+    "fuel"
+  ],
+  "text": "Closing the space keeps air out. This step takes the fuel away.\n1. Stop the main engines and the generator at once, with the emergency stops if fitted. Stopping the machinery also stops engine-driven pumps that may be spraying fuel or hydraulic oil onto hot parts.\n2. Close the fuel shut-off valves using the remote controls outside the engine room, and check that each one really has closed. A fuel line that burns through keeps feeding the fire even after the engines have stopped, so stopping the engine alone is not enough.\n3. Expect to lose propulsion and, once the generator stops, electrical power. Send the distress call early, take a handheld radio with you and be ready to anchor.\n4. Decide what electrical power to switch off: power panels and individual items such as the alternator or inverter. Switching off the supply to burning electrical equipment removes the shock hazard and leaves an ordinary fire to fight.\n5. If you are under way, turn the boat so that the fire is downwind of the people on board.\nSources differ in emphasis. Transport Canada's boating guide says to stop the engine if it is safe to do so in the conditions. The MCA, writing about serious machinery-space fires, says that although safe navigation is always a priority it is imperative to shut down all machinery in the space so that fuel and oil stop feeding the fire.\nKnow where the stops and fuel shut-offs are, keep them clearly marked and test them regularly.",
+  "do_not": [
+    "Do not assume that stopping the engine has stopped the fuel; close the fuel shut-off valves as well.",
+    "Do not open or enter the burning space to reach a valve or a switch.",
+    "Do not put off the distress call until the power has already failed."
+  ],
+  "sources": [
+    {
+      "title": "Engine Room Fire aboard Towing Vessel Desperado (Marine Investigation Report MIR-24-18)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2418.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The captain hit the emergency stops, which also stopped the engine-driven hydraulic pumps that were spraying oil; deckhands closed and verified the four emergency fuel shut-off valves, cutting fuel flow from the tanks; electrical power stopped soon after; a handheld radio was fetched; a Mayday went out on VHF 16; the vessel was later anchored."
+    },
+    {
+      "title": "Boat Crew Handbook - Boat Operations (BCH 16114.1, December 2017), Chapter 5: Rescue, Assistance, and Fire Fighting",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Section C.5.c: a burned-through fuel supply line gives a fire a continuous fuel supply even after engines are shut down. H.5 step 3: determine the need to secure electrical panels, individual equipment (alternator, radar, inverters), engine and fuel supply, and air intakes. H.6 step 1: shut off all engines, generators and ventilation."
+    },
+    {
+      "title": "MGN 354 (M+F) Fishing and Small Vessels - Safe Operation of Fixed CO2 Gas Fire Extinguishing Systems",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/5d8cd2f7ed915d556efe16d4/MGN_354.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Paragraph 2.6: although safe navigation is always a priority, all machinery in the affected space must be shut down in a serious fire so that fuel and oil do not feed it; 2.5, 2.8 and 4.2: operate the remote quick-closing fuel and hydraulic oil valves, be competent with the remote isolation controls, keep them clearly marked and regularly tested."
+    },
+    {
+      "title": "Small Commercial Vessel Safety Guide (TP 14070), 'Fire Safety', 'Fire prevention tips' and 'Controlling a Fire'",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "'Controlling a Fire': if the fire is in the engine space, stop the engine, shut off the fuel source and close the engine space ventilation; position the boat so the fire is downwind."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511E), 2026 edition, 'Reacting to a fire', p. 55",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "If the boat is moving when a fire starts, position it so the fire is downwind and stop the engine if it is safe to do so under the weather conditions."
+    },
+    {
+      "title": "Dealing with Fires (Boating Safety Study Guide, Boating Equipment chapter)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "Turning off the electricity changes an electrical (Class C) fire into an ordinary Class A or B fire, and Class C is defined by the shock hazard; notify someone of your situation before the fire burns through the battery cables; the engine hatch stays closed."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2418.pdf",
+      "anchors": [
+        "emergency stops for the two main propulsion engines",
+        "stopping any additional fuel flow into the engine room",
+        "Electrical power stopped soon after the valves had been secured"
+      ]
+    },
+    {
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "anchors": [
+        "continuous fuel supply, even after engines have been shut down",
+        "Determine the need to secure"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/5d8cd2f7ed915d556efe16d4/MGN_354.pdf",
+      "anchors": [
+        "to prevent fuel and/or oil feeding the fire",
+        "Whilst safe navigation is always a priority"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "stop the engine, shut off the fuel source",
+        "Position your boat so the fire is downwind"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "stop the engine if it's safe to do so",
+        "position the boat so the fire is downwind from"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "Turning off the electricity will change the status",
+        "burns through the battery cables"
+      ]
+    }
+  ],
+  "_notes": "Sources differ on stopping the engine (Transport Canada TP 511: if safe in the conditions; MCA MGN 354: imperative in a serious machinery-space fire); the passage states both. Whether fuel shut-offs can be worked from outside the engine room depends on the vessel; MGN 354 and the NTSB case both describe remote valves. No source read gives a rule for which electrical circuits to leave live, so the passage only says to decide, as the USCG handbook does."
+}

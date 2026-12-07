@@ -1,4 +1,9 @@
+import { controlRoom } from "./control-room"
 import type { Camera, DetClass, Track } from "./types"
+
+const platformBase = document.querySelector<HTMLMetaElement>('meta[name="eris-platform"]')?.content ?? ""
+const localPlayback = Boolean(controlRoom && !platformBase)
+
 
 /** Used when the twin API is not running, so the camera watch still works as a demo. */
 export const FALLBACK_CAMERAS: Camera[] = [
@@ -22,8 +27,9 @@ function cam(id: string, name: string, space: string, file: string, crop: Camera
 }
 
 export async function loadCameras(): Promise<{ cameras: Camera[]; online: boolean }> {
+  if (localPlayback) return { cameras: FALLBACK_CAMERAS, online: false }
   try {
-    const r = await fetch("/api/vision/cameras")
+    const r = await fetch(platformBase + "/api/vision/cameras")
     if (!r.ok) throw new Error(String(r.status))
     const cameras = (await r.json()) as Camera[]
     if (cameras.length) return { cameras, online: true }
@@ -44,8 +50,9 @@ export async function loadTrack(url: string | null): Promise<Track | null> {
 export async function postDetection(body: {
   camera: string; cls: DetClass; conf: number; box: number[]; source: "model" | "simulated"; video_t?: number | null; model?: string | null
 }): Promise<{ event: { id: number } | null } | null> {
+  if (localPlayback) return null // Playback annotations belong to this browser.
   try {
-    const r = await fetch("/api/vision/detections", {
+    const r = await fetch(platformBase + "/api/vision/detections", {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
     })
     return r.ok ? await r.json() : null
@@ -55,16 +62,17 @@ export async function postDetection(body: {
 }
 
 export async function ackEvent(id: number) {
-  try { await fetch(`/api/events/${id}/ack`, { method: "POST" }) } catch { /* offline */ }
+  try { await fetch(`${platformBase}/api/events/${id}/ack`, { method: "POST" }) } catch { /* offline */ }
 }
 
 export async function resolveCamera(camera?: string) {
-  try { await fetch(`/api/vision/resolve${camera ? `?camera=${encodeURIComponent(camera)}` : ""}`, { method: "POST" }) } catch { /* offline */ }
+  if (localPlayback) return
+  try { await fetch(`${platformBase}/api/vision/resolve${camera ? `?camera=${encodeURIComponent(camera)}` : ""}`, { method: "POST" }) } catch { /* offline */ }
 }
 
 export async function ask(question: string): Promise<string> {
   try {
-    const r = await fetch("/api/ask", {
+    const r = await fetch(platformBase + "/api/ask", {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question }),
     })
     if (!r.ok) {

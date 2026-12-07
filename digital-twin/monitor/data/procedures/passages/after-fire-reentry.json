@@ -1,0 +1,105 @@
+{
+  "id": "after-fire-reentry",
+  "title": "Re-entering the engine room after a fire or a gas release",
+  "hazard_types": [
+    "fire"
+  ],
+  "text": "After a fire the closed engine room holds two dangers: the fire can restart when air gets in, and the air inside can kill.\n1. Leave the space sealed; do not open it to check. The MCA says not to resume ventilation until the fire is definitely out, likely several hours. In two reported cases the engine-room door or hatch was opened too soon and the fire reignited.\n2. Judge the fire from outside. The MAIB lesson from one ferry fire is to keep the space sealed until the deck above it has cooled to the surrounding temperature. A little water on a boundary that turns to steam shows it is still hot inside.\n3. Get expert advice from ashore before ventilating or entering; the MCA says the coastguard will help to obtain it. If there is any doubt about the air inside, stay out and have it checked by trained people.\n4. Ventilate thoroughly before anyone enters and keep ventilating while they are inside. Fresh air can make the fire flare up again.\n5. A space that has held carbon dioxide is entered only by trained people wearing breathing apparatus, with a safety line and backup standing by. Without that equipment, enter only if waiting for help is truly impossible, and only after thorough ventilation. With a Halon system the Coast Guard handbook rates the toxic-gas danger lower, but still says to enter with caution.\n6. Send in as few people as possible, with one person at the entrance in agreed contact. That person must not go in after a casualty before help arrives. If ventilation fails, everyone leaves.\nFilter masks and smoke hoods give no protection against carbon dioxide or lack of oxygen.",
+  "do_not": [
+    "Do not open or ventilate the space until you are sure the fire is out.",
+    "Do not enter a space that has held extinguishing gas or smoke until it has been thoroughly ventilated, unless you are trained and wearing breathing apparatus.",
+    "Do not rely on a filter mask or smoke hood.",
+    "Do not go in after someone who has collapsed inside before help has arrived."
+  ],
+  "sources": [
+    {
+      "title": "MGN 354 (M+F) Fishing and Small Vessels - Safe Operation of Fixed CO2 Gas Fire Extinguishing Systems",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/5d8cd2f7ed915d556efe16d4/MGN_354.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Section 3: get expert advice from ashore, which the Coastguard will help to obtain, before ventilating or re-entering; do not resume ventilation until the fire is definitely out, likely several hours; monitor boundary temperatures and test with a little water for steam; entry by trained people with breathing apparatus, safety lines and backup; without breathing apparatus only after thorough ventilation and only if waiting is impossible; minimum numbers, an attendant at the entrance who must not enter before help arrives, agreed communication, continuous ventilation, leave if it fails; filter masks and smoke hoods do not protect."
+    },
+    {
+      "title": "MAIB Safety Digest 2/2022: 'Leave it be' (river ferry engine fire), pp. 14-15, and Safety Bulletin SB1/2022 (Finnmaster CO2 system), pp. 55-59",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://assets.publishing.service.gov.uk/media/633a9ec08fa8f5064789737e/2022-SD2-SafetyDigest.pdf",
+      "accessed": "2026-12-05",
+      "supports": "'Leave it be': after a CO2 release a fire officer opened the engine compartment hatch and the fire reignited rapidly; the stated lesson is to leave the compartment sealed until the deckhead temperature has fallen to ambient."
+    },
+    {
+      "title": "Fire in engine room on stern trawler Ocean Challenge resulting in vessel sinking (completed preliminary assessment summary)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/maib-reports/fire-in-engine-room-on-stern-trawler-ocean-challenge-in-the-north-sea-resulting-in-vessel-sinking",
+      "accessed": "2026-12-05",
+      "supports": "After the fire appeared to be out the crew re-boarded, opened the engine-room door and the fire re-ignited; 'returning to the scene of the fire too soon' and engine-room closure are listed among the safety issues raised with the owner."
+    },
+    {
+      "title": "Fire in engine room of general cargo vessel Saline (completed preliminary assessment summary)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/maib-reports/fire-in-engine-room-of-general-cargo-vessel-saline-while-in-the-approaches-to-the-humber-estuary-england",
+      "accessed": "2026-12-05",
+      "supports": "MAIB advised that resuming ventilation and re-entering a CO2-flooded space should be left as long as possible and could have waited for shore-based firefighters; the ship's team entered wearing breathing apparatus and carrying an oxygen meter."
+    },
+    {
+      "title": "Engine Room Fire aboard Tank Vessel Endo Breeze (Marine Investigation Report MIR-23-25)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2325.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The crew kept all doors, hatches and ventilation secured because entry could admit oxygen and cause a reflash; the fire department deemed the engine room unsafe to enter for about 48 hours, after which firefighters and a marine chemist assessed it safe."
+    },
+    {
+      "title": "Boat Crew Handbook - Boat Operations (BCH 16114.1, December 2017), Chapter 5: Rescue, Assistance, and Fire Fighting",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Section H.5 step 7 and H.6 step 6: ventilate to remove smoke and explosive or toxic gases, do not enter if in any doubt and have the space checked by trained officials, fresh air can cause a re-flash; after a CO2 discharge allow the gas to ventilate away, with a Halon system the toxic-gas danger is lower but enter with caution, and never enter until the space is properly ventilated."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/5d8cd2f7ed915d556efe16d4/MGN_354.pdf",
+      "anchors": [
+        "expert advice should be obtained from ashore",
+        "This is likely to take several hours",
+        "a smoke hood will offer no respiratory protection"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/633a9ec08fa8f5064789737e/2022-SD2-SafetyDigest.pdf",
+      "anchors": [
+        "access hatch to the starboard engine, causing rapid reignition",
+        "deckhead temperature had fallen to ambient level"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/maib-reports/fire-in-engine-room-on-stern-trawler-ocean-challenge-in-the-north-sea-resulting-in-vessel-sinking",
+      "anchors": [
+        "opening the door to the engine room, the fire re-ignited",
+        "Returning to the scene of the fire too soon"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/maib-reports/fire-in-engine-room-of-general-cargo-vessel-saline-while-in-the-approaches-to-the-humber-estuary-england",
+      "anchors": [
+        "should be left for as long as possible",
+        "wearing breathing apparatus and carrying an oxygen meter"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2325.pdf",
+      "anchors": [
+        "unsafe for entry for about 48 hours",
+        "all doors, hatches, and ventilation sources remained secured"
+      ]
+    },
+    {
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "anchors": [
+        "might cause the fire to re-flash",
+        "Never enter a compartment after a fire until you are"
+      ]
+    }
+  ],
+  "_notes": "The entry precautions come from MCA guidance written for fixed CO2 systems on fishing and small vessels; no source read gives a waiting time or entry procedure specific to clean-agent (FM-200 type) systems on yachts, and the USCG handbook's Halon remark is the only gas-specific difference found. The reported waits ('several hours', MCA; about 48 hours in the NTSB tanker case) are not rules, so the passage gives the boundary-temperature test instead of a time. The MCA advice about the coastguard refers to the UK Coastguard."
+}

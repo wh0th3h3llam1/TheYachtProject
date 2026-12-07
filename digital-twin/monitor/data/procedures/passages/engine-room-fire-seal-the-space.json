@@ -1,0 +1,90 @@
+{
+  "id": "engine-room-fire-seal-the-space",
+  "title": "Engine-room fire: seal the space and cut off the air",
+  "hazard_types": [
+    "fire"
+  ],
+  "text": "A fire needs air. Shutting the engine room tight starves the fire, cuts off the routes it could spread by, and is what allows a fixed gas system or a gas extinguisher to work.\n1. Stop the engine-room ventilation fans or blowers so that no more air is pushed in.\n2. From outside, close every opening into the space that you can reach safely: hatches, doors, and the air intake and exhaust vents or their flaps. On a towboat whose fire the NTSB investigated, the crew stopped the engines, shut the hatches and all four ventilation hatches and closed the fuel valves; the fire died out after they left, with damage limited to the area around one engine.\n3. If an extinguisher used from the doorway does not put the fire out, get out and shut the door or hatch behind you to confine it.\n4. Keep the space shut. Air entering through an opened hatch feeds the fire and can make it flare violently. Firefighters who opened the engine-room door of a burning passenger vessel met a backdraft, and the fire spread.\n5. Stay well clear of vents and vent flaps, where smoke and extinguishing gas can escape.\n6. Keep checking the outside of the space, the deck above and the bulkheads, for rising heat.\nHow vents are closed depends on the boat (flaps, dampers, covers, remote pulls). The closing devices and fan stops should be clearly marked, tested regularly and known to everyone who crews the boat.",
+  "do_not": [
+    "Do not open a hatch or door to see whether the fire is out.",
+    "Do not leave ventilation fans or blowers running.",
+    "Do not stand near vents or vent flaps once the space has been shut."
+  ],
+  "sources": [
+    {
+      "title": "Boat Crew Handbook - Boat Operations (BCH 16114.1, December 2017), Chapter 5: Rescue, Assistance, and Fire Fighting",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Section H.4: an indirect attack on an engine-room or bilge fire depends on completely containing it by closing doors, hatches and scuttles and securing all ventilation. H.1: if a portable extinguisher fails, get out and close the door or hatch to confine the fire. I.6.a: fresh air entering an opened hatch feeds the fire and makes it flare up."
+    },
+    {
+      "title": "Engine Room Fire aboard Towing Vessel Desperado (Marine Investigation Report MIR-24-18)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2418.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The crew stopped the engines, closed the hatches and the port and starboard intake and exhaust ventilation hatches, closed the emergency fuel shut-off valves and re-closed the door after a failed extinguisher attempt; the analysis credits removing the fuel and oxygen sources with limiting damage to the port engine area and extinguishing the fire."
+    },
+    {
+      "title": "Safer Seas Digest 2023: Lessons Learned from Marine Investigations (SPC-24-05), Spirit of Norfolk pp. 48-51 and Endo Breeze pp. 54-55",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Spirit of Norfolk: the captain shut down the powered engine-room ventilation fan; firefighters who later opened the engine-room door met a backdraft and the fire spread. Endo Breeze lessons learned: crews should train on shutting down ventilation and on boundary monitoring."
+    },
+    {
+      "title": "MGN 354 (M+F) Fishing and Small Vessels - Safe Operation of Fixed CO2 Gas Fire Extinguishing Systems",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/5d8cd2f7ed915d556efe16d4/MGN_354.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Paragraph 2.5: ventilation flaps must be properly closed and sealed and fan emergency stops operated before gas is released; 3.3: keep well clear of ventilation flaps; 2.8 and 4.2: closing devices for ventilators and fan stops should be clearly marked, regularly tested and familiar to the crew."
+    },
+    {
+      "title": "Dealing with Fires (Boating Safety Study Guide, Boating Equipment chapter)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "Fires need fuel and oxygen, and opening the engine hatch to look fans the fire with fresh oxygen, so the hatch stays closed."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "anchors": [
+        "closing doors, hatches, and scuttles and by securing all",
+        "close the door, hatch, or scuttle to confine the fire",
+        "it will feed the fire"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2418.pdf",
+      "anchors": [
+        "close the hatches and ventilation to the space",
+        "remove the fuel and oxygen sources for the fire"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "anchors": [
+        "shut down the powered ventilation fan to the engine room",
+        "room door, allowing the fire to spread"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/5d8cd2f7ed915d556efe16d4/MGN_354.pdf",
+      "anchors": [
+        "ventilation flaps are properly closed and sealed",
+        "keep well clear of the ventilation flaps"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "fans the fire with a rush of fresh oxygen",
+        "Fires need two things: fuel and oxygen"
+      ]
+    }
+  ],
+  "_notes": "The two incident examples are from larger commercial vessels (a towboat and a 169-ft passenger vessel); the principle is the same on a yacht but the hardware (vent flaps, dampers) is vessel-specific, as the last paragraph says."
+}

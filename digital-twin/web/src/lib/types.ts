@@ -85,7 +85,7 @@ export interface LogEntry {
   id: string
   time: Date
   camera: string
-  cls: DetClass | "cleared"
+  cls: DetClass | "cleared" | "monitor"
   title: string
   detail: string
 }

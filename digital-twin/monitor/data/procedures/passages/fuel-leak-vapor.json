@@ -1,0 +1,99 @@
+{
+  "id": "fuel-leak-vapor",
+  "title": "Fuel leak or gasoline vapor detected",
+  "hazard_types": [
+    "fuel",
+    "leak"
+  ],
+  "text": "The main engines on this yacht are diesel. Gasoline is carried for tenders, outboards and any gasoline generator, and its vapor is the danger here: it is heavier than air, flows into bilges and closed compartments, is hard to remove and can explode. For a diesel or oil leak, use the engine-room leak procedure.\nIf you smell gasoline or a vapor alarm sounds, take the same precautions as when fueling:\n1. Do not start any engine.\n2. Do not touch electrical switches or use electrical equipment. Put out open flames. No smoking.\n3. If the alarm sounds at the fuel dock, there may be a large amount of spilled gasoline in the bilge. Get everyone off the boat, call 911 and leave it to professionals. BoatUS Magazine says not to operate anything electrical then, not even the blower, because it will not remove spilled gasoline.\n4. Underway, call for help on a handheld VHF or a cellphone. A handheld is less likely to spark than the installed radio.\n5. For a small spill, stop the leak at its source, wipe up the fuel and put used cloths in an approved container.\n6. Open ports, hatches and doors to air the boat.\nThe blower: after normal fueling, run it for at least four minutes, then sniff the bilge and engine space before starting. Vapor can remain even after four minutes, and the sniff test is the most effective check.\nAfterward: find and fix the leak before any engine is started. Fill portable tanks ashore. Test a gasoline vapor detector monthly and replace it after five years at most, or at once if it has been under water.",
+  "do_not": [
+    "Do not start the engine while you can smell fuel.",
+    "Do not operate electrical equipment while vapors are present.",
+    "Do not switch on the blower or anything else electrical if the vapor alarm sounds at the fuel dock."
+  ],
+  "sources": [
+    {
+      "title": "Fueling (Boating Safety Study Guide, Trip Planning & Preparation)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/trip-planning-preparation/fueling/",
+      "accessed": "2026-12-05",
+      "supports": "Gasoline vapors are heavier than air and spread into enclosed spaces; check bilges and closed compartments; the sniff test is the most effective way to detect fuel leaks; fueling steps: extinguish open flames, do not use electrical switches, no smoking, wipe up all spillage, open ports, hatches and doors, blower on for four minutes minimum, sniff test, then start; for a spill, stop the source of the leak and use oil absorbent pads; remove small portable tanks from the boat to fill them."
+    },
+    {
+      "title": "Three Alarms That Can Save Your Boat (December 2018)",
+      "publisher": "BoatUS Magazine",
+      "url": "https://www.boatus.com/app/views/201812/three-alarms-that-can-save-your-boat.asp",
+      "accessed": "2026-12-05",
+      "supports": "If a gasoline vapor alarm sounds at the fuel dock it may mean a large spill in the bilge that should be dealt with by professionals: everyone off the boat, call 911, do not operate anything electrical including the blower, which will not eliminate spilled gas; underway, call for help on a handheld VHF (less chance of sparking) or a cellphone; test vapor alarms monthly and replace detectors after no more than five years or right away if submerged."
+    },
+    {
+      "title": "A Boater's Guide to the Federal Requirements for Recreational Boats (Fueling Precautions, p. 43)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Most fires and explosions happen during or shortly after fueling; refuel portable tanks ashore; turn off engines and electrical equipment and extinguish smoking materials; wipe up spilled fuel; after fueling open ports, hatches and doors, run the blower at least four minutes, check the bilges and do the sniff test; do not start the engine until all traces of fuel vapors are eliminated."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511), Fuel safely, Fuel-burning appliances and Explosion Protection",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Gas vapours are heavier than air, flow into the lower parts of the boat, are very hard to remove and are highly explosive; when fueling turn off electrical switches and do not use electrical devices, wipe up spills and put the used cloth in an approved container, run the blower at least four minutes and check for vapours before starting; gasoline vapours may build up in confined spaces even after the four-minute blower run."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40 (Safety Information; Maintenance: General inspection)",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "Do not start or run the engine with a suspected fuel leak in the boat; if a fuel leak is detected the cause must be investigated and the fault rectified before the engine is started."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/study-guide/trip-planning-preparation/fueling/",
+      "anchors": [
+        "Gasoline vapors are heavier than air",
+        "Turn blower on for four minutes minimum",
+        "Do not use electrical switches",
+        "immediately stop the source of the leak",
+        "Wipe up all spillage",
+        "most effective method for detecting fuel leaks"
+      ]
+    },
+    {
+      "url": "https://www.boatus.com/app/views/201812/three-alarms-that-can-save-your-boat.asp",
+      "anchors": [
+        "Don't operate anything electrical, including the blower",
+        "call for help on a handheld VHF",
+        "Replace vapor detectors after no more than five years",
+        "Vapor alarms should be tested monthly"
+      ]
+    },
+    {
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "anchors": [
+        "Most fires and explosions happen during or shortly after fueling",
+        "Refuel any portable tanks ashore",
+        "Do not start the engine until all traces"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "heavier than air and will quickly flow",
+        "Wipe up spills and dispose of the used cloth",
+        "Check for vapours from the engine compartment before",
+        "after running the ventilation blowers for the"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "start or run the engine with a suspected fuel",
+        "fault rectified before the engine is started"
+      ]
+    }
+  ],
+  "_notes": "CONVERTED from fuel-leak-vapor in datasets/knowledge/yacht_safety_procedures.json. Both original sources were re-opened and re-read today. Source 1 moved: https://www.boatus.org/study-guide/planning/fuel now redirects to https://boatus.org/study-guide/trip-planning-preparation/fueling/ (final URL cited). Source 2 URL unchanged. Every original immediate_actions and follow_up item is still supported and was folded into the text; both original do_not items are kept; nothing was dropped. Two were re-scoped to what the sources say: (a) 'get everyone off and call 911' applies when the vapor alarm sounds at the fuel dock (BoatUS Magazine), not to every smell of fuel; (b) the blower: BoatUS Foundation, USCG and Transport Canada say run it at least four minutes after fueling; BoatUS Magazine says not to operate anything electrical, including the blower, when the alarm sounds at the fuel dock (possible large spill in the bilge), and the same article calls a detector that turns on an ignition-protected blower on vapor buildup 'a smart option'. The passage therefore limits the no-blower advice to the fuel-dock case, and a third do_not was added. No source read says what to do with the blower when the alarm sounds underway. Steps 1, 2, 5 and 6 are the sources' fueling precautions applied to a smell of gasoline, as in the original procedure; no source read gives a separate drill for a leak found away from the fuel dock. 'Find and fix the leak before starting' was not stated in either original source; it is now backed by the Volvo Penta manual (written for diesel engines, general safety section). Added sources: USCG Boater's Guide, Transport Canada Safe Boating Guide, Volvo Penta manual. 'The main engines on this yacht are diesel' is the project's vessel assumption, not a sourced fact. anomaly_type 'leak' became hazard_types ['fuel','leak']."
+}

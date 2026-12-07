@@ -27,6 +27,7 @@ interface State {
   setEventId: (key: string, id: number) => void
   ack: () => void
   resolveAll: () => void
+  setControlRoomLog: (entries: LogEntry[]) => void
   addLog: (e: Omit<LogEntry, "id" | "time">) => void
   setAsk: (open: boolean) => void
 }
@@ -58,6 +59,10 @@ export const useTwin = create<State>((set, get) => ({
   setEventId: (key, id) => set((s) => ({ incidents: s.incidents.map((x) => (x.key === key ? { ...x, eventId: id } : x)) })),
   ack: () => set((s) => ({ incidents: s.incidents.map((x) => ({ ...x, acked: true })) })),
   resolveAll: () => set({ incidents: [], simulated: {} }),
+  setControlRoomLog: (entries) => set((s) => ({
+    log: [...s.log.filter((e) => !e.id.startsWith("control-room/")), ...entries]
+      .sort((a, b) => b.time.getTime() - a.time.getTime()).slice(0, 60),
+  })),
   addLog: (e) => set((s) => ({ log: [{ ...e, id: crypto.randomUUID(), time: new Date() }, ...s.log].slice(0, 60) })),
   setAsk: (askOpen) => set({ askOpen }),
 }))

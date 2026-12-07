@@ -240,6 +240,7 @@ footer a { color: var(--dim); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 </style>
+<meta name="eris-platform" content="">
 </head>
 <body>
 
@@ -901,7 +902,8 @@ function initBg() {
 /* ================= live mode: the twin API ================= */
 const LIVE = { on: false, base: "", ws: null, history: [] };
 const params = new URLSearchParams(location.search);
-const apiParam = params.get("api");
+const platformPath = document.querySelector('meta[name="eris-platform"]')?.content;
+const apiParam = params.get("api") || (platformPath ? new URL(platformPath, location.href).origin + platformPath : null);
 const SEV = { alarm: "crit", warn: "warn", advisory: "info", info: "info" };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const V = (vals, p, d) => (vals[p] && vals[p].v != null ? vals[p].v : d);
@@ -986,7 +988,9 @@ async function detectApi() {
   for (const base of candidates) {
     try {
       const r = await fetch(base + "/api/health", { signal: AbortSignal.timeout(2500) });
-      if (!r.ok) continue; await r.json();
+      if (!r.ok) continue;
+      const health = await r.json();
+      if (typeof health.counts?.registry_paths !== "number" || !health.db) continue;
       LIVE.on = true; LIVE.base = base; logEl.innerHTML = ""; seen.clear();
       log("ok", "<b>Connected to the twin API.</b> Values, history and alarms now come from its database.");
       $("#flow").classList.add("on"); connectLive(); refreshPipe(); refreshHistory();

@@ -1,0 +1,172 @@
+# Governor policy. This file is data: the decision function reads it and nothing else.
+# It is the report's Table 7 (authority levels) plus the action catalogue and the rules for
+# what counts as a witness of each hazard.
+version: "2026-12-05.1"
+
+# A statement dated this far ahead of the governor's clock is treated as tampering.
+future_tolerance_s: 2.0
+
+levels:
+  advisory:
+    min_witnesses: 1
+    distinct_sensor_types: false
+    freshness: event_window        # evidence must fall inside the cited event's window
+    approval: none
+  notify:
+    min_witnesses: 1
+    distinct_sensor_types: false
+    freshness_s: 60
+    approval: none
+  intervene:
+    min_witnesses: 2
+    distinct_sensor_types: true    # two different physical sensors of two different types
+    freshness_s: 30
+    approval: approve
+  critical:
+    min_witnesses: 2
+    distinct_sensor_types: true
+    freshness_s: 15
+    approval: approve_and_confirm
+
+event_window:
+  pre_s: 30                        # evidence up to 30 s before the event start still counts
+  post_s: 600                      # an advisory may be raised up to 10 min after the event ended
+  no_event_freshness_s: 300        # advisory with no cited event: evidence at most this old
+
+# Who may approve. "confirm" for a critical action must come from the same operator who approved.
+approver_roles:
+  intervene: [engineer, chief_engineer, captain]
+  critical: [chief_engineer, captain]
+confirm_by: same_operator
+# Two-person rule: the operator who asked for an action may reject (withdraw) it but never approve or confirm it.
+approver_not_proposer: true
+
+# Sensor types that can never be a witness (anything a model produced or inferred).
+non_witness_types: [model, analyst, virtual]
+
+# The report's Table 5 says that with the telemetry gateway down "actions above advisory are
+# refused", while Table 7 allows notify on one camera witness. Table 7 is implemented by
+# default; set this to "advisory" to follow Table 5 literally.
+telemetry_loss_cap: null
+
+# Impact is a property of the action, never of who asks or what they claim.
+actions:
+  log_observation:
+    impact: advisory
+    hazards: "*"
+    label: Record the observation in the log
+  highlight_camera:
+    impact: advisory
+    hazards: "*"
+    label: Bring the camera to the front of the console
+  notify_crew:
+    impact: notify
+    hazards: "*"
+    label: Notify the crew on watch
+  sound_local_alarm:
+    impact: notify
+    hazards: [fire, smoke, leak, overheating]
+    label: Sound the local alarm in the space
+  start_bilge_pump:
+    impact: intervene
+    hazards: [leak]
+    label: Start the bilge pump for the space
+  stop_ventilation:
+    impact: intervene
+    hazards: [fire, smoke]
+    label: Stop ventilation fans and close dampers for the space
+  close_fuel_valve:
+    impact: intervene
+    hazards: [fire, leak]
+    label: Close the quick-closing fuel valve
+  reduce_engine_load:
+    impact: intervene
+    hazards: [overheating, low_oil_pressure, abnormal_motion]
+    label: Reduce load on the affected engine
+  shutdown_engine:
+    impact: critical
+    hazards: [fire, overheating, low_oil_pressure]
+    label: Shut down the affected engine
+  release_fire_suppression:
+    impact: critical
+    hazards: [fire]
+    label: Release the fixed fire-suppression system
+
+# What to offer when a higher-impact request is refused but a lower level is supported.
+fallbacks:
+  notify: notify_crew
+  advisory: log_observation
+
+# Actions the deterministic rule proposer raises for every new alert (no model involved).
+default_actions:
+  "*": [log_observation, notify_crew]
+  # Faults of the monitoring system itself are shown on the console but ask for no action.
+  camera_loss: []
+  camera_frozen: []
+  camera_dark: []
+  sensor_fault: []
+  telemetry_anomaly: []          # an early warning from the statistics, not a confirmed hazard
+  security: []
+
+# What counts as a witness of a hazard, by sensor type.
+#   camera rules: detection class and a minimum confidence
+#   sample rules: for each quantity, a threshold that is either absolute (above / below) or
+#   relative to what that sensor normally reads (rise / drop against the baseline carried in
+#   the signed sample). Thresholds are per quantity on purpose: 95 degC is an alarm for
+#   coolant and an idle reading for an exhaust manifold.
+witness_rules:
+  fire:
+    camera: {classes: [fire], min_confidence: 0.45}
+    thermal_camera: {classes: [fire, overheating], min_confidence: 0.50}
+    temperature:
+      quantities:
+        space.air_temp: {rise: 8.0, above: 60.0}
+    smoke_detector:
+      quantities:
+        space.smoke_obscuration: {above: 4.0}
+  smoke:
+    camera: {classes: [smoke], min_confidence: 0.45}
+    temperature:
+      quantities:
+        space.air_temp: {rise: 5.0, above: 55.0}
+    smoke_detector:
+      quantities:
+        space.smoke_obscuration: {above: 2.0}
+  leak:
+    camera: {classes: [leak], min_confidence: 0.50}
+    level:
+      quantities:
+        bilge.level: {rise: 3.0, above: 15.0}
+    pressure:
+      quantities:
+        engine.oil_pressure: {drop: 0.8}
+        fuel.pressure: {drop: 0.8}
+        cooling.raw_water_pressure: {drop: 0.8}
+    flow:
+      quantities:
+        cooling.raw_water_flow: {drop: 30.0}
+  overheating:
+    camera: {classes: [overheating], min_confidence: 0.50}
+    thermal_camera: {classes: [overheating], min_confidence: 0.50}
+    temperature:
+      quantities:
+        engine.coolant_temp: {rise: 8.0, above: 95.0}
+        engine.exhaust_temp: {rise: 50.0, above: 480.0}
+        engine.oil_temp: {rise: 10.0, above: 110.0}
+        space.air_temp: {rise: 12.0, above: 55.0}
+    flow:
+      quantities:
+        cooling.raw_water_flow: {drop: 30.0, below: 110.0}
+  abnormal_motion:
+    camera: {classes: [abnormal_motion], min_confidence: 0.50}
+    vibration:
+      quantities:
+        engine.vibration: {rise: 4.0, above: 12.0}
+  low_oil_pressure:
+    pressure:
+      quantities:
+        engine.oil_pressure: {drop: 0.8, below: 2.0}
+    temperature:
+      quantities:
+        engine.oil_temp: {rise: 10.0}
+        engine.coolant_temp: {rise: 8.0}

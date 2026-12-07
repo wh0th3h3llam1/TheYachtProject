@@ -1,0 +1,114 @@
+{
+  "id": "portable-extinguisher-choice",
+  "title": "Portable fire extinguishers: choosing, placing and checking",
+  "hazard_types": [
+    "fire"
+  ],
+  "text": "1. Read the label. The letters show what a unit can fight: A for ordinary solids such as wood, cloth and plastics; B for burning liquids such as fuel, oil and grease; C for live electrical equipment. The number shows size, so a 10-B unit handles a bigger fire than a 5-B.\n2. For general use, BoatUS and Transport Canada recommend ABC (tri-class) units. Buy approved marine-type units and mount them in their brackets.\n3. Think separately about the engine room. Dry chemical leaves a residue that is corrosive to electronics and wiring, and it does little when sprayed blindly through a fire port. Both BoatUS and Transport Canada point to a gas-type unit, such as CO2 or a halon replacement, for an enclosed engine space. BoatUS also suggests considering a BC dry chemical unit there, which leaves less residue. Transport Canada adds that CO2 units should not be kept in or near spaces people normally occupy.\n4. Carry more than the legal minimum. U.S. rules for boats 40 to 65 feet call for three 5-B units, or two if the machinery space has a fixed system. Rules differ by country and by boat size.\n5. Mount units where you can reach them fast: at each exit, near the engine room and in the galley, placed so you do not have to reach over the stove or trap yourself going to get one.\n6. Check them each time you get underway. The gauge should read in the operable range, the pin should be in place, the nozzle clear, and there should be no corrosion or damage. Replace disposable units 12 years after manufacture. Replace or recharge any unit after use, even a short burst.",
+  "do_not": [
+    "Do not test an extinguisher by partly discharging it; the remaining pressure can leak away.",
+    "Do not keep CO2 extinguishers in or near cabins or other occupied spaces.",
+    "Do not count an expired, damaged or previously used extinguisher as protection.",
+    "Do not bury extinguishers in cluttered lockers."
+  ],
+  "sources": [
+    {
+      "title": "Fire Extinguishers Requirements for the Recreational Boater FAQ",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://uscgboating.org/recreational-boaters/fire-extinguisher-faq.php",
+      "accessed": "2026-12-05",
+      "supports": "Minimum numbers of 5-B extinguishers for recreational boats up to 65 feet (three for 40 to 65 feet, one fewer with a fixed system in the machinery space); label reads Marine Type USCG Approved; an extinguisher must be readily accessible, not expired or previously used, with the gauge in the operable range, lock pin in place, nozzle clean and no significant corrosion or damage; disposable units must be removed 12 years after manufacture."
+    },
+    {
+      "title": "A Boater's Guide to the Federal Requirements for Recreational Boats (Fire Extinguishers, pp. 20-22)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The letter shows the type of fire and the number the amount of agent; a marking such as 1-A:10-B:C covers A (trash, wood, paper), B (liquids and gases) and C (energized electrical equipment); extinguishers need a mounting bracket and should be mounted readily accessible; inspect each time you get underway; partially emptied units must be replaced or recharged."
+    },
+    {
+      "title": "Dealing with Fires (Boating Safety Study Guide, Boating Equipment)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "Class A, B and C definitions; ABC multipurpose units recommended on boats under 65 feet; the legal minimum is barely adequate because a 2.5-lb unit discharges in nine to ten seconds; dry chemical sprayed blindly through a fire port does little, while a gaseous extinguisher suits the engine compartment; consider a BC unit for the engine room because it leaves less residue on electrical equipment and machinery; recharge or replace after any use; never check a unit by partially discharging it because the remaining pressure can leak out."
+    },
+    {
+      "title": "Fire Extinguishers: Requirements, Parts & Contents, How to Use (Boating Safety)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/boating-safety/fire-extinguishers/how-to-use/",
+      "accessed": "2026-12-05",
+      "supports": "Recommends a tri-class (1A:10BC) extinguisher and more than the Coast Guard requires; dry chemical clean-up is messy and corrosive to electronic components and wiring; halon replacement units suit an enclosed engine compartment through a fire port; mount an extinguisher at every exit and near the engine compartment, and in the galley where you do not have to reach over the stove; a cluttered locker costs time; buy a marine-rated Coast Guard approved unit with a bracket."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), fire prevention tips and Chapter 5: Fire Safety Equipment",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "Letters show the kinds of fire and the number the size; marine type extinguishers with an approved bracket; do not keep CO2 or other harmful-gas extinguishers in or near normally occupied spaces, but do use them for enclosed engine spaces that will not have people in them; some dry chemical is corrosive to aluminum; keep extinguishers near exits so you do not trap yourself."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511), Portable fire extinguishers",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Class A, B and C definitions; you should buy an extinguisher with an ABC rating; a 10BC device puts out a larger fire than a 5BC device; the extinguisher must bear a ULC, UL or USCG certification mark."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://uscgboating.org/recreational-boaters/fire-extinguisher-faq.php",
+      "anchors": [
+        "The lock pin is firmly in place",
+        "The discharge nozzle is clean and free of obstruction",
+        "must be removed 12 years after their date of manufacture",
+        "One 10-B is not a substitute for two 5-B"
+      ]
+    },
+    {
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "anchors": [
+        "Inspect your fire extinguisher each time you get underway",
+        "C (energized electrical equipment)",
+        "emptied must be replaced or if refillable"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "Never check a unit by partially discharging it",
+        "Recharge or replace after any use",
+        "is nine to ten seconds",
+        "Blindly spraying a chemical extinguisher through a fire port",
+        "Consider a BC unit for the engine room"
+      ]
+    },
+    {
+      "url": "https://boatus.org/boating-safety/fire-extinguishers/how-to-use/",
+      "anchors": [
+        "corrosive to electronic components and wiring",
+        "for use through a Fire-Port",
+        "should be at every exit and near the engine compartment",
+        "so you do not have to reach over the stove"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "in or near spaces normally occupied by passengers",
+        "for enclosed engine spaces that will not have people",
+        "Keep fire extinguishers near exits"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "You should buy a fire extinguisher with an ABC rating",
+        "will put out a larger fire than a 5BC device",
+        "Class C: Electrical equipment"
+      ]
+    }
+  ],
+  "_notes": "Sources differ on the engine-room unit and the passage says so: BoatUS Foundation suggests a gaseous (halon replacement) unit through a fire port and, in the study guide, also mentions a BC dry chemical unit for less residue; Transport Canada says CO2 or similar gas for enclosed unoccupied engine spaces and not near occupied spaces. The U.S. carriage numbers come from the USCG FAQ and cover recreational boats up to 65 feet only; minimums for larger yachts were not read today and are not stated. The BoatUS study guide's own requirement table uses the superseded B-I/B-II scheme and was not used."
+}

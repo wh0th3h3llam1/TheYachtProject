@@ -1,0 +1,150 @@
+{
+  "id": "safety-equipment-periodic-tests",
+  "title": "Regular tests of alarms, bilge pumps, extinguishers, and shut-offs",
+  "hazard_types": ["general", "fire", "flooding"],
+  "text": "Safety equipment that is never tested may not work when it is needed. In one flooding investigated in the US, the bilge alarms had not been tested since the previous July, and investigators could not tell whether they had worked. Sources give different intervals, so the ones below are attributed; follow the maker's instructions for your own equipment.\n1. Bilge alarms and pumps: UK guidance for fishing vessels says to test bilge alarms daily and the bilge pumps and system at least weekly, and to clean bilge strainers at least weekly.\n2. Seawater and bilge valves: the same guidance says to open and close them at least monthly so they do not seize.\n3. Portable fire extinguishers: the US Coast Guard says to inspect them each time you get underway (seals and tamper indicators intact, gauge in the operable range, no damage, corrosion, or clogged nozzle, not expired). Canadian guidance says monthly. Australian guidance for commercial vessels requires a six-monthly inspection and yearly servicing by a licensed provider.\n4. Never test an extinguisher by partly discharging it. Recharge or replace it after any use.\n5. Fixed firefighting systems: keep their servicing dates in the maintenance plan.\n6. Remote engine and pump stops and remote fuel-tank shut-off valves: test them regularly to confirm they work.\n7. Engine alarm: use the panel's alarm test at start-up if it has one.\n8. Log each test, and deal with anything that fails right away.",
+  "do_not": [
+    "Do not test a fire extinguisher by partly discharging it.",
+    "Do not assume an alarm works because it has stayed quiet; test it.",
+    "Do not leave a failed test unrecorded or unrepaired."
+  ],
+  "sources": [
+    {
+      "title": "Marine Investigation Report MIR-26-09: Engine Room Flooding aboard Sailing School Vessel Oliver Hazard Perry (sections 1.3.2 and 2)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2609.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The May 2025 flooding went unnoticed overnight; the bilge alarm system had not been tested since July 2024, so investigators could not determine whether the sensors and alarm were working."
+    },
+    {
+      "title": "MGN 165 Amendment 2 (F) Fishing vessels: risk of flooding (Introduction and Reducing the risk during operation)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "accessed": "2026-12-05",
+      "supports": "Regular checks and function tests of bilge alarms and pumps; test bilge alarms daily; test bilge pumps and the bilge system at least weekly; open and close bilge and sea water valves at least monthly so they do not seize; clean bilge strainers at least weekly."
+    },
+    {
+      "title": "A Boater's Guide to the Federal Requirements for Recreational Boats (revised November 2023), Fire Extinguisher Maintenance",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Inspect the fire extinguisher each time you get underway: seals and tamper indicators, gauge in the operable range, no physical damage, corrosion, leakage or clogged nozzle, and not expired."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), Marine Type Fire Extinguishers and Chapter 14 Planned Maintenance",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "Inspect extinguishers each month for seals, tamper indicators and gauge pressure; take care of faulty gear right away; keep a log of repairs."
+    },
+    {
+      "title": "AMSA 707 Guidance Notice: Inspection of portable fire extinguishers (stored pressure type), February 2017",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/sites/default/files/2023-11/amsa707_inspection_of_portable_fire_extinguishers.pdf",
+      "accessed": "2026-12-05",
+      "supports": "For domestic commercial vessels, the Australian standard requires six-monthly inspections of portable fire extinguishers, and an accredited or licensed service provider must do the yearly and five-yearly service; the inspection table lists anti-tamper device, pressure indicator and damage checks."
+    },
+    {
+      "title": "Planned maintenance (web page, last updated 10 August 2023)",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/planned-maintenance-DCV",
+      "accessed": "2026-12-05",
+      "supports": "Log regular checks; include servicing dates for fire extinguishers and fixed firefighting systems in the maintenance plan; regularly test bilge pumps and high-water alarms."
+    },
+    {
+      "title": "Study Guide: Dealing with Fires (web page), Portable Fire Extinguisher Maintenance",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "Never check an extinguisher by partially discharging it; recharge or replace it after any use; inspect once a month."
+    },
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (COSWP), 2026 edition, section 20.3.10",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Regularly test remote controls for stopping machinery or pumps and for operating oil-tank quick-closing valves in the event of fire, to make sure they are fully functional."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40, Starting the engine",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "At start-up the warning lamps come on and can be tested, and the acoustic alarm is checked by pressing the alarm test button."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2609.pdf",
+      "anchors": [
+        "been tested since July 2024",
+        "so investigators could not determine whether the"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "anchors": [
+        "regular checks and function tests of bilge alarms and pumps",
+        "test bilge alarms daily",
+        "test the bilge pumps and bilge system on at least",
+        "open and close all bilge and sea water valves at",
+        "clean bilge strainers at least weekly"
+      ]
+    },
+    {
+      "url": "https://www.uscgboating.org/assets/1/AssetManager/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf",
+      "anchors": [
+        "Inspect your fire extinguisher each time you get underway",
+        "Seals and tamper indicators are not broken or missing",
+        "The extinguisher is not expired"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "Inspect extinguishers each month to make certain seals",
+        "Take care of faulty gear or equipment right away",
+        "It is a good idea to keep a log of"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/sites/default/files/2023-11/amsa707_inspection_of_portable_fire_extinguishers.pdf",
+      "anchors": [
+        "monthly inspections of portable fire extinguishers",
+        "to complete the AS 1851 yearly and five yearly fire",
+        "CHECK that the anti-tamper device is intact"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/planned-maintenance-DCV",
+      "anchors": [
+        "regularly test bilge pumps and high-water alarms",
+        "fire extinguishers and fixed firefighting systems"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "Never check a unit by partially discharging it",
+        "Recharge or replace after any use",
+        "Inspect once a month, more often if exposed to weather"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "Regularly test remote controls fitted for stopping machinery or",
+        "pumps, or for operating oil-tank quick-closing valves"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Check that the acoustic alarm is operating by",
+        "To test alarm: Press the switch"
+      ]
+    }
+  ],
+  "_notes": "Intervals differ by source and jurisdiction and are attributed, not merged: MGN 165 is UK guidance for fishing vessels (bilge alarms daily, pumps and system at least weekly, valves at least monthly); extinguisher inspection is each time underway (USCG, recreational boats), monthly (Transport Canada small commercial vessels; BoatUS Foundation also says once a month), six-monthly inspection plus yearly licensed service (AMSA 707, Australian domestic commercial vessels). None of these is a rule for a private yacht in every flag state; the passage tells the reader to follow the equipment maker. 'Since the previous July' restates the NTSB dates (last tested July 2024, flooding May 2025). COSWP 20.3.10 speaks of oil-tank quick-closing valves; the passage calls these remote fuel-tank shut-off valves. No source read gives a test interval for fixed firefighting systems on a yacht, so only 'keep servicing dates in the plan' (AMSA) is stated."
+}

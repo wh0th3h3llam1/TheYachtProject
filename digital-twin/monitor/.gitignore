@@ -1,0 +1,14 @@
+/var/
+.env
+*.onnx
+*.pt
+*.db*
+/ml/training/runs/
+/ml/evaluation/cache/
+/data/images/
+/data/raw/
+/data/video/clips/
+/data/cctv/*.mp4
+/data/cctv/*.png
+.hypothesis/
+/ml/evaluation/local-results/

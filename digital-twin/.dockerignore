@@ -7,3 +7,6 @@ backend/tests
 web/node_modules
 web/dist
 models
+
+# The original Eris image has its own API. Keep local research assets out of its context.
+monitor/
