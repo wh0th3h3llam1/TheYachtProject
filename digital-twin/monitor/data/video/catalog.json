@@ -1,0 +1,1459 @@
+{
+ "generated_by": "inline catalogue step, 2026-12-05",
+ "clips": [
+  {
+   "path": "data/cctv/ntsb_sunny_isles_marina_yacht_fire.mp4",
+   "source": "ntsb_dca25fm046",
+   "label": "shipboard_fire",
+   "cctv": true,
+   "title": "CCTV: yacht fire at a marina berth, Sunny Isles, 6 Jun 2025 (fixed fisheye camera, night)",
+   "licence": "NTSB public docket DCA25FM046 (Sunny Isles marina yacht fire, 6 Jun 2025). US Government docket; the camera belongs to the marina and its copyright status is not stated. Research demonstration only, not redistributed, never used for training.",
+   "url": null,
+   "note": "source 52:00-59:40; clear for about 1 min, smoke builds from about 1-3 min, open flame from about 5 min (17:24 on the overlay)"
+  },
+  {
+   "path": "data/cctv/ntsb_sunny_isles_marina_normal_night.mp4",
+   "source": "ntsb_dca25fm046",
+   "label": "negative",
+   "cctv": true,
+   "title": "CCTV: same marina camera, normal night, 10 min (before the fire)",
+   "licence": "NTSB public docket DCA25FM046 (Sunny Isles marina yacht fire, 6 Jun 2025). US Government docket; the camera belongs to the marina and its copyright status is not stated. Research demonstration only, not redistributed, never used for training.",
+   "url": null,
+   "note": "source 10:00-20:00; lights, reflections and boats, no hazard: negative"
+  },
+  {
+   "path": "data/cctv/eisenhower_main_engine.mp4",
+   "source": "cctv_president_eisenhower",
+   "label": "shipboard_fire",
+   "cctv": true,
+   "title": "CCTV: President Eisenhower main engine room fire, 28 Apr 2021 (main camera with aux-boiler inset)",
+   "licence": "Re-upload by the YouTube channel 'What You Haven't Seen' (watermark); taken from the team repository (TheYachtProject, digital-twin/media). Licence not stated: research demonstration only, not redistributed.",
+   "url": null,
+   "note": "fixed engine-room CCTV, timestamp overlay; first flash about 8 s into the clip (team repo cameras.yaml)"
+  },
+  {
+   "path": "data/cctv/eisenhower_aux_boiler.mp4",
+   "source": "cctv_president_eisenhower",
+   "label": "shipboard_fire",
+   "cctv": true,
+   "title": "CCTV: President Eisenhower aux boiler flat, same fire (inset cropped out)",
+   "licence": "Re-upload by the YouTube channel 'What You Haven't Seen' (watermark); taken from the team repository (TheYachtProject, digital-twin/media). Licence not stated: research demonstration only, not redistributed.",
+   "url": null,
+   "note": "crop x=429 y=245 w=850 h=474 of the same recording"
+  },
+  {
+   "path": "data/cctv/yacht_engine_room_normal.mp4",
+   "source": "superyacht_engine_room",
+   "label": "engine_room",
+   "cctv": true,
+   "title": "Superyacht engine room, fixed camera, normal running",
+   "licence": "From a superyacht CO2-system demonstration video via the team repository; licence not stated: research demonstration only.",
+   "url": null,
+   "note": "static viewpoint, no hazard: negative"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg01.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg01",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg02.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg02",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg03.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg03",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg04.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg04",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg05.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg05",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg06.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg06",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg07.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg07",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg08.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg08",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg09.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg09",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg10.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg10",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg11.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg11",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg12.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg12",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg13.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg13",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg14.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg14",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg15.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg15",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_neg16.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "fire neg16",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos01.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos01",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos02.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos02",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos03.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos03",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos04.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos04",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos05.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos05",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos06.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos06",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos07.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos07",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos08.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos08",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos09.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos09",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos10.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos10",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__fire_pos11.mp4",
+   "source": "firesense",
+   "label": "fire",
+   "title": "fire pos11",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_neg01.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "smoke neg01",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_neg02.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "smoke neg02",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_neg03.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "smoke neg03",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_neg04.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "smoke neg04",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_neg05.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "smoke neg05",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_neg06.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "smoke neg06",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_neg07.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "smoke neg07",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_neg08.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "smoke neg08",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_neg09.mp4",
+   "source": "firesense",
+   "label": "negative",
+   "title": "smoke neg09",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos01.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos01",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos02.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos02",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos03.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos03",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos04.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos04",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos05.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos05",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos06.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos06",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos07.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos07",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos08.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos08",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos09.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos09",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos10.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos10",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos11.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos11",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos12.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos12",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/firesense__smoke_pos13.mp4",
+   "source": "firesense",
+   "label": "smoke",
+   "title": "smoke pos13",
+   "licence": "FIRESENSE project database (research use; cite Dimitropoulos et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__flame1.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "flame1",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__flame2.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "flame2",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__flame3.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "flame3",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__flame4.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "flame4",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__flame5.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "flame5",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__indoor_daytime_smoke.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "smoke",
+   "title": "indoor daytime smoke",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__indoor_night_20m_heptane_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "indoor night 20m heptane 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__indoor_night_20m_heptane_002.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "indoor night 20m heptane 002",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__indoor_night_smoke.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "smoke",
+   "title": "indoor night smoke",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_01.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 01",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_02.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 02",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_03.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 03",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_04.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 04",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_05__part01.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 05  part01",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_05__part02.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 05  part02",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_06__part01.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 06  part01",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_06__part02.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 06  part02",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_07.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 07",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_08.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 08",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_09.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 09",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__like_object_10.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "negative",
+   "title": "like object 10",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_daytime_10m_gasoline_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor daytime 10m gasoline 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_daytime_10m_heptane_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor daytime 10m heptane 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_daytime_20m_gasoline_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor daytime 20m gasoline 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_daytime_20m_heptane_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor daytime 20m heptane 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_daytime_30m_gasoline_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor daytime 30m gasoline 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_daytime_30m_heptane_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor daytime 30m heptane 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_night_10m_gasoline_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor night 10m gasoline 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_night_10m_gasoline_002.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor night 10m gasoline 002",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_night_10m_heptane_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor night 10m heptane 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_night_10m_heptane_002.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor night 10m heptane 002",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_night_20m_gasoline_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor night 20m gasoline 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_night_20m_heptane_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor night 20m heptane 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_night_20m_heptane_002.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor night 20m heptane 002",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_night_30m_gasoline_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor night 30m gasoline 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__outdoor_night_30m_heptane_001.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "fire",
+   "title": "outdoor night 30m heptane 001",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__wildfire_smoke_1.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "smoke",
+   "title": "wildfire smoke 1",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__wildfire_smoke_2.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "smoke",
+   "title": "wildfire smoke 2",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__wildfire_smoke_3.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "smoke",
+   "title": "wildfire smoke 3",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/kmu_fire_smoke__wildfire_smoke_4.mp4",
+   "source": "kmu_fire_smoke",
+   "label": "smoke",
+   "title": "wildfire smoke 4",
+   "licence": "KMU Fire & Smoke database (research use; cite the CVPR Lab, Keimyung University)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/visifire__40m_panfire_20060824.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "40m panfire 20060824",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__barbeq.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "barbeq",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__controlled1.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "controlled1",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__controlled2.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "controlled2",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__controlled3.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "controlled3",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__fbackyardfire.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "fbackyardfire",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__fire1.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "fire1",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__forest1.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "forest1",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/visifire__forest2.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "forest2",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/visifire__forest3.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "forest3",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/visifire__forest4.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "forest4",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/visifire__forest5.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "forest5",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/visifire__forestfire1.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "forestfire1",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming; outdoor or wildfire scene"
+  },
+  {
+   "path": "data/video/clips/visifire__isyam_smoke_output.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "isyam smoke output",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__pelco_colakli.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "pelco colakli",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__sbehindthefence.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "sbehindthefence",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__sbtfence2.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "sbtfence2",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__semptyr1.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "semptyr1",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__semptyr2.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "semptyr2",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__shorterisyamnight.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "shorterisyamnight",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__smoke_manavgat_raw.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "smoke manavgat raw",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__smoky.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "smoky",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__sorgun1.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "sorgun1",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__sparkinglot.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "sparkinglot",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__swastebasket.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "swastebasket",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__swindow.mp4",
+   "source": "visifire",
+   "label": "smoke",
+   "title": "swindow",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__tunnelaccident1.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "tunnelaccident1",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__tunnelaccident2.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "tunnelaccident2",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/video/clips/visifire__tunnelaccident3.mp4",
+   "source": "visifire",
+   "label": "fire",
+   "title": "tunnelaccident3",
+   "licence": "VisiFire / Bilkent sample videos (research use; cite Cetin et al.)",
+   "url": null,
+   "note": "label from the source's file naming"
+  },
+  {
+   "path": "data/raw/dvids/759228_DOD_107891830-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "engine_room",
+   "title": "sailors conduct routine maintenance engine room aboard uss new orleans lpd 18",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/759228/sailors-conduct-routine-maintenance-engine-room-aboard-uss-new-orleans-lpd-18",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/903851_DOD_109991776.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "uss shoup conducts general quarters drill",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/903851/uss-shoup-conducts-general-quarters-drill",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/516726_DOD_104229225-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "usns mercy b roll 4k",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/516726/usns-mercy-b-roll-4k",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/356416_DOD_101901241.mp4",
+   "source": "dvids",
+   "label": "engine_room",
+   "title": "mv cape ray engine room virtual tour",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/356416/mv-cape-ray-engine-room-virtual-tour",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/1010647_DOD_111769755.mp4",
+   "source": "dvids",
+   "label": "engine_room",
+   "title": "b roll mv roy benavidez engine department",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/1010647/b-roll-mv-roy-benavidez-engine-department",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/317081_DOD_101061982-720x406-800k.mp4",
+   "source": "dvids",
+   "label": "engine_room",
+   "title": "us coast guard cutter eagle engineer training",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/317081/us-coast-guard-cutter-eagle-engineer-training",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/992588_DOD_111474305.mp4",
+   "source": "dvids",
+   "label": "engine_room",
+   "title": "b roll uscgc polar star wagb 10 main propulsion crew members conduct maintenance during operation deep freeze 2026",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/992588/b-roll-uscgc-polar-star-wagb-10-main-propulsion-crew-members-conduct-maintenance-during-operation-deep-freeze-2026",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/992211_DOD_111468324.mp4",
+   "source": "dvids",
+   "label": "engine_room",
+   "title": "uscgc polar star wagb 10 engineers conduct maintenance during operation deep freeze 2026",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/992211/uscgc-polar-star-wagb-10-engineers-conduct-maintenance-during-operation-deep-freeze-2026",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/955858_DOD_110872943.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "uss bataan conducts general quarters drill",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/955858/uss-bataan-conducts-general-quarters-drill",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/955845_DOD_110872824.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "uss bataan conducts general quarters drill",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/955845/uss-bataan-conducts-general-quarters-drill",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/957510_DOD_110902206.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "uss wasp lights off boiler 2",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/957510/uss-wasp-lights-off-boiler-2",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/776029_DOD_108096270-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "virtual tour uscgc coho wpb 87321",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/776029/virtual-tour-uscgc-coho-wpb-87321",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/1031157_DOD_112175255.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "phnsyimf pipefitters keep fleet fit fight",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/1031157/phnsyimf-pipefitters-keep-fleet-fit-fight",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/1001703_DOD_111611066.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "weld weld weld",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/1001703/weld-weld-weld",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/968454_DOD_111104423.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "uss iwo jimas welding shop",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/968454/uss-iwo-jimas-welding-shop",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/701903_DOD_107103431-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "engine_room",
+   "title": "hull maintenance technician",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/701903/hull-maintenance-technician",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/760186_DOD_107902013-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "engine_room",
+   "title": "uss ronald reagans hull maintenance technicians",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/760186/uss-ronald-reagans-hull-maintenance-technicians",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/916510_DOD_110192834.mp4",
+   "source": "dvids",
+   "label": "engine_room",
+   "title": "inside rough life episode 2 hull maintenance technician",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/916510/inside-rough-life-episode-2-hull-maintenance-technician",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/1022437_DOD_111964678.mp4",
+   "source": "dvids",
+   "label": "shipboard_fire",
+   "title": "us coast guard damage controlman school practice wet trainer",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/1022437/us-coast-guard-damage-controlman-school-practice-wet-trainer",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/562980_DOD_105046401-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "shipboard_fire",
+   "title": "damage control wet trainer",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/562980/damage-control-wet-trainer",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/484836_DOD_103697391-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "uss buttercup",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/484836/uss-buttercup",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/947600_DOD_110744683.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "naval submarine school",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/947600/naval-submarine-school",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/800430_DOD_108390587-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "lcs sailors dc training b roll",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/800430/lcs-sailors-dc-training-b-roll",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/968330_DOD_111101976.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "mount whitney conducts pipe patching",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/968330/mount-whitney-conducts-pipe-patching",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/564123_DOD_105061353.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "sailors practice pipe patching",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/564123/sailors-practice-pipe-patching",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/909606_DOD_110066676.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "surface warriors take uss buttercup",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/909606/surface-warriors-take-uss-buttercup",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/333814_DOD_101485600-720x406-800k.mp4",
+   "source": "dvids",
+   "label": "shipboard_fire",
+   "title": "patrol boat roundup firefighting training",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/333814/patrol-boat-roundup-firefighting-training",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/809560_DOD_108502875-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "shipboard_fire",
+   "title": "lcsron 2 mayport firefighting trainer",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/809560/lcsron-2-mayport-firefighting-trainer",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/618646_DOD_105915490-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "shipboard_fire",
+   "title": "recruit training command uss chief fire fighter trainer",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/618646/recruit-training-command-uss-chief-fire-fighter-trainer",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/389942_DOD_102215894-1024x576-1769k.mp4",
+   "source": "dvids",
+   "label": "shipboard_fire",
+   "title": "testing shipboard autonomous firefighting robot saffir",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/389942/testing-shipboard-autonomous-firefighting-robot-saffir",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/965405_DOD_111048084.mp4",
+   "source": "dvids",
+   "label": "shipboard_fire",
+   "title": "coast guard responds investigates vessel fire fajardo puerto rico",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/965405/coast-guard-responds-investigates-vessel-fire-fajardo-puerto-rico",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/861735_DOD_109283582.mp4",
+   "source": "dvids",
+   "label": "shipboard_fire",
+   "title": "coast guard key west fire department fight boat fire off sunset key florida",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/861735/coast-guard-key-west-fire-department-fight-boat-fire-off-sunset-key-florida",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/972953_DOD_111215712.mp4",
+   "source": "dvids",
+   "label": "shipboard_fire",
+   "title": "coast guard partner agencies good samaritans respond boat fire near honolulu",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/972953/coast-guard-partner-agencies-good-samaritans-respond-boat-fire-near-honolulu",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/889611_DOD_109750090.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "motor vessel grande costa davorio uas footage",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/889611/motor-vessel-grande-costa-davorio-uas-footage",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/844271_DOD_109007352.mp4",
+   "source": "dvids",
+   "label": "shipboard_fire",
+   "title": "coast guard rescues 7 boaters vessel fire near gulfport mississippi",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/844271/coast-guard-rescues-7-boaters-vessel-fire-near-gulfport-mississippi",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/904742_DOD_110005997.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "uscgc bear 1mde clocks 100k hours",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/904742/uscgc-bear-1mde-clocks-100k-hours",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/927347_DOD_110380352.mp4",
+   "source": "dvids",
+   "label": "engine_room",
+   "title": "today went work with machinery technicians aboard coast guard cutter james heres went",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/927347/today-went-work-with-machinery-technicians-aboard-coast-guard-cutter-james-heres-went",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  },
+  {
+   "path": "data/raw/dvids/121965_DOD_100218436-720x406-800k.mp4",
+   "source": "dvids",
+   "label": "shipboard_other",
+   "title": "diesel jacket water test",
+   "licence": "U.S. Government work via DVIDS (public domain unless the page states otherwise)",
+   "url": "https://www.dvidshub.net/video/121965/diesel-jacket-water-test",
+   "note": "label from the page title; contents not reviewed frame by frame"
+  }
+ ]
+}
