@@ -1,0 +1,128 @@
+{
+  "id": "flooding-when-to-call-for-help",
+  "title": "Flooding: when and how to call for help",
+  "hazard_types": [
+    "flooding",
+    "general"
+  ],
+  "text": "Call early. Help and extra pumps take time to arrive, and a flooding boat can lose power: in a 2024 UK engine-room flood the skipper's Mayday, DSC alert and EPIRB went out a few minutes before the vessel lost power.\n1. When to call: UK guidance for fishing vessels says to alert the Coastguard immediately when flooding is found; BoatUS says to radio the Coast Guard on VHF Channel 16 once the boat may sink or people are in danger.\n2. Use the marine radio. In another UK case the skipper first asked for help by WhatsApp, which limited help to one vessel. A radio distress message gives the best chance of alerting rescuers and receiving help such as salvage pumps.\n3. Choose the call by urgency. Mayday is only for immediate danger; Transport Canada lists a sinking boat as an example. Pan-Pan is the call when things are urgent but no life is in danger yet and the situation may worsen.\n4. On Channel 16 say Mayday three times, then the boat's name, position, nature of the distress, help needed and number of people aboard. If the radio has DSC, press the distress button too. Stay by the radio if you can.\n5. Have everyone put on a life jacket and warm clothing, and get the life raft ready.\n6. Keep the Coast Guard informed as things change. If no one answers, repeat the call and activate the EPIRB. Flares and VHF calls can alert nearby vessels.\nIn a 2019 US yacht sinking, the owner radioed at 3:46 p.m., the Coast Guard boat arrived at 4:37 p.m. and the yacht sank at about 5 p.m.",
+  "do_not": [
+    "Do not delay the call once the boat may sink or anyone is in danger.",
+    "Do not rely on a messaging app as your call for help.",
+    "Do not stop to save gear or finish other work before dealing with the flooding."
+  ],
+  "sources": [
+    {
+      "title": "MGN 165 Amendment 2 (F) fishing vessels: risk of flooding, What to do in an emergency",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "accessed": "2026-12-05",
+      "supports": "Written for UK fishing vessels: inform the Coastguard immediately by DSC alert followed by a VHF call; put on warm clothing and a lifejacket; deal with flooding before recovering gear; keep regular contact with the Coastguard and report changes; prepare life saving appliances, including the life raft."
+    },
+    {
+      "title": "Emergency Preparation (Boating Safety Study Guide): If You Run Aground, What To Do In An Emergency",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "accessed": "2026-12-05",
+      "supports": "If the boat is in danger of sinking or lives are at risk, call the Coast Guard on Channel 16; in immediate danger hail the Coast Guard on VHF Channel 16 with the standard Pan-Pan or Mayday call depending on the urgency."
+    },
+    {
+      "title": "Safety flyer to the fishing industry - Opportune (flooding and foundering, 24 March 2024)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/government/publications/are-you-prepared-for-a-flood/safety-flyer-to-the-fishing-industry-opportune",
+      "accessed": "2026-12-05",
+      "supports": "Fishing-vessel case: first safety lesson is to raise the alarm immediately on a flood; the skipper's VHF Mayday, DSC distress alert and EPIRB meant the authorities knew the vessel's distress and position although it lost power a few minutes later."
+    },
+    {
+      "title": "Safety flyer to the fishing industry - Piedras (flooding, capsize and foundering, 1 June 2022)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/government/publications/does-your-fishing-vessel-have-an-effective-flood-action-plan/safety-flyer-to-the-fishing-industry-piedras",
+      "accessed": "2026-12-05",
+      "supports": "Fishing-vessel case: initial requests for help by WhatsApp limited assistance to one vessel; an early distress message through the maritime distress system gives the best chance of alerting rescue teams and receiving help such as salvage pumps; VHF calls and flares can alert nearby vessels; floods should be dealt with immediately rather than after recovering gear."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511E, 2026): In an emergency, Table 13 Common marine radio terms, How to make a distress call",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Mayday is used only when someone is in immediate danger, with a sinking boat listed as an example; Pan-Pan is for an urgent but not life-threatening situation that could get worse; the content of a Mayday call; press the DSC button to send a digital distress call."
+    },
+    {
+      "title": "Radio Information For Boaters: Sending a distress call (procedure for VHF Channel 16 MAYDAY)",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://navcen.uscg.gov:443/radio-information-for-boaters",
+      "accessed": "2026-12-05",
+      "supports": "Coast Guard Navigation Center procedure: call on channel 16 first, MAYDAY spoken three times, vessel name, position, nature of distress such as sinking, kind of assistance desired and number of persons onboard; stay by the radio if possible; repeat until answered and activate the EPIRB if no one responds."
+    },
+    {
+      "title": "Marine Accident Brief MAB-20/20: Grounding and Sinking of Recreational Vessel Silver Lining (23 July 2019)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAB2020.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Timeline of a yacht sinking: the owner contacted the Coast Guard by radio at 1546, the Coast Guard station boat arrived on scene at 1637, and the yacht sank at about 1700, about 2 hours after it started taking on water."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "anchors": [
+        "send DSC Alert and follow up with",
+        "put on warm clothing and a lifejacket",
+        "Do not recover gear before dealing with flooding",
+        "maintain regular contact with Coastguard",
+        "Prepare life saving appliances"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "anchors": [
+        "call the Coast Guard on Channel 16",
+        "standard Pan-Pan or Mayday call depending on the urgency"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/are-you-prepared-for-a-flood/safety-flyer-to-the-fishing-industry-opportune",
+      "anchors": [
+        "Raise the alarm immediately if your vessel suffers a flood",
+        "losing power a few minutes later"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/does-your-fishing-vessel-have-an-effective-flood-action-plan/safety-flyer-to-the-fishing-industry-piedras",
+      "anchors": [
+        "which limited the options for assistance and rescue",
+        "external help and resources such as salvage pumps",
+        "Floods are dangerous and should be dealt with immediately"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "Only when someone is in immediate danger",
+        "Boat is sinking",
+        "situations that could get worse",
+        "press the button to send a digital distress call"
+      ]
+    },
+    {
+      "url": "https://navcen.uscg.gov:443/radio-information-for-boaters",
+      "anchors": [
+        "call on channel 16 first",
+        "Nature of distress (sinking, fire etc.)",
+        "Stay by the radio if possible",
+        "Repeat at intervals until an answer is received",
+        "Activate your EPIRB"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAB2020.pdf",
+      "anchors": [
+        "contacted the Coast Guard via the",
+        "station boat arrived on scene at 1637",
+        "about 2 hours after the vessel started taking on water"
+      ]
+    }
+  ],
+  "_notes": "New passage. Sources differ on the threshold and the text says so: MCA fishing-vessel guidance says to inform the Coastguard immediately on flooding, while the BoatUS Foundation page frames the Coast Guard call for a boat in danger of sinking or lives at risk (it also notes the Coast Guard will not come out to assist or tow unless there is immediate danger). The Navigation Center page was fetched from https://www.navcen.uscg.gov/radio-information-for-boaters and the cache records the final URL with an explicit port (cited as recorded; the plain URL is the same page). Clock times in the last sentence are the NTSB's 1546, 1637 and about 1700 converted to 12-hour form. 'Radio distress message' stands for the MAIB flyer's 'distress message via GMDSS' (DSC radio, EPIRB and the rest of the maritime distress system)."
+}

@@ -1,0 +1,63 @@
+{
+  "id": "smoke-detected",
+  "title": "Smoke detected aboard (source not yet confirmed)",
+  "hazard_types": [
+    "smoke"
+  ],
+  "text": "Treat smoke, a smoke alarm or a burning smell as a fire until someone has confirmed that it is not.\n1. Tell everyone on board and say where the smoke is.\n2. If the smoke is coming from the engine compartment, leave the hatch closed. Engine fires usually give a warning first, such as a burning smell, a loss of engine power or smoke trailing behind the boat, and people who opened the hatch to look were usually overwhelmed at once by flames and smoke.\n3. Have everyone put on a life jacket, gather them in clean air and count them.\n4. Report the situation and your position by radio straight away, even if you see no flames. A fire can burn through the battery cables before you get another chance.\n5. Many boat fires are electrical and begin with smoke rather than flame. Switching off the electricity to burning equipment, when it is safe to reach the switch, turns an electrical fire into an ordinary one.\n6. Have the right extinguisher in your hand before you look further. Tackle a fire only if it is small and confined to where it started, you have an exit behind you, and you can aim at its base.\n7. If the fire grows, or the fiberglass is burning, get everyone off the boat. Burning fiberglass is extremely hot and gives off noxious fumes.\nFor next time: fit smoke alarms high up in each space because smoke rises, test them monthly, replace the batteries every spring and the alarms at the end of their stated life, and agree beforehand what everyone does when one sounds.",
+  "do_not": [
+    "Do not open the engine hatch to look for the source; fresh air feeds the fire.",
+    "Do not fight a fire that is not small and contained.",
+    "Do not use water on electrical equipment that may still be live."
+  ],
+  "sources": [
+    {
+      "title": "Dealing with Fires (Boating Safety Study Guide, Boating Equipment chapter)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "Engine fires typically begin with a warning (burning smell, loss of engine power, trailing smoke) and people who opened the hatch were overwhelmed; leave the hatch closed; turning off electricity changes a Class C fire to Class A or B, and only Class A fires can be put out with water; fight only a small, confined fire with an exit behind you, aiming at the base; notify someone before the battery cables burn through; get off if fiberglass is burning."
+    },
+    {
+      "title": "Three Alarms That Can Save Your Boat (December 2018)",
+      "publisher": "BoatUS Magazine",
+      "url": "https://www.boatus.com/app/views/201812/three-alarms-that-can-save-your-boat.asp",
+      "accessed": "2026-12-05",
+      "supports": "Smoke alarms belong high in the space they protect because smoke rises; test them monthly, replace batteries every spring and replace alarms at the end-of-life stated in their instructions; many boat fires are electrical and therefore smoky in origin; have a plan to follow when an alarm sounds."
+    },
+    {
+      "title": "Domestic Commercial Vessel Emergency Procedures Idea Generator (AMSA 581): Fire, Smoke - No Fire and Abandon Ship cards",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/sites/default/files/amsa581-emergency-procedures-flipchart.pdf",
+      "accessed": "2026-12-05",
+      "supports": "'Smoke - No Fire' card: inform the master, contact the authorities, investigate to confirm there is no fire, issue lifejackets, muster and conduct a head count."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "a burning smell, a loss of engine power",
+        "Burning fiberglass is extremely hot and gives off noxious fumes",
+        "Only Class A fires can be extinguished with water"
+      ]
+    },
+    {
+      "url": "https://www.boatus.com/app/views/201812/three-alarms-that-can-save-your-boat.asp",
+      "anchors": [
+        "Test smoke alarms monthly",
+        "Replace the batteries every spring",
+        "many boat fires are electrical and therefore smoky in origin"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/sites/default/files/amsa581-emergency-procedures-flipchart.pdf",
+      "anchors": [
+        "Investigate to confirm no fire",
+        "SMOKE - NO FIRE"
+      ]
+    }
+  ],
+  "_notes": "Converted from the October procedure 'smoke-detected'. Both original sources were re-opened today; the BoatUS study-guide URL now redirects to the URL cited. The old follow-up 'replace batteries every year' is stated by the article as 'every spring'. 'Switch off electrical power if it is safe' is supported only indirectly (BoatUS explains what turning the electricity off does, it does not give it as a step), so it is worded as an effect. AMSA 581 was added for the muster, head-count and report steps. All original do_not items are still supported."
+}

@@ -1,0 +1,1152 @@
+{
+  "generated_utc": "2026-12-06T01:43:16Z",
+  "generated_by": "data/tools/images/stats.py",
+  "unified_classes": {
+    "0": "fire",
+    "1": "smoke"
+  },
+  "note": "Counts are read from data/images/<set_id>/ at the time of generation. The dfire set was laid out by data/tools/images/link_dfire.py (hard links to the existing D-Fire copy).",
+  "totals_by_role": {
+    "train": {
+      "images": 38849,
+      "images_without_boxes": 9838,
+      "fire_boxes": 26978,
+      "smoke_boxes": 23388
+    },
+    "test_only": {
+      "images": 6500,
+      "images_without_boxes": 135,
+      "fire_boxes": 4838,
+      "smoke_boxes": 3140
+    }
+  },
+  "sets": {
+    "dfire": {
+      "name": "D-Fire",
+      "role": "train",
+      "label_type": "boxes",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://github.com/gaiasd/DFireDataset/blob/master/LICENSE",
+      "license_verified": null,
+      "manifest": "data/manifest/image_files_dfire.csv",
+      "totals": {
+        "images": 21527,
+        "images_without_boxes": 9838,
+        "fire_boxes": 14685,
+        "smoke_boxes": 11854
+      },
+      "splits": {
+        "test": {
+          "images": 4306,
+          "label_files": 4306,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 2005,
+          "images_with_fire": 1115,
+          "images_with_smoke": 2081,
+          "boxes": {
+            "fire": 2878,
+            "smoke": 2311,
+            "total": 5189
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 1400,
+            "smoke": 329,
+            "total": 1729,
+            "share_of_all_boxes": 0.3332,
+            "share_of_fire_boxes": 0.4864,
+            "share_of_smoke_boxes": 0.1424
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00061,
+              "median": 0.00533,
+              "p90": 0.06039
+            },
+            "smoke": {
+              "p10": 0.00285,
+              "median": 0.14273,
+              "p90": 0.59932
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 162,
+              "median": 1047.5,
+              "max": 3840
+            },
+            "height": {
+              "min": 142,
+              "median": 683.0,
+              "max": 2432
+            },
+            "long_side": {
+              "min": 218,
+              "p10": 600.0,
+              "median": 1059.5,
+              "p90": 1280.0,
+              "max": 3840
+            },
+            "megapixels_median": 0.746,
+            "distinct_sizes": 862,
+            "most_common_sizes": [
+              {
+                "size": "1280x720",
+                "images": 1797,
+                "share": 0.4173
+              },
+              {
+                "size": "640x360",
+                "images": 839,
+                "share": 0.1948
+              },
+              {
+                "size": "480x360",
+                "images": 156,
+                "share": 0.0362
+              },
+              {
+                "size": "640x352",
+                "images": 135,
+                "share": 0.0314
+              },
+              {
+                "size": "540x360",
+                "images": 67,
+                "share": 0.0156
+              }
+            ],
+            "orientation": {
+              "landscape": 4155,
+              "square": 12,
+              "portrait": 139
+            }
+          },
+          "images_without_size_in_manifest": 0
+        },
+        "train": {
+          "images": 15499,
+          "label_files": 15499,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 7065,
+          "images_with_fire": 4209,
+          "images_with_smoke": 7593,
+          "boxes": {
+            "fire": 10569,
+            "smoke": 8590,
+            "total": 19159
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 5080,
+            "smoke": 1145,
+            "total": 6225,
+            "share_of_all_boxes": 0.3249,
+            "share_of_fire_boxes": 0.4807,
+            "share_of_smoke_boxes": 0.1333
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00068,
+              "median": 0.00548,
+              "p90": 0.06156
+            },
+            "smoke": {
+              "p10": 0.00337,
+              "median": 0.14053,
+              "p90": 0.5995
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 162,
+              "median": 640,
+              "max": 640
+            },
+            "height": {
+              "min": 150,
+              "median": 360,
+              "max": 640
+            },
+            "long_side": {
+              "min": 218,
+              "p10": 624.0,
+              "median": 640,
+              "p90": 640.0,
+              "max": 640
+            },
+            "megapixels_median": 0.23,
+            "distinct_sizes": 859,
+            "most_common_sizes": [
+              {
+                "size": "640x360",
+                "images": 10363,
+                "share": 0.6686
+              },
+              {
+                "size": "480x360",
+                "images": 547,
+                "share": 0.0353
+              },
+              {
+                "size": "640x352",
+                "images": 520,
+                "share": 0.0336
+              },
+              {
+                "size": "640x480",
+                "images": 431,
+                "share": 0.0278
+              },
+              {
+                "size": "540x360",
+                "images": 169,
+                "share": 0.0109
+              }
+            ],
+            "orientation": {
+              "landscape": 14932,
+              "portrait": 518,
+              "square": 49
+            }
+          },
+          "images_without_size_in_manifest": 0
+        },
+        "val": {
+          "images": 1722,
+          "label_files": 1722,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 768,
+          "images_with_fire": 498,
+          "images_with_smoke": 851,
+          "boxes": {
+            "fire": 1238,
+            "smoke": 953,
+            "total": 2191
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 633,
+            "smoke": 118,
+            "total": 751,
+            "share_of_all_boxes": 0.3428,
+            "share_of_fire_boxes": 0.5113,
+            "share_of_smoke_boxes": 0.1238
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00062,
+              "median": 0.00475,
+              "p90": 0.0548
+            },
+            "smoke": {
+              "p10": 0.00346,
+              "median": 0.15784,
+              "p90": 0.62628
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 162,
+              "median": 640.0,
+              "max": 640
+            },
+            "height": {
+              "min": 183,
+              "median": 360.0,
+              "max": 640
+            },
+            "long_side": {
+              "min": 253,
+              "p10": 640.0,
+              "median": 640.0,
+              "p90": 640.0,
+              "max": 640
+            },
+            "megapixels_median": 0.23,
+            "distinct_sizes": 227,
+            "most_common_sizes": [
+              {
+                "size": "640x360",
+                "images": 1157,
+                "share": 0.6719
+              },
+              {
+                "size": "640x352",
+                "images": 53,
+                "share": 0.0308
+              },
+              {
+                "size": "640x480",
+                "images": 45,
+                "share": 0.0261
+              },
+              {
+                "size": "480x360",
+                "images": 45,
+                "share": 0.0261
+              },
+              {
+                "size": "540x360",
+                "images": 22,
+                "share": 0.0128
+              }
+            ],
+            "orientation": {
+              "landscape": 1653,
+              "portrait": 62,
+              "square": 7
+            }
+          },
+          "images_without_size_in_manifest": 0
+        }
+      }
+    },
+    "home_fire": {
+      "name": "Home-fire Dataset v1.0.0 (held out)",
+      "role": "test_only",
+      "label_type": "boxes",
+      "license": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+      "license_url": "https://github.com/PengBo0/Home-fire-dataset/blob/main/README.md",
+      "license_verified": true,
+      "manifest": "data/manifest/image_files_home_fire.csv",
+      "totals": {
+        "images": 6500,
+        "images_without_boxes": 135,
+        "fire_boxes": 4838,
+        "smoke_boxes": 3140
+      },
+      "splits": {
+        "test": {
+          "images": 6500,
+          "label_files": 6500,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 135,
+          "images_with_fire": 4509,
+          "images_with_smoke": 2909,
+          "boxes": {
+            "fire": 4838,
+            "smoke": 3140,
+            "total": 7978
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 1913,
+            "smoke": 268,
+            "total": 2181,
+            "share_of_all_boxes": 0.2734,
+            "share_of_fire_boxes": 0.3954,
+            "share_of_smoke_boxes": 0.0854
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00093,
+              "median": 0.00851,
+              "p90": 0.07703
+            },
+            "smoke": {
+              "p10": 0.00549,
+              "median": 0.04836,
+              "p90": 0.23772
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 406,
+              "median": 1280.0,
+              "max": 5616
+            },
+            "height": {
+              "min": 320,
+              "median": 720.0,
+              "max": 3744
+            },
+            "long_side": {
+              "min": 462,
+              "p10": 960.0,
+              "median": 1280.0,
+              "p90": 1920.0,
+              "max": 5616
+            },
+            "megapixels_median": 0.922,
+            "distinct_sizes": 45,
+            "most_common_sizes": [
+              {
+                "size": "1280x720",
+                "images": 3694,
+                "share": 0.5683
+              },
+              {
+                "size": "1920x1080",
+                "images": 752,
+                "share": 0.1157
+              },
+              {
+                "size": "960x540",
+                "images": 630,
+                "share": 0.0969
+              },
+              {
+                "size": "960x544",
+                "images": 299,
+                "share": 0.046
+              },
+              {
+                "size": "2304x1296",
+                "images": 237,
+                "share": 0.0365
+              }
+            ],
+            "orientation": {
+              "landscape": 6245,
+              "portrait": 254,
+              "square": 1
+            }
+          },
+          "images_without_size_in_manifest": 0
+        }
+      }
+    },
+    "ifiresmoke": {
+      "name": "IFireSmoke indoor fire and smoke (grouped-split copy)",
+      "role": "train",
+      "label_type": "boxes",
+      "license": "cc-by-4.0",
+      "license_url": "https://huggingface.co/datasets/Stevebirth/fire-ulm-indoor-fs-grouped/blob/main/README.md",
+      "license_verified": false,
+      "manifest": "data/manifest/image_files_ifiresmoke.csv",
+      "totals": {
+        "images": 5000,
+        "images_without_boxes": 0,
+        "fire_boxes": 3121,
+        "smoke_boxes": 2810
+      },
+      "splits": {
+        "test": {
+          "images": 501,
+          "label_files": 501,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 0,
+          "images_with_fire": 254,
+          "images_with_smoke": 269,
+          "boxes": {
+            "fire": 311,
+            "smoke": 280,
+            "total": 591
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 9,
+            "smoke": 0,
+            "total": 9,
+            "share_of_all_boxes": 0.0152,
+            "share_of_fire_boxes": 0.0289,
+            "share_of_smoke_boxes": 0.0
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.01285,
+              "median": 0.06868,
+              "p90": 0.56761
+            },
+            "smoke": {
+              "p10": 0.13968,
+              "median": 0.69767,
+              "p90": 0.74869
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 416,
+              "median": 416,
+              "max": 416
+            },
+            "height": {
+              "min": 416,
+              "median": 416,
+              "max": 416
+            },
+            "long_side": {
+              "min": 416,
+              "p10": 416.0,
+              "median": 416,
+              "p90": 416.0,
+              "max": 416
+            },
+            "megapixels_median": 0.173,
+            "distinct_sizes": 1,
+            "most_common_sizes": [
+              {
+                "size": "416x416",
+                "images": 501,
+                "share": 1.0
+              }
+            ],
+            "orientation": {
+              "square": 501
+            }
+          },
+          "images_without_size_in_manifest": 0
+        },
+        "train": {
+          "images": 3998,
+          "label_files": 3998,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 0,
+          "images_with_fire": 2007,
+          "images_with_smoke": 2167,
+          "boxes": {
+            "fire": 2498,
+            "smoke": 2249,
+            "total": 4747
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 155,
+            "smoke": 0,
+            "total": 155,
+            "share_of_all_boxes": 0.0327,
+            "share_of_fire_boxes": 0.062,
+            "share_of_smoke_boxes": 0.0
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00868,
+              "median": 0.06298,
+              "p90": 0.33868
+            },
+            "smoke": {
+              "p10": 0.12591,
+              "median": 0.70091,
+              "p90": 0.75482
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 416,
+              "median": 416.0,
+              "max": 416
+            },
+            "height": {
+              "min": 416,
+              "median": 416.0,
+              "max": 416
+            },
+            "long_side": {
+              "min": 416,
+              "p10": 416.0,
+              "median": 416.0,
+              "p90": 416.0,
+              "max": 416
+            },
+            "megapixels_median": 0.173,
+            "distinct_sizes": 1,
+            "most_common_sizes": [
+              {
+                "size": "416x416",
+                "images": 3998,
+                "share": 1.0
+              }
+            ],
+            "orientation": {
+              "square": 3998
+            }
+          },
+          "images_without_size_in_manifest": 0
+        },
+        "val": {
+          "images": 501,
+          "label_files": 501,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 0,
+          "images_with_fire": 259,
+          "images_with_smoke": 274,
+          "boxes": {
+            "fire": 312,
+            "smoke": 281,
+            "total": 593
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 9,
+            "smoke": 0,
+            "total": 9,
+            "share_of_all_boxes": 0.0152,
+            "share_of_fire_boxes": 0.0288,
+            "share_of_smoke_boxes": 0.0
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.01029,
+              "median": 0.08333,
+              "p90": 0.46722
+            },
+            "smoke": {
+              "p10": 0.13158,
+              "median": 0.69531,
+              "p90": 0.75503
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 416,
+              "median": 416,
+              "max": 416
+            },
+            "height": {
+              "min": 416,
+              "median": 416,
+              "max": 416
+            },
+            "long_side": {
+              "min": 416,
+              "p10": 416.0,
+              "median": 416,
+              "p90": 416.0,
+              "max": 416
+            },
+            "megapixels_median": 0.173,
+            "distinct_sizes": 1,
+            "most_common_sizes": [
+              {
+                "size": "416x416",
+                "images": 501,
+                "share": 1.0
+              }
+            ],
+            "orientation": {
+              "square": 501
+            }
+          },
+          "images_without_size_in_manifest": 0
+        }
+      }
+    },
+    "indoor_fire_smoke": {
+      "name": "Indoor Fire Smoke Dataset (Zenodo 15826133)",
+      "role": "train",
+      "label_type": "boxes",
+      "license": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
+      "license_url": "https://zenodo.org/records/15826133",
+      "license_verified": true,
+      "manifest": "data/manifest/image_files_indoor_fire_smoke.csv",
+      "totals": {
+        "images": 5000,
+        "images_without_boxes": 0,
+        "fire_boxes": 3592,
+        "smoke_boxes": 3343
+      },
+      "splits": {
+        "test": {
+          "images": 750,
+          "label_files": 750,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 0,
+          "images_with_fire": 392,
+          "images_with_smoke": 424,
+          "boxes": {
+            "fire": 541,
+            "smoke": 505,
+            "total": 1046
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 70,
+            "smoke": 24,
+            "total": 94,
+            "share_of_all_boxes": 0.0899,
+            "share_of_fire_boxes": 0.1294,
+            "share_of_smoke_boxes": 0.0475
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00373,
+              "median": 0.02221,
+              "p90": 0.11671
+            },
+            "smoke": {
+              "p10": 0.00757,
+              "median": 0.07865,
+              "p90": 0.27545
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 224,
+              "median": 640.0,
+              "max": 1920
+            },
+            "height": {
+              "min": 176,
+              "median": 640.0,
+              "max": 1280
+            },
+            "long_side": {
+              "min": 224,
+              "p10": 416.0,
+              "median": 640.0,
+              "p90": 1280.0,
+              "max": 1920
+            },
+            "megapixels_median": 0.41,
+            "distinct_sizes": 25,
+            "most_common_sizes": [
+              {
+                "size": "640x640",
+                "images": 298,
+                "share": 0.3973
+              },
+              {
+                "size": "416x416",
+                "images": 145,
+                "share": 0.1933
+              },
+              {
+                "size": "720x1280",
+                "images": 83,
+                "share": 0.1107
+              },
+              {
+                "size": "1280x720",
+                "images": 71,
+                "share": 0.0947
+              },
+              {
+                "size": "224x224",
+                "images": 37,
+                "share": 0.0493
+              }
+            ],
+            "orientation": {
+              "square": 492,
+              "landscape": 175,
+              "portrait": 83
+            }
+          },
+          "images_without_size_in_manifest": 0
+        },
+        "train": {
+          "images": 3500,
+          "label_files": 3500,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 0,
+          "images_with_fire": 1835,
+          "images_with_smoke": 1980,
+          "boxes": {
+            "fire": 2504,
+            "smoke": 2342,
+            "total": 4846
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 329,
+            "smoke": 87,
+            "total": 416,
+            "share_of_all_boxes": 0.0858,
+            "share_of_fire_boxes": 0.1314,
+            "share_of_smoke_boxes": 0.0371
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00349,
+              "median": 0.02175,
+              "p90": 0.11273
+            },
+            "smoke": {
+              "p10": 0.00727,
+              "median": 0.0736,
+              "p90": 0.26521
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 224,
+              "median": 640.0,
+              "max": 3840
+            },
+            "height": {
+              "min": 176,
+              "median": 640.0,
+              "max": 2160
+            },
+            "long_side": {
+              "min": 224,
+              "p10": 416.0,
+              "median": 640.0,
+              "p90": 1280.0,
+              "max": 3840
+            },
+            "megapixels_median": 0.41,
+            "distinct_sizes": 62,
+            "most_common_sizes": [
+              {
+                "size": "640x640",
+                "images": 1371,
+                "share": 0.3917
+              },
+              {
+                "size": "416x416",
+                "images": 751,
+                "share": 0.2146
+              },
+              {
+                "size": "720x1280",
+                "images": 364,
+                "share": 0.104
+              },
+              {
+                "size": "1280x720",
+                "images": 288,
+                "share": 0.0823
+              },
+              {
+                "size": "224x224",
+                "images": 197,
+                "share": 0.0563
+              }
+            ],
+            "orientation": {
+              "square": 2359,
+              "landscape": 777,
+              "portrait": 364
+            }
+          },
+          "images_without_size_in_manifest": 0
+        },
+        "val": {
+          "images": 750,
+          "label_files": 750,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 0,
+          "images_with_fire": 397,
+          "images_with_smoke": 431,
+          "boxes": {
+            "fire": 547,
+            "smoke": 496,
+            "total": 1043
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 72,
+            "smoke": 17,
+            "total": 89,
+            "share_of_all_boxes": 0.0853,
+            "share_of_fire_boxes": 0.1316,
+            "share_of_smoke_boxes": 0.0343
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00391,
+              "median": 0.02285,
+              "p90": 0.10148
+            },
+            "smoke": {
+              "p10": 0.00741,
+              "median": 0.07963,
+              "p90": 0.2746
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 224,
+              "median": 640.0,
+              "max": 1920
+            },
+            "height": {
+              "min": 176,
+              "median": 640.0,
+              "max": 1280
+            },
+            "long_side": {
+              "min": 224,
+              "p10": 416.0,
+              "median": 640.0,
+              "p90": 1280.0,
+              "max": 1920
+            },
+            "megapixels_median": 0.41,
+            "distinct_sizes": 26,
+            "most_common_sizes": [
+              {
+                "size": "640x640",
+                "images": 302,
+                "share": 0.4027
+              },
+              {
+                "size": "416x416",
+                "images": 172,
+                "share": 0.2293
+              },
+              {
+                "size": "720x1280",
+                "images": 73,
+                "share": 0.0973
+              },
+              {
+                "size": "1280x720",
+                "images": 61,
+                "share": 0.0813
+              },
+              {
+                "size": "854x480",
+                "images": 31,
+                "share": 0.0413
+              }
+            ],
+            "orientation": {
+              "square": 513,
+              "landscape": 164,
+              "portrait": 73
+            }
+          },
+          "images_without_size_in_manifest": 0
+        }
+      }
+    },
+    "isfire": {
+      "name": "ISFire-4 indoor fire and smoke (four source classes folded into two)",
+      "role": "train",
+      "label_type": "boxes",
+      "license": "cc-by-4.0",
+      "license_url": "https://huggingface.co/datasets/shahriar-5/ISFire/blob/main/README.md",
+      "license_verified": true,
+      "manifest": "data/manifest/image_files_isfire.csv",
+      "totals": {
+        "images": 7322,
+        "images_without_boxes": 0,
+        "fire_boxes": 5580,
+        "smoke_boxes": 5381
+      },
+      "splits": {
+        "test": {
+          "images": 703,
+          "label_files": 703,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 0,
+          "images_with_fire": 336,
+          "images_with_smoke": 389,
+          "boxes": {
+            "fire": 543,
+            "smoke": 535,
+            "total": 1078
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 54,
+            "smoke": 1,
+            "total": 55,
+            "share_of_all_boxes": 0.051,
+            "share_of_fire_boxes": 0.0994,
+            "share_of_smoke_boxes": 0.0019
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00504,
+              "median": 0.0391,
+              "p90": 0.17317
+            },
+            "smoke": {
+              "p10": 0.04352,
+              "median": 0.36838,
+              "p90": 0.72981
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 640,
+              "median": 640,
+              "max": 640
+            },
+            "height": {
+              "min": 640,
+              "median": 640,
+              "max": 640
+            },
+            "long_side": {
+              "min": 640,
+              "p10": 640.0,
+              "median": 640,
+              "p90": 640.0,
+              "max": 640
+            },
+            "megapixels_median": 0.41,
+            "distinct_sizes": 1,
+            "most_common_sizes": [
+              {
+                "size": "640x640",
+                "images": 703,
+                "share": 1.0
+              }
+            ],
+            "orientation": {
+              "square": 703
+            }
+          },
+          "images_without_size_in_manifest": 0
+        },
+        "train": {
+          "images": 5138,
+          "label_files": 5138,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 0,
+          "images_with_fire": 2459,
+          "images_with_smoke": 2838,
+          "boxes": {
+            "fire": 3988,
+            "smoke": 3727,
+            "total": 7715
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 383,
+            "smoke": 5,
+            "total": 388,
+            "share_of_all_boxes": 0.0503,
+            "share_of_fire_boxes": 0.096,
+            "share_of_smoke_boxes": 0.0013
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00527,
+              "median": 0.04028,
+              "p90": 0.18145
+            },
+            "smoke": {
+              "p10": 0.04962,
+              "median": 0.33108,
+              "p90": 0.73281
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 640,
+              "median": 640.0,
+              "max": 1280
+            },
+            "height": {
+              "min": 628,
+              "median": 640.0,
+              "max": 720
+            },
+            "long_side": {
+              "min": 640,
+              "p10": 640.0,
+              "median": 640.0,
+              "p90": 640.0,
+              "max": 1280
+            },
+            "megapixels_median": 0.41,
+            "distinct_sizes": 3,
+            "most_common_sizes": [
+              {
+                "size": "640x640",
+                "images": 4961,
+                "share": 0.9656
+              },
+              {
+                "size": "1280x720",
+                "images": 171,
+                "share": 0.0333
+              },
+              {
+                "size": "1200x628",
+                "images": 6,
+                "share": 0.0012
+              }
+            ],
+            "orientation": {
+              "square": 4961,
+              "landscape": 177
+            }
+          },
+          "images_without_size_in_manifest": 0
+        },
+        "val": {
+          "images": 1481,
+          "label_files": 1481,
+          "label_files_missing": 0,
+          "unparsable_label_lines": 0,
+          "images_without_boxes": 0,
+          "images_with_fire": 682,
+          "images_with_smoke": 850,
+          "boxes": {
+            "fire": 1049,
+            "smoke": 1119,
+            "total": 2168
+          },
+          "very_small_boxes": {
+            "rule": "box area < 0.005 of the image area",
+            "fire": 74,
+            "smoke": 0,
+            "total": 74,
+            "share_of_all_boxes": 0.0341,
+            "share_of_fire_boxes": 0.0705,
+            "share_of_smoke_boxes": 0.0
+          },
+          "box_area_share_of_image": {
+            "fire": {
+              "p10": 0.00695,
+              "median": 0.04778,
+              "p90": 0.23575
+            },
+            "smoke": {
+              "p10": 0.05773,
+              "median": 0.33743,
+              "p90": 0.72585
+            }
+          },
+          "image_sizes": {
+            "width": {
+              "min": 640,
+              "median": 640,
+              "max": 1280
+            },
+            "height": {
+              "min": 640,
+              "median": 640,
+              "max": 720
+            },
+            "long_side": {
+              "min": 640,
+              "p10": 640.0,
+              "median": 640,
+              "p90": 640.0,
+              "max": 1280
+            },
+            "megapixels_median": 0.41,
+            "distinct_sizes": 2,
+            "most_common_sizes": [
+              {
+                "size": "640x640",
+                "images": 1425,
+                "share": 0.9622
+              },
+              {
+                "size": "1280x720",
+                "images": 56,
+                "share": 0.0378
+              }
+            ],
+            "orientation": {
+              "square": 1425,
+              "landscape": 56
+            }
+          },
+          "images_without_size_in_manifest": 0
+        }
+      }
+    }
+  }
+}

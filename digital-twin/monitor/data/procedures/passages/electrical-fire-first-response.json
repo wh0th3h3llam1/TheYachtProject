@@ -1,0 +1,96 @@
+{
+  "id": "electrical-fire-first-response",
+  "title": "Electrical fire: first response",
+  "hazard_types": [
+    "electrical",
+    "fire"
+  ],
+  "text": "An electrical fire may first show as a smell. In one yacht fire the first sign was a smell like burning plastic, which the captain later likened to wire insulation burning.\n1. Tell everyone aboard and call for help early, before the fire burns through the battery cables. An installed VHF will probably lose power quickly, so a handheld VHF is a good backup.\n2. Shut off the electricity feeding the fire if you can reach the switches safely. How depends on the boat: in reported cases one captain stopped the generators at their cutoff switches, and another, at a dock, opened the shore-power breakers on the pier pedestal. With the power off, it can be fought like an ordinary fire.\n3. While equipment may still be live, do not use water or foam. Water-based agents conduct electricity and can shock you. Use an extinguisher whose label includes the letter C, such as an ABC unit.\n4. Fight the fire only if it is small, you have a way out behind you, and you are confident with the extinguisher. Aim at the base of the fire.\n5. If the fire is inside the engine room or a generator enclosure, keep the door or hatch shut and close the vents if you can, because air feeds the fire. Leave any space that is filling with smoke.\n6. If you doubt you can contain it, do not try; get everyone ready to leave the boat. Staged boat fires left only three or four minutes to call for help, use extinguishers and put on life jackets.\n7. After the fire is out, keep watching in case it restarts.",
+  "do_not": [
+    "Do not use water or foam on electrical equipment that may still be live.",
+    "Do not open the engine room door or hatch to look at a fire inside.",
+    "Do not keep fighting a fire you doubt you can contain."
+  ],
+  "sources": [
+    {
+      "title": "Dealing with Fires (Boating Safety Study Guide, Boating Equipment)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "Class C fires are energized electrical equipment and water-based agents can shock; turning off the electricity changes a Class C fire to Class A or B; fight only a small fire with your back to the exit, a rated extinguisher and confidence, aiming at the base; if in doubt do not try; notify someone before the fire burns through the battery cables; leave the engine hatch closed."
+    },
+    {
+      "title": "Boat Fire Safety Tests (Foundation Findings #55, October 2016)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/gear-tests-safety-guides/boat-fire-safety-tests/",
+      "accessed": "2026-12-05",
+      "supports": "Staged boat fires left three or four minutes to make a mayday call, use extinguishers and don life jackets; an installed VHF will probably lose its power source quickly, so a waterproof handheld VHF is advised; people aboard should know how to shut off the electrical system quickly."
+    },
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (2026 edition), section 4.3 What to do if there is a fire",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Generally do not use water extinguishers on electrical fires or foam extinguishers on electrical fires; anyone without breathing apparatus should leave a space filling with smoke; shut openings to the space to reduce the air supply; once a fire is out take precautions against it restarting."
+    },
+    {
+      "title": "Engine Room Fire aboard Yacht La Dolce Vita (Marine Investigation Report MIR-22/16)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2216.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The first sign was a smell like burning plastic; the captain described the fire as smelling like insulation burning off electrical wires; he stopped both generators at their cutoff switches beside the engine room door and closed the door; vents that could not be closed let air feed the fire."
+    },
+    {
+      "title": "Fire aboard Private Yacht Andiamo (Marine Accident Brief MAB-21/17)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAB2117.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Narrative only: assuming the fire was electrical, the captain shut down shore power by opening the breakers at the electrical power pedestal on the pier."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "Class C fires consist of energized electrical equipment",
+        "Turning off the electricity will change the status",
+        "can fight with your back to the exit",
+        "before the fire burns through the battery cables",
+        "leave the hatch closed and fight the fire"
+      ]
+    },
+    {
+      "url": "https://boatus.org/gear-tests-safety-guides/boat-fire-safety-tests/",
+      "anchors": [
+        "you'd have three or four minutes",
+        "an installed VHF will probably lose its power source quickly",
+        "how to shut off the electrical system quickly"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "do not use foam extinguishers on electrical fires",
+        "Shut openings to the space to reduce the supply",
+        "take precautions to prevent it restarting"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2216.pdf",
+      "anchors": [
+        "like plastic was burning",
+        "secure both generators via their cutoff switches",
+        "like insulation burning off of electrical wires"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAB2117.pdf",
+      "anchors": [
+        "Assuming the fire was electrical in nature",
+        "opening the breakers at the electrical power pedestal"
+      ]
+    }
+  ],
+  "_notes": "No source read today names a yacht's battery switch or main DC breaker as the thing to open; the passage therefore says 'shut off the electricity' in general terms (BoatUS) and gives the two concrete examples the NTSB reports describe (generator cutoff switches; shore-power breakers on the pier pedestal). The Andiamo fire was not actually electrical (unattended candles); it is cited only for the described action of isolating shore power. COSWP is written for merchant ships."
+}

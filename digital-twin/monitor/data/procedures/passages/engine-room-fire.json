@@ -1,0 +1,76 @@
+{
+  "id": "engine-room-fire",
+  "title": "Engine-room fire: first response",
+  "hazard_types": [
+    "fire"
+  ],
+  "text": "An engine-room fire is fought from outside the space. Opening the hatch to look lets fresh air rush in, and people who did so were typically driven back at once by flames and smoke.\n1. Raise the alarm and keep the engine-room hatch and doors shut.\n2. Stop the engines, the generator and the engine-room ventilation, and shut off the fuel supply.\n3. If a fixed extinguishing system is fitted, make sure it has discharged, or release it by hand. With no fixed system, discharge a gas extinguisher (carbon dioxide or a clean agent) through the fire port, the small opening made for this purpose.\n4. Call the Coast Guard on VHF Channel 16 early, giving your position and what is happening. A fire can burn through the battery cables and leave you without a radio.\n5. Have everyone put on a life jacket and move to a part of the boat clear of smoke and flames.\n6. Fight the fire by hand only if it is small and confined to where it started, your extinguisher suits that kind of fire, and you have an exit behind you. Aim at the base of the flames.\n7. If the fire is spreading or cannot be controlled, or the fiberglass itself is burning, get everyone off the boat.\nThe legal minimum number of extinguishers is only a minimum: a 2.5-pound unit empties in roughly ten seconds, so carry more and larger ones than the law requires.",
+  "do_not": [
+    "Do not open the engine-room hatch to look at or fight the fire.",
+    "Do not rely on a dry chemical extinguisher discharged blindly through a fire port.",
+    "Do not keep fighting a fire you did not reach within about two minutes, or one you doubt you can contain."
+  ],
+  "sources": [
+    {
+      "title": "Dealing with Fires (Boating Safety Study Guide, Boating Equipment chapter)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "accessed": "2026-12-05",
+      "supports": "'Fighting Fires' and the engine-compartment account: leave the hatch closed because opening it feeds the fire with oxygen; use a fixed system or a gaseous portable extinguisher through a fire port, not dry chemical; fight only a small, confined fire with an exit behind you and aim at the base; if you did not reach it within two minutes or doubt you can contain it, do not try; notify someone before the fire burns through the battery cables; leave at once if fiberglass is burning; the legal minimum is barely adequate and a 2.5 lb unit discharges in nine to ten seconds. The Marine Communications section of the same page says a vessel in distress should use VHF Channel 16."
+    },
+    {
+      "title": "Boat Crew Handbook - Boat Operations (BCH 16114.1, December 2017), Chapter 5: Rescue, Assistance, and Fire Fighting",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Section H.6 (engine compartment fire): shut off all engines, generators and ventilation; make sure an automatic extinguishing system is discharging or operate a manual one; make a Mayday call; everyone into life jackets and to a smoke-free, flame-free area. Section H.5 step 1: sound an alarm first."
+    },
+    {
+      "title": "Small Commercial Vessel Safety Guide (TP 14070), 'Fire Safety', 'Fire prevention tips' and 'Controlling a Fire'",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "'Controlling a Fire': for a fire in the engine space stop the engine, shut off the fuel source and close the engine space ventilation; use the fixed system if installed; send a distress signal; lifejackets for those not fighting the fire; consider evacuation if the fire spreads quickly or cannot be controlled. 'Fire Safety': an engine-space fire must be fought without opening the access hatch or door."
+    },
+    {
+      "title": "Emergency Preparation (Boating Safety Study Guide)",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "accessed": "2026-12-05",
+      "supports": "'What To Do In An Emergency': if you or the vessel are in immediate danger, hail the Coast Guard on VHF Channel 16 with a Pan-Pan or Mayday call."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://boatus.org/study-guide/boating-equipment/dealing-with-fires/",
+      "anchors": [
+        "leave the hatch closed and fight the fire",
+        "burns through the battery cables",
+        "nine to ten seconds"
+      ]
+    },
+    {
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "anchors": [
+        "shut off all engines, generators, and ventilation systems",
+        "Initiate a MAYDAY call to alert boats"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "stop the engine, shut off the fuel source",
+        "without needing to open the engine space access"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "anchors": [
+        "hail the Coast Guard over VHF Channel 16",
+        "standard Pan-Pan or Mayday call"
+      ]
+    }
+  ],
+  "_notes": "Converted from the October procedure 'engine-room-fire'. Both original sources were re-opened today. The fire URL (boatus.org/study-guide/equipment/fire) now redirects to the URL cited. The second original source, 'National Security (Boating Safety Study Guide)', still loads but mentions Channel 16 only for contacting a naval vessel or its Coast Guard escort, so it does not back a distress call; it was dropped and replaced by the BoatUS Emergency Preparation page plus the Marine Communications section of the fire page. All original steps and do_not items are still supported; 'switch off electrical power if safe' is covered in engine-room-fire-fuel-and-power-shutoff rather than here. The USCG Boat Crew Handbook is the official USCG publication; its only public copy found is hosted on the USCG Auxiliary District 7 site."
+}

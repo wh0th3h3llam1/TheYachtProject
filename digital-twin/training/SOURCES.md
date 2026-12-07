@@ -11,3 +11,8 @@ D-Fire: Venâncio et al., "An automatic fire detection system based on deep conv
 networks for low-power, resource-constrained devices", Neural Computing and Applications, 2022.
 
 The President Eisenhower and yacht clips in `media/` are never used for training; they are the test.
+## Control-room detector and recordings
+
+The control room runs the D-Fire fire/smoke ONNX export and a COCO person detector. The original camera watch keeps its own trained replay tracks. The model registry records the separate indoor and hard-negative runs, including their promotion decisions. See the [model registry](../monitor/models/registry.json), [image source manifest](../monitor/data/manifest/image_sources.json), [clip catalogue](../monitor/data/video/catalog.json) and [recording credits and licence notes](../monitor/data/cctv/README.md).
+
+Three small US Navy public-domain recordings supply the generator-room view, the flooding drill and the hot-work scenario. The research-only CCTV and active model weights are provisioned locally by checksum. Keep all evaluation recordings out of training.

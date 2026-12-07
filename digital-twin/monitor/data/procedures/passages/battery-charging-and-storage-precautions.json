@@ -1,0 +1,101 @@
+{
+  "id": "battery-charging-and-storage-precautions",
+  "title": "Battery charging and storage precautions",
+  "hazard_types": [
+    "electrical"
+  ],
+  "text": "Any lithium battery can catch fire if it is damaged, badly installed, overheated or improperly charged. These habits lower the risk.\nLithium-ion batteries (phones, tools, radios, e-bikes, electric water toys and tenders):\n1. Buy batteries and chargers from reputable makers with recognized safety certification, and follow the maker's instructions for charging, storage and temperature.\n2. Look at a battery before each charge. Do not charge one that is damaged, swollen, leaking or hot, and stop charging at once if damage appears.\n3. Do not leave batteries charging unattended. Unplug them when they are full; a timer helps you remember.\n4. Charge away from sleeping and living spaces and clear of anything flammable or any source of heat or sparks. Secure larger batteries so they cannot move at sea.\n5. Keep batteries out of hot places and direct sun. UK guidance for yacht battery storage says the surrounding air should not rise above 45 °C (113 °F).\n6. Get damaged batteries off the boat promptly and dispose of them as the maker directs. Until then, store them securely.\n7. Never bypass a battery management system, and do not charge an installed lithium bank with a portable charger that the system does not monitor. The NTSB traced the loss of a yacht to that practice.\nLead-acid batteries (the most common type aboard):\n8. They give off hydrogen gas while charging, which can explode. Keep the battery box or compartment ventilated, and allow no smoking, flames or sparks nearby.\n9. Keep terminals covered, connections clean and tight, and batteries fastened down. Do not rest metal tools on top of a battery.\nAgree in advance what the crew will do if a battery catches fire.",
+  "do_not": [
+    "Do not charge a battery that is damaged, swollen, leaking or hot.",
+    "Do not leave lithium-ion batteries charging unattended.",
+    "Do not bypass a battery management system.",
+    "Do not allow smoking, flames or sparks near batteries on charge."
+  ],
+  "sources": [
+    {
+      "title": "Battery and electrical safety",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/vessels-operators/domestic-commercial-vessels/operational-safety/battery-and-electrical-safety",
+      "accessed": "2026-12-05",
+      "supports": "Any lithium battery can catch fire if damaged, incorrectly installed or improperly charged; overheating and overcharging are causes of thermal runaway; inspect batteries before charging and do not charge if damaged or hot; stop charging on swelling or leaking; monitor while charging, disconnect when full and consider timers; charge away from accommodation and clear of flammable items and ignition sources; never leave batteries in hot places or direct sunlight; remove damaged batteries and dispose per the maker; have an emergency plan; lead-acid batteries release hydrogen when charging and need ventilation, covered terminals and securing."
+    },
+    {
+      "title": "MGN 681 (M) Amendment 1: Fire safety and storage of small electric powered craft on yachts (section 4)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-681-m-amendment-1-fire-safety-and-storage-of-small-electric-powered-craft-on-yachts/mgn-681-m-amendment-1-fire-safety-and-storage-of-small-electric-powered-craft-on-yachts",
+      "accessed": "2026-12-05",
+      "supports": "Store, charge and operate batteries within the manufacturer's parameters; source batteries and chargers from reputable manufacturers with certification; damaged batteries must not be charged and charging must stop if damage occurs, and they should be unloaded at the first opportunity; ambient temperature in storage spaces should not rise above 45 degrees C; a charging station should be free of ignition sources and flammable materials with batteries mechanically secured."
+    },
+    {
+      "title": "Fire aboard Tank Vessel S-Trust (Marine Investigation Report MIR-23-23), section 3.2 Lessons Learned",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2323.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Prevention list for lithium-ion batteries: follow manufacturers' instructions, properly dispose of damaged batteries, avoid unsupervised charging, keep batteries and chargers away from heat sources and flammable materials, and use batteries and devices certified by a recognized organization."
+    },
+    {
+      "title": "Fire aboard Yacht Flagship (Marine Investigation Report MIR-25-31)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2531.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The yacht's battery management systems were inoperable and were bypassed with a wire so the lithium-ion banks could be charged manually with a portable charger not monitored by the system; the probable cause ties the thermal runaway and explosion to that practice; a cell can run away if deep discharged or overcharged; the yacht was declared a total loss."
+    },
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (2026 edition), sections 5.2.5 and 20.18",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Devices with rechargeable lithium-ion batteries must not be left on charge unattended; batteries may give off gases when charging so keep compartments well ventilated; store damaged lithium batteries securely until disposal; no smoking or open flame in a battery compartment; a short circuit can make sparks that explode hydrogen; keep connections clean and tight; never place metal tools on top of batteries; secure batteries in place."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.amsa.gov.au/vessels-operators/domestic-commercial-vessels/operational-safety/battery-and-electrical-safety",
+      "anchors": [
+        "Inspect batteries prior to charging",
+        "Monitor batteries while charging and disconnect when fully charged",
+        "Charge batteries away from accommodation spaces",
+        "Remove damaged batteries from your vessel",
+        "Gas is released during charging",
+        "Develop an emergency plan for a Li-ion fire"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-681-m-amendment-1-fire-safety-and-storage-of-small-electric-powered-craft-on-yachts/mgn-681-m-amendment-1-fire-safety-and-storage-of-small-electric-powered-craft-on-yachts",
+      "anchors": [
+        "Damaged batteries must not be charged",
+        "should not be allowed to rise above",
+        "is free of sources of ignition and flammable materials",
+        "sourced from reputable manufacturers and retailers"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2323.pdf",
+      "anchors": [
+        "avoid unsupervised charging",
+        "properly dispose of damaged batteries",
+        "keep batteries and chargers away from heat sources"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2531.pdf",
+      "anchors": [
+        "bypassing the BMS of each battery bank",
+        "deep discharged, or overcharged",
+        "inoperable battery management systems",
+        "declared a total loss"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "be left on charge unattended",
+        "Store damaged lithium batteries securely",
+        "Keep all battery connections clean and tight",
+        "Never place metal tools, such as wrenches or spanners"
+      ]
+    }
+  ],
+  "_notes": "113 °F is my arithmetic conversion of the 45 °C in MGN 681 paragraph 4.10 (the source gives Celsius only). MGN 681 section 4 is written for lithium-ion batteries over 100 Wh in electric craft carried on yachts; the passage applies its charging and storage points to all lithium-ion batteries aboard, which MGN 681 paragraph 2.4 and the AMSA page support in general terms."
+}

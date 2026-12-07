@@ -1,0 +1,138 @@
+{
+  "id": "underway-engine-room-rounds",
+  "title": "Engine room rounds while underway",
+  "hazard_types": ["general", "overheat"],
+  "text": "A round is a short, regular look through the engine room while the engines run. Cameras and alarms help, but UK guidance warns that no alarm system is fully reliable on its own; regular inspection catches leaks early.\n1. Check the gauges and warning lights at regular intervals throughout the passage, as engine makers instruct.\n2. Know the normal coolant temperature and oil pressure from your own engine manual; the figures differ from engine to engine.\n3. One maker's instructions: if the high coolant temperature alarm sounds, reduce to idle in neutral and stop the engine if the temperature does not drop; if the low oil pressure alarm sounds, stop the engine immediately. Then find and correct the cause. Check your manual, because some engines cut power or shut down automatically.\n4. On each round, use your eyes, ears, and nose. Look for fuel, oil, coolant, or exhaust leaks and for water in the bilge. Listen for knocking or new vibration. In one investigated case, engineers on a round smelled oil and found fuel spraying close to a hot exhaust manifold.\n5. Do not keep running an engine with a suspected fuel leak; fuel on hot surfaces can ignite.\n6. If a bilge pump runs more often than usual, check the bilge for water and check that pumps and alarms work. Investigate any bilge alarm immediately.\n7. Look into spaces that have no bilge alarm more often; UK fishing-vessel guidance says several times a day.\n8. Tell someone before entering the engine room alone, and keep clear of moving parts: machinery can start without warning.\nNo cited source sets a single round interval for all vessels; it depends on the yacht, the passage, and the monitoring fitted.",
+  "do_not": [
+    "Do not rely on cameras and alarms alone to watch the engine room.",
+    "Do not keep running an engine with a suspected fuel leak or a low oil pressure alarm.",
+    "Do not open the coolant filler cap on a hot or overheated engine.",
+    "Do not reach near belts, shafts, or other moving parts while the engine is running."
+  ],
+  "sources": [
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40 (Safety Information; Operation: Checking instruments)",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "Check instruments and warning display after starting and at regular intervals while driving; normal coolant temperature and oil pressure ranges for this engine; on a high coolant temperature alarm reduce to idle in neutral and stop the engine if the temperature does not drop; on a low oil pressure alarm stop the engine immediately; do not run the engine with a suspected fuel leak; approaching a running engine is a safety risk."
+    },
+    {
+      "title": "Operator's manual, DI13 XPI Marine engine (OPM 270, Issue 2.0), Driving, Coolant temperature and Checking for leakage",
+      "publisher": "Scania",
+      "url": "https://til.scania.com/d/OPM/OPM%20270%202.0",
+      "accessed": "2026-12-05",
+      "supports": "Check instruments and warning lamps at regular intervals; a different normal coolant temperature range from the Volvo Penta engine; alarm settings that can reduce torque or shut the engine down; check for oil, coolant, fuel, air or exhaust leakage; fuel leaks on hot surfaces can cause fire."
+    },
+    {
+      "title": "Operators Manual, D-NET Diesel Generators, EDE and EDEA models (Publication 053042), Safety Instructions and The Daily Routine",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/25.5-33.0%20ede-edea%20operator%20manual%2053042%20rev%205.pdf",
+      "accessed": "2026-12-05",
+      "supports": "With the engine running, check for abnormal noise such as knocking and vibrating; after an overheat let the engine cool before touching it or checking the coolant; do not service a running engine and avoid moving parts."
+    },
+    {
+      "title": "Safer Seas Digest 2023: Lessons Learned from Marine Investigations (SPC-24-05), tank vessel Endo Breeze engine room fire",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "accessed": "2026-12-05",
+      "supports": "An engineer conducting a round of the engine room smelled oil and found fuel oil spraying from a fuel pump connection near the operating engine's exhaust manifold."
+    },
+    {
+      "title": "MGN 165 Amendment 2 (F) Fishing vessels: risk of flooding (Introduction and Reducing the risk during operation)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "accessed": "2026-12-05",
+      "supports": "No alarm or pumping system is fully reliable on its own; immediately investigate the cause of high level bilge alarms; check compartments not fitted with bilge alarms several times a day."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), Warning Signs of Instability",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "If bilge pumps are working more frequently than usual, check the bilges for water and check that bilge pumps and alarms are working properly."
+    },
+    {
+      "title": "Planned maintenance (web page, last updated 10 August 2023)",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/planned-maintenance-DCV",
+      "accessed": "2026-12-05",
+      "supports": "Inspect engine and machinery bays regularly for early detection of fuel, hydraulic or oil leaks, and regularly check hoses for chafe, cracking and leaking."
+    },
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (COSWP), 2026 edition, section 20.4 Unmanned machinery spaces",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "A person entering an unmanned machinery space alone reports before entering, at intervals and on leaving, and is warned that machinery there is likely to start suddenly."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Check the instruments and warning display directly",
+        "after starting the engine and then at regular intervals",
+        "Normal operating temperature is between",
+        "engine speed to idle (neutral). Stop the engine if",
+        "Stop the engine immediately. Investigate and correct the",
+        "run the engine with a suspected fuel or"
+      ]
+    },
+    {
+      "url": "https://til.scania.com/d/OPM/OPM%20270%202.0",
+      "anchors": [
+        "Check instruments and warning lamps at regular",
+        "Normal coolant temperature during operation is",
+        "Check for oil, coolant, fuel, air or exhaust",
+        "Fuel leaks and spillages on hot surfaces can"
+      ]
+    },
+    {
+      "url": "https://westerbeke.com/operator's%20manual/25.5-33.0%20ede-edea%20operator%20manual%2053042%20rev%205.pdf",
+      "anchors": [
+        "Check for abnormal noise such as knocking, vibrating and",
+        "In case of an engine overheat, allow the engine",
+        "Do not service the engine while it is running"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "anchors": [
+        "second engineer, who was conducting a round of the",
+        "fuel oil sprayed into the air from the"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "anchors": [
+        "however efficient, is fully reliable on its own",
+        "immediately investigate the cause of high level bilge alarms",
+        "compartments not fitted with bilge alarms several times a day"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "The bilge pumps are working more frequently than usual",
+        "that bilge pumps and alarms are working properly"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/planned-maintenance-DCV",
+      "anchors": [
+        "inspect regularly for early detection of fuel, hydraulic or oil",
+        "regularly check all hoses for chafe, cracking and leaking"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "Seafarers should enter or remain in an unmanned machinery space",
+        "spaces there is a likelihood of machinery suddenly starting up"
+      ]
+    }
+  ],
+  "_notes": "No source read gives a round interval for a private yacht: the makers say 'regular intervals' for instrument checks, MGN 165 (fishing vessels) says several times a day for compartments without bilge alarms, and one crew made hourly rounds after a flooding (NTSB MIR-26-09, not cited here). The passage says the interval depends on the vessel. Normal coolant temperature and oil pressure figures are deliberately not given because they are engine-specific and differ between the two engine manuals read (Volvo Penta D1/D2 75 to 95 C; Scania DI13 with heat exchanger 81 to 90 C). The alarm actions in step 3 are Volvo Penta's wording for the D1/D2 and are attributed as one maker's instructions; Scania describes configurable alarm, torque reduction and shutdown functions instead. Stopping an engine underway also has navigational consequences that the library-level disclaimer covers. 'Use your eyes, ears, and nose' is my summary of the cited checks (leaks, noise, the smell of oil in the NTSB case)."
+}

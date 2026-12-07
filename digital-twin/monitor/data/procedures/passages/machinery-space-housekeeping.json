@@ -1,0 +1,110 @@
+{
+  "id": "machinery-space-housekeeping",
+  "title": "Engine room housekeeping: clean, dry, and clear of things that burn",
+  "hazard_types": ["fire", "general"],
+  "text": "Good housekeeping prevents fires. A clean, dry engine room, inspected regularly, also lets fuel and oil leaks be caught early.\n1. Wipe up spilled fuel and oil right away. One engine maker calls any buildup of fuel, oil, or grease on the engine or in the engine room a fire hazard to be removed as soon as it is found.\n2. Find and repair the source of any oil leak promptly, and do not let waste oil collect in the bilge.\n3. Keep the bilge free of rubbish so strainers stay clear and the bilge can be pumped.\n4. Keep anything that burns away from the exhaust and other hot surfaces. US investigators concluded that one passenger-vessel fire most likely began in material stored near a generator exhaust pipe.\n5. Keep the insulation on hot surfaces in good repair, especially near oil systems, and include hard-to-reach exhaust runs in regular fire-safety inspections.\n6. Put used oily rags in a metal container with a tight-fitting lid, empty it often, and dispose of the contents safely. Oil-soaked rags can heat up by themselves and ignite: a bag of rags soaked in a linseed-oil finish destroyed a yacht at its berth.\n7. The UK code for merchant ships says not to store wood, paint, solvents, or oil in machinery spaces at all. A small yacht has fewer places to stow things, so at least keep them out of vulnerable positions such as near the exhaust.\n8. Keep the way to firefighting equipment and escape routes clear.",
+  "do_not": [
+    "Do not store cardboard, rags, paint, solvents, or spare oil near the exhaust or other hot surfaces.",
+    "Do not leave oily rags in a bag, a pile, or an open bin.",
+    "Do not let fuel or oil build up on the engine or in the bilge."
+  ],
+  "sources": [
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (COSWP), 2026 edition, Chapter 5 Fire precautions (5.3, 5.5) and Chapter 20 (20.2.2, 20.3)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Good housekeeping and safe disposal of oil-contaminated materials prevent fires; oily rags can heat spontaneously; clean machinery spaces with combustibles removed from vulnerable positions; covered metal containers for used rags, emptied frequently; no storage of wood, paints, solvents or oil in machinery spaces; maintaining insulation of hot surfaces near oil systems; repairing oil leaks; no waste oil in bilges; bilges clear of rubbish so they can be pumped; clear access to firefighting equipment and escape routes."
+    },
+    {
+      "title": "Safer Seas Digest 2023: Lessons Learned from Marine Investigations (SPC-24-05), Spirit of Norfolk, Pegasus and Mary Dupre fires and summary lessons",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Probable cause of the Spirit of Norfolk fire was ignition of combustible material stored near generator exhaust piping; the yacht Pegasus was a total loss after bagged rags soaked in a raw-linseed-oil product self-heated; lesson to include hard-to-reach exhaust runs in periodic fire safety inspections; combustibles such as cardboard boxes and oily rags must be properly stored or disposed of."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), Fire prevention tips",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "Do not leave combustible material in contact with the engine exhaust or other hot surfaces; put oily rags in a metal container with a tight-fitting lid because bagged oily rags can heat and start a fire; poor housekeeping listed among causes of boat fires."
+    },
+    {
+      "title": "Operator's Manual D1-13, D1-20, D1-30, D2-40, Safety Information and Maintenance (General inspection)",
+      "publisher": "Volvo Penta",
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "accessed": "2026-12-05",
+      "supports": "Accumulations of fuel, oil and grease on the engine or in the engine room are a fire hazard and must be removed as soon as detected; oil-soaked rags can spontaneously ignite and must be stored safely."
+    },
+    {
+      "title": "Operators Manual, D-NET Diesel Generators, EDE and EDEA models (Publication 053042), Safety Instructions",
+      "publisher": "Westerbeke",
+      "url": "https://westerbeke.com/operator's%20manual/25.5-33.0%20ede-edea%20operator%20manual%2053042%20rev%205.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Keep the compartment and the engine clean and free of debris to reduce the chance of fire, and wipe up all spilled fuel and engine oil."
+    },
+    {
+      "title": "Planned maintenance (web page, last updated 10 August 2023)",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/planned-maintenance-DCV",
+      "accessed": "2026-12-05",
+      "supports": "Keep engine and machinery bays clean and dry and inspect them regularly for early detection of fuel, hydraulic or oil leaks."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "Good housekeeping and safe disposal of oil-contaminated",
+        "storage of cotton waste, cleaning rags or similar materials",
+        "Do not store wood, paints, solvents, oil and other flammable",
+        "The insulation of hot surfaces should be properly maintained",
+        "Find the source of any oil leakage and repair it",
+        "Do not allow waste oil to accumulate in the bilges",
+        "Keep engine room bilges clear of rubbish",
+        "Always keep access to firefighting equipment, emergency escape"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/about/organization/MS/Documents/SPC2405.pdf",
+      "anchors": [
+        "combustible material stored near the exhaust",
+        "placed a bag with rags soaked with a raw-linseed-oil",
+        "LESSON LEARNED: Fire Hazard with Oily Rags",
+        "include these areas in periodic fire safety inspections",
+        "materials such as cardboard boxes or oily rags"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "Do not leave any combustible material in contact with the",
+        "Put oily rags in a metal container with a tight-fitting"
+      ]
+    },
+    {
+      "url": "https://pubs.volvopenta.com/publications/7745857",
+      "anchors": [
+        "Accumulations of fuel, oil and grease",
+        "Store fuel soaked rags and other flammable material"
+      ]
+    },
+    {
+      "url": "https://westerbeke.com/operator's%20manual/25.5-33.0%20ede-edea%20operator%20manual%2053042%20rev%205.pdf",
+      "anchors": [
+        "Wipe up all spilled fuel and engine oil",
+        "engine clean and free of debris to minimize the"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/planned-maintenance-DCV",
+      "anchors": [
+        "keep engine and machinery bays clean and dry",
+        "inspect regularly for early detection of fuel, hydraulic or oil"
+      ]
+    }
+  ],
+  "_notes": "COSWP says not to store wood, paints, solvents or oil in machinery spaces at all (merchant ships, which have designated stores with fixed firefighting). The passage reports that and adds that a small yacht should at least keep such items out of vulnerable positions near the exhaust; the yacht wording is my adaptation of COSWP 5.5.1 and the Transport Canada tip. The Pegasus rags were soaked in a raw-linseed-oil wood finish, not engine oil, and the fire began on the aft deck, not in the engine room; the passage says linseed-oil finish. COSWP, Transport Canada and Volvo Penta separately say oily rags can self-heat."
+}

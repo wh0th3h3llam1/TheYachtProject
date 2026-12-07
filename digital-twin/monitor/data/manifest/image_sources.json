@@ -1,0 +1,248 @@
+{
+  "generated_utc": "2026-12-06T02:10:20Z",
+  "generated_by": "data/tools/images/sources_manifest.py",
+  "bytes_under_data_raw_for_these_sources": 4763306585,
+  "budget_bytes": 16106127360,
+  "sources": [
+    {
+      "id": "dfire",
+      "name": "D-Fire: an image dataset for fire and smoke detection",
+      "url": "https://github.com/gaiasd/DFireDataset",
+      "obtained_from": "Not downloaded by these tools. Read in place from ../datasets/raw/D-Fire (downloaded by a teammate on 2026-10-06, see ../datasets/raw/SOURCE.md) and laid out as data/images/dfire by data/tools/images/link_dfire.py.",
+      "original_source": "https://github.com/gaiasd/DFireDataset",
+      "license": {
+        "name": "CC0 1.0 Universal",
+        "stated_as": "LICENSE file: 'The present dataset available, D-fire, is a collection of images in the public domain which we do not have copyrights over. However, the image collection is the result of our work and will be made available to the public domain under the Creative Commons Zero v1.0 Universal license.'",
+        "url": "https://github.com/gaiasd/DFireDataset/blob/master/LICENSE",
+        "license_verified": true,
+        "verification_note": "LICENSE and README read on the access date. The README adds that images whose file names start with 'PublicDataset' come from HPWREN, the FESB wildfire project and the FireNet dataset and 'remain subject to the terms of their original providers'."
+      },
+      "citation": "Venancio PVAB de, Lisboa AC, Barbosa AV (2022). An automatic fire detection system based on deep convolutional neural networks for low-power, resource-constrained devices. Neural Computing and Applications. https://doi.org/10.1007/s00521-022-07467-z",
+      "access_date": "2026-10-06 (download by a teammate); licence page re-read 2026-12-05",
+      "sets_built": [
+        "dfire"
+      ],
+      "bytes": {
+        "under_data_raw": 0,
+        "read_in_place": 1851111954,
+        "files_read_in_place": 43057,
+        "in_place_path_relative_to_project": "../datasets/raw/D-Fire"
+      },
+      "notes": "Mostly outdoor (wildfire lookout cameras, web images). The val split is a random 10% of the official train split made by the teammate, so near-duplicate frames across train/val are expected."
+    },
+    {
+      "id": "ifiresmoke",
+      "name": "IFireSmoke: indoor fire and smoke detection dataset (grouped-split research copy)",
+      "url": "https://huggingface.co/datasets/Stevebirth/fire-ulm-indoor-fs-grouped",
+      "obtained_from": "https://huggingface.co/datasets/Stevebirth/fire-ulm-indoor-fs-grouped/resolve/0afc03f409aa5461ed321447a715da6421234fd1/indoor_fs_grouped_yolo_20261016.zip",
+      "original_source": "https://huggingface.co/datasets/shahriar-5/IFireSmoke",
+      "license": {
+        "name": "cc-by-4.0",
+        "stated_as": "Card metadata 'license: cc-by-4.0'; card text 'License identifier reported by the original source: cc-by-4.0'.",
+        "url": "https://huggingface.co/datasets/Stevebirth/fire-ulm-indoor-fs-grouped/blob/main/README.md",
+        "license_verified": false,
+        "verification_note": "Confirmed on the redistributing copy's card only. The original card it cites (huggingface.co/datasets/shahriar-5/IFireSmoke) answered HTTP 401 to anonymous requests on the access date, and the PLOS ONE article names that URL in its data availability statement without stating a data licence, so the authors' own licence statement was not seen first-hand."
+      },
+      "citation": "Sozol MSS, Mondal MRH, Thamrin AH (2025). Indoor fire and smoke detection based on optimized YOLOv5. PLoS One 20(4): e0322052. https://doi.org/10.1371/journal.pone.0322052",
+      "access_date": "2026-12-05",
+      "sets_built": [
+        "ifiresmoke"
+      ],
+      "bytes": {
+        "downloaded_archives": 94513872,
+        "under_data_raw": 187697320
+      },
+      "downloads": [
+        {
+          "file": "indoor_fs_grouped_yolo_20261016.zip",
+          "url": "https://huggingface.co/datasets/Stevebirth/fire-ulm-indoor-fs-grouped/resolve/0afc03f409aa5461ed321447a715da6421234fd1/indoor_fs_grouped_yolo_20261016.zip",
+          "bytes": 94513872,
+          "sha256": "ab40bf5ed8888c909f795d1b2d6a74b2a80b88d0f69fc3392631ab5467fef5de",
+          "md5": "5c70fea4081c5c068b7a432609653d61",
+          "publisher_checksum_matched": true,
+          "downloaded_utc": "2026-12-06T01:09:54Z"
+        }
+      ],
+      "notes": "The copy keeps image and label bytes but uses its own filename-group-disjoint 3998/501/501 split. Per the article: about 60% of images were shot by the authors (kitchens and rooms), about 40% came from YouTube/Google Images/CCTV footage or were synthetic; annotated and resized to 416 px in Roboflow."
+    },
+    {
+      "id": "isfire",
+      "name": "ISFire / ISFire-4: multi-class indoor fire and smoke detection dataset",
+      "url": "https://huggingface.co/datasets/shahriar-5/ISFire",
+      "obtained_from": "https://huggingface.co/datasets/shahriar-5/ISFire/resolve/5fb35f18472f80d1440600dbc5dc25b9f976785a/ISFire.zip",
+      "original_source": "https://doi.org/10.5281/zenodo.23597694 (record 'ISFire-4', 'minimal version'; the record points to huggingface.co/datasets/shahriar-5/ISFire-4, which answered HTTP 401 on the access date)",
+      "license": {
+        "name": "cc-by-4.0",
+        "stated_as": "Hugging Face card metadata of the authors' own repository: 'license: cc-by-4.0'. The ISFire-4 Zenodo record and the article's data availability statement also say CC BY 4.0.",
+        "url": "https://huggingface.co/datasets/shahriar-5/ISFire/blob/main/README.md",
+        "license_verified": true,
+        "verification_note": "Conflict inside the archive: README.dataset.txt and data.yaml (Roboflow export 'asasasdeas/sadmanbdjsbchzx' v8, exported 2023-06-30) say 'License: MIT'. Both are permissive; the stricter attribution requirement of CC BY 4.0 is the one to follow."
+      },
+      "citation": "Sozol MSS, Mondal MRH (2026). FireNet-D5: A genetic algorithm-optimized architecture with BiFPN and SE attention for multi-class indoor fire and smoke detection. PLOS ONE 21(11): e0362869. https://doi.org/10.1371/journal.pone.0362869",
+      "access_date": "2026-12-05",
+      "sets_built": [
+        "isfire"
+      ],
+      "bytes": {
+        "downloaded_archives": 266716343,
+        "under_data_raw": 529719948
+      },
+      "downloads": [
+        {
+          "file": "ISFire.zip",
+          "url": "https://huggingface.co/datasets/shahriar-5/ISFire/resolve/5fb35f18472f80d1440600dbc5dc25b9f976785a/ISFire.zip",
+          "bytes": 266716343,
+          "sha256": "09c2a528a72b0a52ba6c32d969e4f3a8323aee952cd1f01320e44fada7f14391",
+          "md5": "f93e7767b537f9096c0e60a9d090f1a8",
+          "publisher_checksum_matched": true,
+          "downloaded_utc": "2026-12-06T01:10:11Z"
+        }
+      ],
+      "notes": "Same authors as IFireSmoke, so it is the same source family and is not independent of it. Some file names look like Open Images ids. The archive holds 7,322 images; the article reports 7,370."
+    },
+    {
+      "id": "indoor_fire_smoke_zenodo",
+      "name": "Indoor Fire Smoke Dataset",
+      "url": "https://zenodo.org/records/15826133",
+      "obtained_from": "https://zenodo.org/api/records/15826133/files/Indoor%20Fire%20Smoke.zip/content",
+      "original_source": "https://universe.roboflow.com/object-detection-7qn6l/indoor-fire-smoke/dataset/1 (named in the archive's data.yaml; not accessed, Roboflow needs an API key)",
+      "license": {
+        "name": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
+        "stated_as": "Zenodo record licence 'cc-by-4.0'; data.yaml inside the archive: 'license: CC BY 4.0'.",
+        "url": "https://zenodo.org/records/15826133",
+        "license_verified": true,
+        "verification_note": null
+      },
+      "citation": "Putra, A. K. (2025). Indoor Fire Smoke Dataset [Data set]. Zenodo. https://doi.org/10.5281/zenodo.15826133",
+      "access_date": "2026-12-05",
+      "sets_built": [
+        "indoor_fire_smoke"
+      ],
+      "bytes": {
+        "downloaded_archives": 200547120,
+        "under_data_raw": 397641266
+      },
+      "downloads": [
+        {
+          "file": "Indoor_Fire_Smoke.zip",
+          "url": "https://zenodo.org/api/records/15826133/files/Indoor%20Fire%20Smoke.zip/content",
+          "bytes": 200547120,
+          "sha256": "f5e4b452bc0e74508366b4ce3f62d7479d1a790a7438a1f0ebee145a216d7b6a",
+          "md5": "086fbc3b874139276097f4057bc45a3c",
+          "publisher_checksum_matched": true,
+          "downloaded_utc": "2026-12-06T01:18:48Z"
+        }
+      ],
+      "notes": "Same Roboflow workspace (object-detection-7qn6l) as the teammate's 'fire-smoke-indoor' project, reached here through the author's Zenodo deposit, so no API key was needed. Mixed image sizes suggest it was assembled from several earlier exports."
+    },
+    {
+      "id": "home_fire",
+      "name": "Home-fire Dataset v1.0.0",
+      "url": "https://github.com/PengBo0/Home-fire-dataset",
+      "obtained_from": "https://github.com/PengBo0/Home-fire-dataset/releases/tag/v1.0.0 (train.zip, val.zip, test.zip)",
+      "original_source": "https://github.com/PengBo0/Home-fire-dataset",
+      "license": {
+        "name": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+        "stated_as": "README, section License: 'This dataset is released under the Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) license. You are free to use it for non-commercial research and academic purposes with proper citation.'",
+        "url": "https://github.com/PengBo0/Home-fire-dataset/blob/main/README.md",
+        "license_verified": true,
+        "verification_note": "Non-commercial: fine for evaluating a capstone model, not for training weights that ship in a product. The repository has no LICENSE file; the statement is in the README. Frames come from about 400 videos and photos on Pexels, Pixabay, Unsplash, YouTube, BiliBili and volunteers (listed in dataPath.md); the rights of that underlying footage were not checked here."
+      },
+      "citation": "Peng B, Kim T-K (2025). YOLO-HF: Early Detection of Home Fires Using YOLO. IEEE Access 13: 79451-79466. https://doi.org/10.1109/ACCESS.2025.3566907",
+      "access_date": "2026-12-05",
+      "sets_built": [
+        "home_fire"
+      ],
+      "bytes": {
+        "downloaded_archives": 1820963636,
+        "under_data_raw": 3647927975
+      },
+      "downloads": [
+        {
+          "file": "test.zip",
+          "url": "https://github.com/PengBo0/Home-fire-dataset/releases/download/v1.0.0/test.zip",
+          "bytes": 407778390,
+          "sha256": "fdc734103a2606da901d05d514623f2a874a01aee9f0cb89b5b26279017607b6",
+          "md5": "f1f29aa5d69f8d56314a7913bf4c2cd7",
+          "publisher_checksum_matched": null,
+          "downloaded_utc": "2026-12-06T01:12:07Z"
+        },
+        {
+          "file": "val.zip",
+          "url": "https://github.com/PengBo0/Home-fire-dataset/releases/download/v1.0.0/val.zip",
+          "bytes": 352482306,
+          "sha256": "ffe0444340b3baab129e24b75f1a67ec489f072be85ea7b1c2cc4c5ce7f6ef63",
+          "md5": "1fe9ac90ac7e26456fdc29fef57ad751",
+          "publisher_checksum_matched": null,
+          "downloaded_utc": "2026-12-06T01:12:26Z"
+        },
+        {
+          "file": "train.zip",
+          "url": "https://github.com/PengBo0/Home-fire-dataset/releases/download/v1.0.0/train.zip",
+          "bytes": 1060672433,
+          "sha256": "bf7135b0e3caf0181b5e74cb34a717e4c1b79f90ad8d62a39af04b86e8a9a36c",
+          "md5": "18807500f0e3c6339d9e3f89960f40e8",
+          "publisher_checksum_matched": null,
+          "downloaded_utc": "2026-12-06T01:13:20Z"
+        },
+        {
+          "file": "README.md",
+          "url": "https://raw.githubusercontent.com/PengBo0/Home-fire-dataset/main/README.md",
+          "bytes": 3122,
+          "sha256": "d7275af3034a86e35ff14f57425d94ab706d921a2da6210e77a0a83aa4a0cc65",
+          "md5": "1da0fe48238548945834fe0bb85e3e49",
+          "publisher_checksum_matched": null,
+          "downloaded_utc": "2026-12-06T01:13:21Z"
+        },
+        {
+          "file": "dataPath.md",
+          "url": "https://raw.githubusercontent.com/PengBo0/Home-fire-dataset/main/dataPath/dataPath.md",
+          "bytes": 26994,
+          "sha256": "aaf8033e00b080d64d2f90a2a5b01ef44811457cdf3ebc9c449d3cdee842e45a",
+          "md5": "1199421e22ba31e5f40e359379fb488c",
+          "publisher_checksum_matched": null,
+          "downloaded_utc": "2026-12-06T01:13:21Z"
+        },
+        {
+          "file": "data.md",
+          "url": "https://raw.githubusercontent.com/PengBo0/Home-fire-dataset/main/HomeFireDataset/data.md",
+          "bytes": 391,
+          "sha256": "af6845ab0c59669af017372d70f46994045295342cccf266bc0f855dc93bcdaf",
+          "md5": "715e03a65c277bdec60ea38e67fa7be2",
+          "publisher_checksum_matched": null,
+          "downloaded_utc": "2026-12-06T01:13:22Z"
+        }
+      ],
+      "notes": "Household CCTV-style and phone footage of early-stage indoor fires; different authors and collection from every training source."
+    },
+    {
+      "id": "commons_engine_rooms",
+      "name": "Wikimedia Commons photographs of ship engine rooms and marine engines",
+      "url": "https://commons.wikimedia.org/wiki/Category:Engine_rooms_of_ships",
+      "obtained_from": "https://commons.wikimedia.org/w/api.php (category members, imageinfo, extmetadata) and upload.wikimedia.org renditions",
+      "original_source": "Wikimedia Commons",
+      "license": {
+        "name": "per file (public domain, CC0, CC BY, CC BY-SA and other free licences)",
+        "stated_as": "LicenseShortName / LicenseUrl from the Commons API extmetadata of each file, stored verbatim per file in attribution.csv.",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+        "license_verified": true,
+        "verification_note": "Machine-read from the API for every file; files with a missing or non-free licence were skipped. CC BY-SA files carry a share-alike condition on redistribution of the images themselves."
+      },
+      "citation": "Wikimedia Commons contributors; per-file author and licence in data/images/commons_engine_rooms/attribution.csv",
+      "access_date": "2026-12-05",
+      "sets_built": [
+        "commons_engine_rooms"
+      ],
+      "bytes": {
+        "downloaded_archives": 0,
+        "under_data_raw": 320076,
+        "downloaded_image_files": 0
+      },
+      "downloads": [],
+      "downloaded_image_file_count": 0,
+      "per_file_records": "data/raw/commons_engine_rooms/fetch_log.jsonl (URL, bytes, time per file) and data/images/commons_engine_rooms/attribution.csv",
+      "notes": null
+    }
+  ],
+  "not_downloaded": "data/images/CANDIDATES_NOT_DOWNLOADED.md"
+}

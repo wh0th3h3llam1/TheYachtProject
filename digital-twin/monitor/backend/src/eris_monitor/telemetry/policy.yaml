@@ -1,0 +1,72 @@
+# Telemetry policy: how readings are sampled, what counts as abnormal, and which hazard a
+# reading past its alarm limit means. This file is data; change it, not the code.
+version: "2026-12-05.1"
+
+rate_hz: 1.0                      # one reading per sensor per second
+store_every_s: 10                 # one reading in ten is kept in the database (all are on the bus)
+gateway_silent_s: 5               # nothing from any sensor for this long: the gateway is down
+
+# Each reading is compared with what that sensor normally shows at the present engine load.
+# The load is seen through a few first-order lags, so a temperature that takes a minute to
+# follow the engine is still predicted correctly while the load is changing.
+expected:
+  load_lags_s: [0, 20, 90, 300]
+  warmup_samples: 60              # readings accepted without question while the model starts
+  learn_below_z: 3.0              # after that the model only learns from readings this close to it,
+  hold_max_s: 1800                # so a fault is not absorbed; this long, and it accepts the new normal
+  forget_samples: 20000           # memory of the model, in samples
+  stop_below_load: 5.0            # per cent; below this the engine counts as stopped and its alarms are blocked
+
+# Early warning: a reading that is unusual although it is inside its alarm limits.
+anomaly:
+  z: 6.0                          # standard deviations from the expected value...
+  confirm_samples: 3              # ...this many readings in a row
+  cusum_slack: 1.5                # a smaller shift that persists adds up (two-sided CUSUM, in standard deviations)
+  cusum_limit: 30.0
+  calibrate_margin: 1.3           # limits are never tighter than this times the worst seen while commissioning
+  clear_z: 2.5
+  clear_s: 30
+  cooldown_s: 120
+  joint: hotelling                # hotelling | isolation_forest | none: all readings of a machine taken together
+  joint_quantile: 0.9995          # of the scores seen while commissioning...
+  joint_margin: 1.5               # ...times this
+  joint_confirm_samples: 5
+
+limits:
+  confirm_samples: 3              # readings in a row past the limit
+  clear_s: 10                     # seconds back inside it before the alarm ends
+  deadband: 0.03                  # and "inside" means this fraction clear of the limit
+  cooldown_s: 60
+
+sensor_fault:
+  stuck_s: 45                     # the same value for this long, and far longer than it ever was when healthy
+  stuck_factor: 5.0
+  silent_s: 10                    # nothing received from the sensor for this long
+  cooldown_s: 300
+
+# Alarm limits by quantity. A sensor in the vessel file may set its own warn_above / warn_below.
+# Each limit is also a threshold the governor accepts as a witness of that hazard, so an alarm
+# raised here is always backed by a reading the governor will accept (a test checks this).
+alarm_limits:
+  engine.coolant_temp: {above: 95.0, hazard: overheating}
+  engine.exhaust_temp: {above: 480.0, hazard: overheating}
+  engine.oil_temp: {above: 110.0, hazard: overheating}
+  cooling.raw_water_flow: {below: 110.0, hazard: overheating}
+  engine.oil_pressure: {below: 2.0, hazard: low_oil_pressure}
+  bilge.level: {above: 15.0, hazard: leak}
+  space.air_temp: {above: 55.0, hazard: overheating}
+  space.smoke_obscuration: {above: 2.0, hazard: smoke}
+  engine.vibration: {above: 12.0, hazard: abnormal_motion}
+
+# What a reading is called in a sentence, and how many decimals it is shown with.
+names:
+  engine.load: [engine load, 0]
+  engine.coolant_temp: [coolant temperature, 1]
+  engine.exhaust_temp: [exhaust temperature, 0]
+  engine.oil_temp: [oil temperature, 1]
+  engine.oil_pressure: [oil pressure, 2]
+  engine.vibration: [vibration, 1]
+  cooling.raw_water_flow: [raw-water flow, 0]
+  space.air_temp: [air temperature, 1]
+  space.smoke_obscuration: [smoke obscuration, 2]
+  bilge.level: [bilge level, 1]

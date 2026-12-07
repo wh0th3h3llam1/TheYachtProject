@@ -1,0 +1,123 @@
+{
+  "id": "sensor-or-alarm-failure",
+  "title": "A sensor or alarm fails, is switched off, or cannot be heard",
+  "hazard_types": ["camera_loss", "general"],
+  "text": "Accident investigators keep finding the same pattern: a flood or fire grows unnoticed because an alarm was not working, had not been tested, or sounded where nobody could hear it. Authorities write about alarms and detectors, not cameras; the steps apply by analogy to a monitoring camera too.\n1. Treat a dead, faulty, or silenced sensor as a safety problem now. Canadian guidance on faulty equipment is to deal with it right away: repair it, replace it, or take it out of service.\n2. Get the skipper's agreement before switching off an alarm for a repair. The UK merchant-ship code requires the master's authority before any alarm system is isolated.\n3. Work out what covers the gap. The same code requires that before critical equipment is shut down, the back-up, any changes to routine, and any extra safety measures are assessed. Apply the same thinking when a sensor fails without warning.\n4. Replace the missing warning with people. After one engine room flooding, the crew posted watches and made hourly rounds, checking bilge levels through the night. UK fishing-vessel guidance has spaces without a bilge alarm checked several times a day.\n5. Make sure an alarm reaches the people aboard. Floods have gone unnoticed while crew worked on deck, and while a lone crew member slept in a cabin with no alarm panel. Where noise can mask an alarm, add a visual signal.\n6. Function-test alarms regularly. UK guidance says no alarm system is fully reliable on its own.",
+  "do_not": [
+    "Do not switch off, silence, or bypass an alarm without telling the skipper and arranging another way to watch the space.",
+    "Do not put off repairing a failed sensor or alarm.",
+    "Do not assume an alarm will be heard on deck or in a cabin; check that it can be."
+  ],
+  "sources": [
+    {
+      "title": "Marine Investigation Report MIR-26-09: Engine Room Flooding aboard Sailing School Vessel Oliver Hazard Perry (sections 1.2, 2 and 3.2)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2609.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Engine room flooding went unnoticed overnight with one crew member aboard; the bilge alarm system had not been tested since July 2024 so its function could not be determined; the accommodation had no alarm panel or annunciator; afterwards the crew posted watches and made hourly rounds; lesson that alarms should notify crew immediately even in accommodation spaces."
+    },
+    {
+      "title": "Flooding and sinking of wooden potter Majestic (MAIB report 16/2016 summary page)",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://www.gov.uk/maib-reports/flooding-and-sinking-of-the-wooden-potter-majestic",
+      "accessed": "2026-12-05",
+      "supports": "The engine room flood was not detected for up to an hour because the crew were working on deck and did not hear the bilge alarm; recommendation to assess the dangers of leaving the wheelhouse unattended."
+    },
+    {
+      "title": "Report on the investigation of the foundering of the fishing vessel Piedras (Report 5/2024), section 1.8 Previous similar accidents",
+      "publisher": "UK Marine Accident Investigation Branch (MAIB)",
+      "url": "https://assets.publishing.service.gov.uk/media/66702834fed5bd09e5195ac5/2024-5-Piedras-Report.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Summaries of earlier accidents in which a bilge alarm went unnoticed with the crew on deck (Diamond D), bilge alarms did not operate (Dorneda), and a bilge alarm's audible signal was not working (Vertrauen)."
+    },
+    {
+      "title": "Marine Investigation Report MIR-22/10: Fire aboard Fish Processor Aleutian Falcon (section 2 Analysis)",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2210.pdf",
+      "accessed": "2026-12-05",
+      "supports": "The fire-detection system would have alarmed only in the pilothouse, which was unmanned at the time, so no one was alerted and the fire kept growing."
+    },
+    {
+      "title": "MGN 165 Amendment 2 (F) Fishing vessels: risk of flooding (Introduction, Reducing the risk during operation, Additional equipment)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "accessed": "2026-12-05",
+      "supports": "No alarm or pumping system is fully reliable on its own; regular checks and function tests of bilge alarms and pumps are good practice; compartments not fitted with bilge alarms should be checked several times a day; secondary alarms can include one visible from outside the vessel."
+    },
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (COSWP), 2026 edition, Chapter 20 (20.2.1, 20.3.4 and 20.10 Critical equipment)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Authority of the master and chief engineer is needed before isolating any alarm system; a visual alarm should be provided where noise may mask an audible alarm; before critical equipment is shut down a risk assessment covers back-up equipment, changes in operational procedures and additional safety procedures."
+    },
+    {
+      "title": "TP 14070 - Small Commercial Vessel Safety Guide (2010), Chapter 14 Planned Maintenance",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "accessed": "2026-12-05",
+      "supports": "Faulty gear or equipment should be taken care of right away: repaired, replaced or taken out of service."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2609.pdf",
+      "anchors": [
+        "been tested since July 2024",
+        "alarm panel or annunciator to alert the bosun of any",
+        "watches, made hourly rounds, and monitored bilge levels throughout",
+        "Emergency Notifications on Vessels with Reduced Crew Aboard",
+        "accommodation spaces, are notified immediately in case of flooding"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/maib-reports/flooding-and-sinking-of-the-wooden-potter-majestic",
+      "anchors": [
+        "was not detected for up to 1 hour",
+        "did not hear the bilge alarm"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/66702834fed5bd09e5195ac5/2024-5-Piedras-Report.pdf",
+      "anchors": [
+        "bilge alarm went unnoticed as the two crew were out",
+        "Engine room bilge alarms did not operate",
+        "working at the time of the accident"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2210.pdf",
+      "anchors": [
+        "the system would have alarmed only",
+        "an area that was unmanned at the time"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "anchors": [
+        "however efficient, is fully reliable on its own",
+        "regular checks and function tests of bilge alarms and pumps",
+        "compartments not fitted with bilge alarms several times a day",
+        "that incorporate an alarm visible from outside the vessel"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "before isolating any alarm system",
+        "may mask an audible alarm",
+        "alternative back-up equipment/systems",
+        "any necessary changes in operational procedures because the"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/en/marine-transportation/publications/tp-14070-small-commercial-vessel-safety-guide-2010",
+      "anchors": [
+        "Take care of faulty gear or equipment right away",
+        "repair it, replace it or take it out of service"
+      ]
+    }
+  ],
+  "_notes": "Support is solid for bilge and fire alarms and by analogy only for cameras and other yacht monitoring sensors; the passage says so. COSWP 20.10 is about planned shutdown of critical equipment on merchant ships and is applied by analogy to an unplanned sensor failure (the passage says 'apply the same thinking'). COSWP 20.3.4 (visual alarm where noise may mask an audible one) is written for noisy machinery spaces. The MAIB Piedras report is cited only for its section 1.8 summaries of earlier accidents (Diamond D, Dorneda, Vertrauen); in the Piedras accident itself the crew were alerted by the bilge alarm. No source gives a round interval to use while a sensor is out: 'hourly' is what one crew did after a flooding (NTSB MIR-26-09) and 'several times a day' is MCA fishing-vessel guidance for compartments without bilge alarms; both are attributed. I dropped a draft line 'if you cannot tell whether a sensor works, assume it does not' because no source says it."
+}

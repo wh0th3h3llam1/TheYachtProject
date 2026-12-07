@@ -1,0 +1,13 @@
+{
+  "models/weights/fs-v1-dfire.onnx": "727242cac3397ea97a10f609487e0b631da0aa38ff0b7aefc73fec13b4e2c104",
+  "models/weights/yolo11n-coco.onnx": "d9d73f399b6a26c79a95fc757af193757026dad24b1348a0902a8e2da1f36d95",
+  "data/cctv/yacht_engine_room_normal.mp4": "cebef20299235c7bdcc5d4c5a55208a97f36cfa2883735e16d3173ec0f9d9201",
+  "data/cctv/eisenhower_main_engine.mp4": "3f9c7b6b8a1aba4d1d58931e6b62a9db04c5372dd3eae612ab670f596911144b",
+  "data/cctv/eisenhower_aux_boiler.mp4": "4225e88ba62451c7578fcf9382e0adcdd21340f0b287a6b2b41fffb359eb037c",
+  "data/cctv/ntsb_sunny_isles_marina_normal_night.mp4": "01993d05c878a3e10adafbad9586ecf4f5a32dfba3e5f936e5c1fda807482d9d",
+  "data/cctv/ntsb_sunny_isles_marina_yacht_fire.mp4": "7a4fbe1b44f0ac0119803e72044fcf3b08df8fbf34241aa72e7e2d14cadfc0f7",
+  "data/cctv/thermal_engine_room_base.png": "5c6eb93b84ca82ef4947f213b13a1f1cf2b9771e23218362fbd83949bc54537e",
+  "data/cctv/caperay_generator_sets_normal.mp4": "6ac0880ab8e84f396aa130de25d76191100859895f562ca094d4f5d6cd7b6428",
+  "data/cctv/navy_wet_trainer_flooding.mp4": "3022803d8b91912a4b057e4a705d7458470653df4fba1893b316874918b8907f",
+  "data/cctv/shipyard_hot_work.mp4": "7e9eac5dbd454b9b8f644501b29b7ff1c24b209b17eef85198fecfeaa31086ae"
+}

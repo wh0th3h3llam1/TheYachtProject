@@ -1,0 +1,86 @@
+{
+  "id": "lithium-battery-fire",
+  "title": "Lithium-ion battery overheating or fire",
+  "hazard_types": [
+    "electrical",
+    "fire"
+  ],
+  "text": "A failing lithium-ion battery can heat itself until it catches fire or bursts. This is called thermal runaway. Once it starts, the fire grows quickly, can keep burning without outside air, keeps giving off heat after the flames are out, and can re-ignite.\nWarning signs: hissing, whistling, popping or cracking sounds; swelling; unusual heat; a sweet chemical or other unusual smell; leaking fluid; dark smoke followed by white vapor. If you notice any of these, assume the battery is heating and stop charging at once.\n1. Raise the alarm. Move everyone away from the smoke and gather where it does not reach. The gases are toxic and can ignite or explode, so stay out of the smoke unless you have breathing apparatus.\n2. If the battery is on charge, cut the power to the charger before you fight the fire.\n3. Cool the battery and stop the fire spreading. Guidance differs on what to use. UK MCA guidance for yachts says water mist has proved most effective and that large amounts of water cool the fire. The NTSB says crews can try water, foam, CO2, or dry chemical or powder; if the battery cannot be put out, let it burn in a controlled way while you put out anything else that catches fire.\n4. If you use a battery fire blanket, take care: explosive and toxic gas can collect under it and cause harm when it is lifted.\n5. Keep watching after the fire seems out. It can restart long afterward, so watch the battery until it is off the boat.\nThe MCA guidance was written for larger batteries, such as those in electric tenders and water toys. Batteries in phones, power tools and handheld radios can also catch fire.",
+  "do_not": [
+    "Do not breathe the smoke or vapor from a burning or venting battery.",
+    "Do not fight a battery fire while the battery is still connected to a live charger.",
+    "Do not assume the fire is out for good; lithium-ion batteries can re-ignite.",
+    "Do not put a damaged or overheated battery back on charge."
+  ],
+  "sources": [
+    {
+      "title": "MGN 681 (M) Amendment 1: Fire safety and storage of small electric powered craft on yachts (sections 3, 4.6 and 8)",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-681-m-amendment-1-fire-safety-and-storage-of-small-electric-powered-craft-on-yachts/mgn-681-m-amendment-1-fire-safety-and-storage-of-small-electric-powered-craft-on-yachts",
+      "accessed": "2026-12-05",
+      "supports": "Li-ion fires can burn without additional oxygen, keep generating heat after extinction and re-ignite; thermal runaway grows rapidly; on noticing the warning signs (hissing, whistling, popping, sweet chemical smell, black smoke then white vapour) assume the battery is heating; off-gases are flammable and hazardous; cut the supply to a battery on charge before fighting the fire; water mist most effective and large quantities of water cool the fire; battery fire blankets or containment bags should be carried, with care because gas can build up under a blanket; monitor until removed from the vessel; breathing apparatus when exposed to smoke and muster points clear of smoke; damaged batteries must not be charged; guidance is written for batteries over 100 Wh in electric craft."
+    },
+    {
+      "title": "Fire aboard Tank Vessel S-Trust (Marine Investigation Report MIR-23-23), section 3.2 Lessons Learned",
+      "publisher": "National Transportation Safety Board (NTSB)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2323.pdf",
+      "accessed": "2026-12-05",
+      "supports": "A handheld radio battery cell went into thermal runaway; a damaged, shorted, overheated, defective or overcharged cell can ignite and explode; crews can attempt to extinguish with water, foam, CO2 or dry chemical or powdered agents; if it cannot be extinguished, let the pack burn in a controlled manner while extinguishing other combustibles."
+    },
+    {
+      "title": "Code of Safe Working Practices for Merchant Seafarers (2026 edition), section 4.3.1",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Lithium-ion battery fires are very difficult to extinguish but can be controlled with continuous cooling; monitor continually afterward because the fire could restart long after it appears extinguished; anyone without breathing apparatus should leave a space filling with smoke."
+    },
+    {
+      "title": "Battery and electrical safety",
+      "publisher": "Australian Maritime Safety Authority (AMSA)",
+      "url": "https://www.amsa.gov.au/vessels-operators/domestic-commercial-vessels/operational-safety/battery-and-electrical-safety",
+      "accessed": "2026-12-05",
+      "supports": "Thermal runaway leads to fire and the release of toxic and explosive gases; warning signs that mean stop charging immediately (swelling, unusual heat, smoke, sparks, leaking fluid, unusual smells, cracking or popping sounds); batteries in phones, power tools and other portable devices can catch fire without warning."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-681-m-amendment-1-fire-safety-and-storage-of-small-electric-powered-craft-on-yachts/mgn-681-m-amendment-1-fire-safety-and-storage-of-small-electric-powered-craft-on-yachts",
+      "anchors": [
+        "hissing, whistling, or popping, a possible sweet chemical smell",
+        "continue to burn without access to additional oxygen",
+        "has been cut/isolated before attempting to fight the fire",
+        "Water-mist systems have been shown to be the most effective",
+        "explosive and toxic gas to build up under the blanket",
+        "These off-gases are flammable and hazardous to health",
+        "including a self-contained breathing apparatus (SCBA)"
+      ]
+    },
+    {
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2323.pdf",
+      "anchors": [
+        "with water, foam, CO2, or other dry chemical",
+        "in a controlled manner",
+        "can cause the cell to ignite and explode"
+      ]
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/69bd45a5ed813d0d8b690c2b/code-of-safe-working-practices-for-merchant-seafarers-2026-edition.pdf",
+      "anchors": [
+        "continuous boundary cooling to stop fire spread",
+        "as the fire could restart long after it",
+        "who is not wearing breathing apparatus to leave the"
+      ]
+    },
+    {
+      "url": "https://www.amsa.gov.au/vessels-operators/domestic-commercial-vessels/operational-safety/battery-and-electrical-safety",
+      "anchors": [
+        "Stop charging immediately if you notice",
+        "cracking or popping sounds",
+        "release of toxic and explosive super-hot gases",
+        "They can catch fire without warning"
+      ]
+    }
+  ],
+  "_notes": "Sources differ and the passage says so: MCA (MGN 681) favours water mist and large quantities of water for cooling; NTSB lists water, foam, CO2 or dry chemical/powder and, failing that, a controlled burn. MGN 681 and COSWP assume a crewed vessel with fire hoses and breathing apparatus, which a private yacht may not have. COSWP 4.3.1 also says to keep the space well ventilated because lithium-ion fires can generate explosive and toxic gas clouds; that sentence is about electric-vehicle fires on ships and was left out for length, the coordinator may want it. No source read today gives an explicit abandon-ship trigger for a battery fire."
+}

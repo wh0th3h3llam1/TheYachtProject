@@ -1,0 +1,342 @@
+{
+  "models": [
+    {
+      "name": "fs-v1-dfire",
+      "task": "detect",
+      "classes": {
+        "0": "fire",
+        "1": "smoke"
+      },
+      "architecture": "yolo11n",
+      "base_weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "train_sets": [
+        "dfire"
+      ],
+      "image_counts": {
+        "dfire": {
+          "train": 15499,
+          "val": 1722,
+          "test": 4306
+        }
+      },
+      "settings": {
+        "epochs_requested": 50,
+        "epochs_run": 50,
+        "best_epoch": 49,
+        "imgsz": 640,
+        "batch": 32,
+        "seed": 0,
+        "patience": 15,
+        "optimizer": "Ultralytics auto",
+        "cos_lr": true,
+        "close_mosaic": 10,
+        "resumed_after_epochs": [
+          15,
+          22,
+          24
+        ],
+        "augmentation": "Ultralytics defaults (mosaic, hsv, flip, scale, translate)"
+      },
+      "val_at_best_epoch": {
+        "mAP50": 0.77256,
+        "mAP50_95": 0.45927,
+        "precision": 0.79093,
+        "recall": 0.69854
+      },
+      "files": {
+        "pt": {
+          "path": "models/weights/fs-v1-dfire.pt",
+          "sha256": "55144b0e2d92e8aefd8e4e4ab6c7b43331526ad0d98d9974dbbe70daea5b476f"
+        },
+        "onnx": {
+          "path": "models/weights/fs-v1-dfire.onnx",
+          "sha256": "727242cac3397ea97a10f609487e0b631da0aa38ff0b7aefc73fec13b4e2c104",
+          "opset": 17,
+          "input": "1x3x640x640 float32 RGB 0..1"
+        }
+      },
+      "trained_at": "2026-12-06T04:07:32+00:00",
+      "train_minutes": 143.0,
+      "environment": {
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.227",
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.26200-SP0"
+      },
+      "status": "active",
+      "mlflow_run_id": "fe6fa628172046639068b3d61dabf4e1"
+    },
+    {
+      "name": "fs-v2-indoor",
+      "task": "detect",
+      "classes": {
+        "0": "fire",
+        "1": "smoke"
+      },
+      "architecture": "yolo11n",
+      "base_weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "train_sets": [
+        "dfire",
+        "isfire",
+        "indoor_fire_smoke"
+      ],
+      "image_counts": {
+        "dfire": {
+          "train": 15499,
+          "val": 1722,
+          "test": 4306
+        },
+        "isfire": {
+          "train": 5138,
+          "val": 1481,
+          "test": 703
+        },
+        "indoor_fire_smoke": {
+          "train": 3500,
+          "val": 750,
+          "test": 750
+        }
+      },
+      "settings": {
+        "epochs_requested": 50,
+        "epochs_run": 60,
+        "best_epoch": 56,
+        "imgsz": 640,
+        "batch": 32,
+        "seed": 0,
+        "patience": 15,
+        "optimizer": "Ultralytics auto",
+        "cos_lr": true,
+        "close_mosaic": 10,
+        "resumed_after_epochs": [],
+        "augmentation": "Ultralytics defaults (mosaic, hsv, flip, scale, translate)"
+      },
+      "val_at_best_epoch": {
+        "mAP50": 0.81157,
+        "mAP50_95": 0.51474,
+        "precision": 0.8174,
+        "recall": 0.74337
+      },
+      "files": {
+        "pt": {
+          "path": "models/weights/fs-v2-indoor.pt",
+          "sha256": "b834f358f06b4c3307d4821e1d4e15cc2c81007cb061c705ea6e471d7c4da126"
+        },
+        "onnx": {
+          "path": "models/weights/fs-v2-indoor.onnx",
+          "sha256": "d65671060611fc16e353f5d7f0b52b6d1bc718170db0193641c23161fe76d19c",
+          "opset": 17,
+          "input": "1x3x640x640 float32 RGB 0..1"
+        }
+      },
+      "trained_at": "2026-12-06T10:07:09+00:00",
+      "train_minutes": 123.8,
+      "environment": {
+        "gpu": "NVIDIA L4 (Colab Pro)",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.227",
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.26200-SP0"
+      },
+      "status": "candidate",
+      "mlflow_run_id": "4858b63f6d8d400c9dc22c503ffb0e8a",
+      "promotion": {
+        "decision": "not promoted (fs-v1-dfire stays active)",
+        "rule": "promote only if mAP50 rises on the source-disjoint home_fire test set AND model-only false alarms on the 47 negative/engine-room video clips do not rise (rule fixed before the results were seen)",
+        "home_fire_mAP50": {
+          "fs-v1-dfire": 0.4348,
+          "fs-v2-indoor": 0.5642
+        },
+        "video_false_alarm_clips_of_47": {
+          "fs-v1-dfire": 4,
+          "fs-v2-indoor": 8
+        },
+        "video_detected_of_91": {
+          "fs-v1-dfire": 58,
+          "fs-v2-indoor": 68
+        },
+        "evidence": [
+          "ml/evaluation/detector_fs-v2-indoor.json",
+          "ml/evaluation/video_benchmark_fs-v2-indoor.json",
+          "ml/evaluation/video_benchmark_cctv_fs-v2-indoor.json"
+        ]
+      }
+    },
+    {
+      "name": "hf-fiacecson-v8n",
+      "task": "detect",
+      "status": "baseline",
+      "classes": {
+        "0": "fire",
+        "1": "smoke"
+      },
+      "architecture": "yolov8n",
+      "source": "https://huggingface.co/fiacecson20/cctv-ai-fire-smoke",
+      "license": "MIT (model card); weights exported by Ultralytics (AGPL-3.0 metadata); training data CC-BY 4.0 per card",
+      "provenance": "third-party; trained 12 epochs on CPU per its card; training images unknown to us and may overlap public fire datasets",
+      "reported_by_author": {
+        "val_mAP50": 0.743
+      },
+      "files": {
+        "onnx": {
+          "path": "models/weights/baselines/hf-fiacecson-v8n/best.onnx",
+          "sha256": "f2699b753e78be8d392bfa63e64bf102ea3ceb8b6086a59dfd8192b61a0c6fad",
+          "input": "1x3x320x320 float32 RGB 0..1"
+        }
+      },
+      "downloaded_at": "2026-12-06"
+    },
+    {
+      "name": "hf-pyronear-11s",
+      "task": "detect",
+      "status": "baseline",
+      "classes": {
+        "0": "smoke"
+      },
+      "class_names": {
+        "0": "smoke"
+      },
+      "architecture": "yolo11s",
+      "source": "https://huggingface.co/pyronear/yolo11s_rapid-raccoon_v8.1.0",
+      "license": "AGPL-3.0",
+      "provenance": "Pyronear wildfire-smoke model (single class, exported as 'item'); outdoor tower cameras, not indoor fires",
+      "files": {
+        "onnx": {
+          "path": "models/weights/baselines/hf-pyronear-11s/best.onnx",
+          "imgsz": 1024,
+          "sha256": "613db7510865c48b3c1a9a4f6f2307a2822810490b121e5bb103ea8f1bf1f10b",
+          "archive": "onnx_cpu.tar.gz sha256 77bb91413277893ff70c2e57df3aad5e6d2cf40d989bea689f6b7b252b705976",
+          "input": "dynamic; run at 1024 as trained"
+        }
+      },
+      "downloaded_at": "2026-12-06"
+    },
+    {
+      "name": "fs-v3-hardneg",
+      "task": "detect",
+      "classes": {
+        "0": "fire",
+        "1": "smoke"
+      },
+      "architecture": "yolo11n",
+      "base_weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "train_sets": [
+        "dfire",
+        "isfire",
+        "indoor_fire_smoke",
+        "engine_room_neg"
+      ],
+      "image_counts": {
+        "dfire": {
+          "train": 15499,
+          "val": 1722,
+          "test": 4306
+        },
+        "isfire": {
+          "train": 5138,
+          "val": 1481,
+          "test": 703
+        },
+        "indoor_fire_smoke": {
+          "train": 3500,
+          "val": 750,
+          "test": 750
+        },
+        "engine_room_neg": {
+          "train": 571,
+          "val": 68,
+          "test": 5
+        }
+      },
+      "settings": {
+        "epochs_requested": 60,
+        "epochs_run": 60,
+        "best_epoch": 56,
+        "imgsz": 640,
+        "batch": 64,
+        "seed": 0,
+        "patience": 15,
+        "optimizer": "Ultralytics auto",
+        "cos_lr": true,
+        "close_mosaic": 10,
+        "resumed_after_epochs": [],
+        "augmentation": "Ultralytics defaults (mosaic, hsv, flip, scale, translate)"
+      },
+      "val_at_best_epoch": {
+        "mAP50": 0.80701,
+        "mAP50_95": 0.51266,
+        "precision": 0.84028,
+        "recall": 0.72165
+      },
+      "files": {
+        "pt": {
+          "path": "models/weights/fs-v3-hardneg.pt",
+          "sha256": "622dd0e604815c4a802f0b1a38abad612b33d66f515d2e4eef57ee2ea11dd8b0"
+        },
+        "onnx": {
+          "path": "models/weights/fs-v3-hardneg.onnx",
+          "sha256": "ae9d99882cccc31cb19645ded931f751245e88d81d810c989c5a7d89f2f9d33e",
+          "opset": 17,
+          "input": "1x3x640x640 float32 RGB 0..1"
+        }
+      },
+      "trained_at": "2026-12-06T22:21:23+00:00",
+      "train_minutes": 127.8,
+      "environment": {
+        "gpu": "Colab GPU (single device; type not recorded in the run)",
+        "torch": "2.6.0+cu124",
+        "ultralytics": "8.4.227",
+        "python": "3.12.10",
+        "os": "Windows-11-10.0.26200-SP0"
+      },
+      "status": "candidate",
+      "mlflow_run_id": "bc0f33ca0e4d4e208db004b91619e42b",
+      "promotion": {
+        "rule": "docs/RESULTS.md \u00a78",
+        "result": "not promoted",
+        "failed": "rule 2 (calibrated test recall 36/58 < 38/58)",
+        "notes": "CCTV 3/3 fires, 0 false alarms, but alarms later than v1; see RESULTS \u00a710"
+      }
+    },
+    {
+      "name": "fs-v1-dfire-int8",
+      "task": "detect",
+      "status": "quantized-variant",
+      "classes": {
+        "0": "fire",
+        "1": "smoke"
+      },
+      "architecture": "yolo11n",
+      "derived_from": "fs-v1-dfire",
+      "quantization": {
+        "made_by": "ml/training/quantize_detector.py",
+        "mode": "static QDQ INT8, per-channel int8 weights, uint8 activations, MinMax calibration",
+        "calibration": "200 D-Fire train/val images (150 train + 50 val, seed 0), no test images",
+        "kept_fp32": "Detect-head post-processing after the last convolutions (DFL, box decode, sigmoid, concat; 24 nodes)",
+        "onnxruntime": "1.32.0"
+      },
+      "files": {
+        "onnx": {
+          "path": "models/weights/fs-v1-dfire-int8.onnx",
+          "sha256": "96147f5792e247019980bbf29c38b732781e594e2fc1d52a1567a1931d046c59",
+          "opset": 17,
+          "input": "1x3x640x640 float32 RGB 0..1 (quantized inside the graph)"
+        }
+      },
+      "evaluation": "ml/evaluation/quantization_fs-v1.json",
+      "note": "not live; CPU comparison only, see docs/RESULTS.md 'INT8 quantization (CPU)'"
+    }
+  ],
+  "active": {
+    "detector": "fs-v1-dfire",
+    "person": "yolo11n-coco"
+  },
+  "rejected_baselines": [
+    {
+      "name": "aryantyagiase/yolov8-fire-smoke-detection",
+      "reason": "best.onnx on the Hub is exactly 8,388,608 bytes and fails protobuf parsing (truncated upload); .pt not loaded by policy (pickle)",
+      "sha256": "aad73a66e59cc397495d3a216f484e24736580f588f77d7e667b95c7737dcca5"
+    }
+  ]
+}

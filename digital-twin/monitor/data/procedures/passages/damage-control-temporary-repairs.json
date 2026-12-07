@@ -1,0 +1,97 @@
+{
+  "id": "damage-control-temporary-repairs",
+  "title": "Temporary plugs and patches to slow a leak",
+  "hazard_types": [
+    "flooding"
+  ],
+  "text": "A temporary plug or patch should stop the water or at least slow it so that pumping can work. These methods are from the US Coast Guard's handbook for its boat crews; what works depends on the hull material and the size and position of the hole.\n1. Safety first: wear life jackets, try to switch off electrical power before entering a flooded space, and stay above deck if the boat might capsize or sink.\n2. If a hose or fitting has failed, close its seacock.\n3. Small hole: push in a plug, from inside if you can. Soft-wood plugs wrapped in cloth suit wooden or metal hulls. In fiberglass a driven wooden plug may split the hull further, so stuff in soft material such as rags, clothing or canvas.\n4. Small hole below the waterline: cover it from inside with a cushion or life jacket held down by something heavy such as a toolbox.\n5. Large hole below the waterline: extremely difficult to patch from inside. A canvas or vinyl sheet with a line on each corner can be lowered over the bow, slid along the bottom over the hole and tied off on deck; water pressure helps hold it.\n6. Crack: stuff it with rag or line, cover it with canvas or rubber, back that with a board, and fix it with screws or wedges.\n7. Patch holes above the waterline too: they let water in as the boat rolls, which reduces stability.\n8. If the flooding cannot be controlled, Transport Canada's procedure for small fishing vessels says to consider grounding the vessel. If you are aground with a badly damaged hull, BoatUS advises staying there rather than going back into deep water.\nCarry spare through-hull plugs and materials to fix hull leaks.",
+  "do_not": [
+    "Do not drive a wooden plug into a hole in a fiberglass hull; it may split the hull further.",
+    "Do not go below deck to make repairs if the boat might capsize or sink.",
+    "Do not rely on a temporary repair to a leaking seawater pipe; have it repaired permanently as soon as possible."
+  ],
+  "sources": [
+    {
+      "title": "Boat Crew Handbook - Boat Operations (BCH16114.1, December 2017), Chapter 5 Section B, Flood Control and Dewatering",
+      "publisher": "U.S. Coast Guard",
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Written for Coast Guard boat crews: soft-wood plugs wrapped in cloth, easiest inserted from inside; wooden plugs may split fiberglass further, so use pliable material such as a rag, shirt or canvas; small holes below the waterline patched from inside with a PFD or cushion held by a heavy object; large holes are extremely difficult and take a collision mat on four lines hauled under the hull; holes above the waterline admit water as the boat rolls and reduce stability; crack patching; secure electrical power before entering a flooded compartment and stay out from below decks if capsizing or sinking threatens; dewater once flooding is controlled or reduced."
+    },
+    {
+      "title": "Templates for Written Safety Procedures for Small Fishing Vessels: Taking On Water",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2023-11/template-taking-on-water.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Template for small fishing vessels: take steps to stop or slow down the leak, and consider grounding the vessel if the flooding cannot be brought under control."
+    },
+    {
+      "title": "Emergency Preparation (Boating Safety Study Guide): If You Run Aground, When to Stay Aground",
+      "publisher": "BoatUS Foundation",
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "accessed": "2026-12-05",
+      "supports": "With serious hull damage after a grounding you are better staying put than reentering deep water; when hard aground do what you can to stop leaks."
+    },
+    {
+      "title": "Safe Boating Guide (TP 511E, 2026): Tool kit and spare parts, Pre-Departure Checklist",
+      "publisher": "Transport Canada",
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "accessed": "2026-12-05",
+      "supports": "Pleasure craft should have tools and materials to fix hull leaks and carry spare plugs for all through hull fittings."
+    },
+    {
+      "title": "MGN 165 Amendment 2 (F) fishing vessels: risk of flooding",
+      "publisher": "UK Maritime and Coastguard Agency (MCA)",
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "accessed": "2026-12-05",
+      "supports": "Written for UK fishing vessels: shut the right sea valve to stop ingress; collect the damage control kit when preparing to fight flooding; permanently repair any leaking sea water pipe as soon as possible and do not rely on temporary repairs."
+    }
+  ],
+  "verified": true,
+  "_evidence": [
+    {
+      "url": "https://www.uscga-district-7.org/pdf/operations/boat_operations_dec_2017.pdf",
+      "anchors": [
+        "must be plugged or patched to keep the boat afloat",
+        "usually made of a soft wood such as pine",
+        "may do nothing more than cause further splitting",
+        "such as a rag, shirt, or piece of canvas",
+        "a PFD or seat cushion could be placed",
+        "Large holes below the waterline are extremely difficult to patch",
+        "may be more dangerous than they appear",
+        "Stuff the crack with something pliable such as a rag",
+        "to secure electrical power should be made"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2023-11/template-taking-on-water.pdf",
+      "anchors": [
+        "Take steps to stop or slow down the leak",
+        "Consider grounding the vessel if unable to bring"
+      ]
+    },
+    {
+      "url": "https://boatus.org/study-guide/emergency-preparation/",
+      "anchors": [
+        "better staying put than reentering deep water",
+        "Do what you can to stop leaks"
+      ]
+    },
+    {
+      "url": "https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf",
+      "anchors": [
+        "tools and materials to fix hull leaks",
+        "Carry spare plugs for all through hull fittings"
+      ]
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/mgn-165-amendment-2-f-fishing-vessels-and-the-risk-of-flooding/mgn165-amendment-2-f-fishing-vessels-risk-of-flooding",
+      "anchors": [
+        "shut the right sea valve",
+        "collect damage control kit",
+        "Do not rely on temporary repairs"
+      ]
+    }
+  ],
+  "_notes": "New passage. Thin on yacht-specific authority: the only detailed plugging and patching procedure found on an allowed publisher's material is the Coast Guard handbook for rescue boat crews, and the text says so. Left out although it is in that handbook: drilling a stop-hole at each end of a crack (judged unsuitable to hand to non-engineers without more context). No source read supports changing trim or heel, or slowing down, to reduce inflow, so nothing is said about either. rnli.org was not attempted (it refuses automated requests)."
+}

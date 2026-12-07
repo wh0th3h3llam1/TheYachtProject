@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { AlarmBand } from "@/components/alarm-band"
 import { AskSheet } from "@/components/ask-sheet"
 import { BridgeView, CamerasView } from "@/components/views"
@@ -12,11 +12,13 @@ import {
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { controlRoom, controlRoomLog } from "@/lib/control-room"
 import { loadCameras, loadTrack } from "@/lib/api"
 import { unlockAudio, useDetectionLoop } from "@/lib/engine"
 import { useTwin } from "@/store"
 
 export default function App() {
+  const [monitorState, setMonitorState] = useState("connecting")
   const view = useTwin((s) => s.view)
   const setView = useTwin((s) => s.setView)
   const layout = useTwin((s) => s.layout)
@@ -40,7 +42,30 @@ export default function App() {
     return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("pointerdown", unlock) }
   }, [setAsk])
 
+  useEffect(() => {
+    if (!controlRoom) return
+    const controller = new AbortController()
+    let timer: ReturnType<typeof setTimeout>
+    async function refresh() {
+      try {
+        const { entries, state } = await controlRoomLog(controller.signal)
+        if (!controller.signal.aborted) {
+          useTwin.getState().setControlRoomLog(entries)
+          setMonitorState(state)
+        }
+      } catch {
+        if (!controller.signal.aborted) setMonitorState("unavailable")
+      }
+      if (!controller.signal.aborted) timer = setTimeout(refresh, 4000)
+    }
+    void refresh()
+    return () => { controller.abort(); clearTimeout(timer) }
+  }, [])
+
   useDetectionLoop()
+
+  const replayStatus = incidents.length ? `${incidents.length} alarm${incidents.length > 1 ? "s" : ""}` : null
+  const status = replayStatus ?? (controlRoom ? `Control room · ${monitorState}` : online ? "All clear" : "All clear, demo mode")
 
   return (
     <TooltipProvider>
@@ -61,6 +86,7 @@ export default function App() {
                     <SidebarMenuButton isActive={view === "cameras"} onClick={() => setView("cameras")}>Cameras</SidebarMenuButton>
                     {incidents.length > 0 && <SidebarMenuBadge className="bg-destructive text-white">{incidents.length}</SidebarMenuBadge>}
                   </SidebarMenuItem>
+                  {controlRoom && <SidebarMenuItem><SidebarMenuButton asChild><a href={controlRoom}>Control room</a></SidebarMenuButton></SidebarMenuItem>}
                 </SidebarMenu>
               </SidebarGroupContent>
             </SidebarGroup>
@@ -89,7 +115,7 @@ export default function App() {
                   <TabsList><TabsTrigger value="single">Single</TabsTrigger><TabsTrigger value="grid">Grid</TabsTrigger></TabsList>
                 </Tabs>
               )}
-              <Badge variant={incidents.length ? "destructive" : "outline"}>{incidents.length ? `${incidents.length} alarm${incidents.length > 1 ? "s" : ""}` : online ? "All clear" : "All clear, demo mode"}</Badge>
+              <Badge variant={incidents.length || monitorState === "alarm" ? "destructive" : "outline"}>{status}</Badge>
               <Button onClick={() => setAsk(true)}>Ask the twin <Kbd className="ml-1 bg-primary-foreground/15 text-primary-foreground">/</Kbd></Button>
             </div>
           </header>
